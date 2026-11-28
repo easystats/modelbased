@@ -250,9 +250,12 @@ get_marginalmeans <- function(
   }
 
   # bayesian models: number of posterior draws to use, passed to `ndraws`
-  if (!is.null(iterations)) {
+  if (!is.null(iterations) && model_info$is_bayesian) {
     fun_args$ndraws <- iterations
   }
+
+  # reserved for "inferences()", i.e. when we have "iterations"
+  fun_args$method <- NULL
 
   # Fourth step: compute marginal means ---------------------------------------
   # ---------------------------------------------------------------------------
@@ -260,6 +263,12 @@ get_marginalmeans <- function(
   # we can use this function for contrasts as well,
   # just need to add "hypothesis" argument
   means <- .call_marginaleffects(fun_args, post_process, verbose)
+
+  # bayesian models: number of posterior draws to use, passed to `ndraws`
+  if (!is.null(iterations) && !model_info$is_bayesian) {
+    means <- .marginaleffects_inferences(means, iterations, dots)
+  }
+
   vcov_means <- .safe(stats::vcov(means))
 
   # check for valid bounds, when model is glm and predict = "response"
@@ -551,6 +560,37 @@ get_marginalmeans <- function(
     },
     quietly = TRUE
   )
+}
+
+
+# bootstrapping for non-Bayesian ----------------------------------------------
+
+.marginaleffects_inferences <- function(x, iterations, dots) {
+  # remove unused arguments
+  dots["df"] <- NULL
+  # check if "method" was provided
+  if (is.null(dots$method)) {
+    insight::format_error(
+      "If bootstrapping (via `iterations`) is requested, you must specify the `method` argument."
+    )
+  }
+  # validate input
+  dots$method <- insight::validate_argument(
+    dots$method,
+    c(
+      "delta",
+      "boot",
+      "fwb",
+      "rsample",
+      "simulation",
+      "conformal_split",
+      "conformal_cv+",
+      "conformal_quantile",
+      "conformal_full"
+    )
+  )
+
+  do.call(marginaleffects::inferences, c(list(x, R = iterations), dots))
 }
 
 
