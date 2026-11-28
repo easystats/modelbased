@@ -148,15 +148,24 @@ get_marginaltrends <- function(
   }
 
   # bayesian models: number of posterior draws to use, passed to `ndraws`
-  if (!is.null(iterations)) {
+  if (!is.null(iterations) && model_info$is_bayesian) {
     fun_args$ndraws <- iterations
   }
+
+  # reserved for "inferences()", i.e. when we have "iterations"
+  fun_args$method <- NULL
 
   # Third step: compute marginal slopes ---------------------------------------
   # ---------------------------------------------------------------------------
 
   # Compute stuff
   estimated <- suppressWarnings(do.call(marginaleffects::avg_slopes, fun_args))
+
+  # non-bayesian models: calculate bootstraps based on `inference()`
+  if (!is.null(iterations) && !model_info$is_bayesian) {
+    estimated <- .marginaleffects_inferences(estimated, iterations, dots)
+  }
+
   vcov_slopes <- .safe(stats::vcov(estimated))
 
   # any subsequent comparisons? -----------------------------------------------

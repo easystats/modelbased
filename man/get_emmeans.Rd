@@ -387,16 +387,27 @@ term (for example \code{comparison = ~pairwise | group}), in each group. In
 methods, \code{"tukey"} and \code{"sidak"} are applied to the slopes, and other
 methods are ignored.}
 
-\item{iterations}{This argument has two distinct effects, depending on the
-context. When \code{effectsize = "boot"}, it defines the number of bootstrap
-resamples used to calculate the effect size (via \code{\link[bootES:bootES]{bootES::bootES()}}), and
-defaults to \code{200} in this case. For Bayesian models used in \code{estimate_means()},
-\code{estimate_slopes()}, or \code{estimate_contrasts()} (and when
-\code{backend = "marginaleffects"}), it is passed to the \code{ndraws} argument of the
-related \code{marginaleffects} functions, and defines the number of posterior
-draws to sample from. If \code{NULL} (the default), all draws are used. Note
-that \code{ndraws} currently only has an effect for Bayesian models fit with
-\strong{brms} or \strong{MCMCglmm}.}
+\item{iterations}{This argument has three distinct effects, depending on the
+context:
+\itemize{
+\item When \code{effectsize = "boot"}, it defines the number of bootstrap resamples
+used to calculate the effect size (via \code{\link[bootES:bootES]{bootES::bootES()}}), defaulting
+to \code{200}.
+\item For Bayesian models in \code{estimate_means()}, \code{estimate_slopes()}, or
+\code{estimate_contrasts()} (with \code{backend = "marginaleffects"}), it is passed
+to the \code{ndraws} argument of the underlying \code{marginaleffects} functions and
+defines the number of posterior draws to sample.
+\item For non-Bayesian models, setting \code{iterations} to a non-\code{NULL} value
+triggers an additional call to \code{marginaleffects::inferences()} (with \code{R = iterations}) to compute bootstrapped estimates. In this case, you must also
+specify the \code{method} argument, which can be one of \code{"delta"}, \code{"boot"},
+\code{"fwb"}, \code{"rsample"}, \code{"simulation"}, \code{"conformal_split"},
+\code{"conformal_cv+"}, \code{"conformal_quantile"}, or \code{"conformal_full"}.
+}
+
+Defaults to \code{NULL} (for Bayesian models, all posterior draws are used; for
+non-Bayesian models, no bootstrapping is performed). Note that \code{ndraws}
+currently only has an effect for Bayesian models fit with \strong{brms} or
+\strong{MCMCglmm}.}
 }
 \description{
 These functions are convenient wrappers around the \strong{emmeans} and the
