@@ -1,5 +1,14 @@
 # modelbased (devel)
 
+## Changes
+
+* `estimate_means()`, `estimate_slopes()`, and `estimate_contrasts()` now
+  support bootstrapped and simulation-based inference for non-Bayesian models
+  (when `backend = "marginaleffects"`). Setting `iterations` to a numeric value
+  along with `method` (e.g., `"boot"`, `"fwb"`, `"rsample"`, `"simulation"`, or
+  conformal methods) invokes `marginaleffects::inferences()` to compute
+  resampling-based uncertainty intervals.
+
 ## Bug fixes
 
 * `estimate_means()`, `estimate_contrasts()` and `estimate_slopes()` with
