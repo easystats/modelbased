@@ -338,6 +338,14 @@ triggers an additional call to \code{marginaleffects::inferences()} (with \code{
 specify the \code{method} argument, which can be one of \code{"delta"}, \code{"boot"},
 \code{"fwb"}, \code{"rsample"}, \code{"simulation"}, \code{"conformal_split"},
 \code{"conformal_cv+"}, \code{"conformal_quantile"}, or \code{"conformal_full"}.
+Optionally, you can also pass \code{conf_type} (via \code{...}) to specify the type
+of interval to construct, depending on \code{method}:
+\itemize{
+\item \code{"boot"}: \code{"perc"}, \code{"norm"}, \code{"basic"}, or \code{"bca"}
+\item \code{"fwb"}: \code{"perc"}, \code{"norm"}, \code{"wald"}, \code{"basic"}, \code{"bc"}, or \code{"bca"}
+\item \code{"rsample"}: \code{"perc"} or \code{"bca"}
+\item \code{"simulation"}: \code{"perc"} or \code{"wald"}
+}
 }
 
 Defaults to \code{NULL} (for Bayesian models, all posterior draws are used; for

@@ -57,3 +57,23 @@ test_that("estimate_means, bootstrapped", {
   means <- estimate_means(model, "Species", iterations = 50, method = "boot")
   expect_equal(means$Coefficient, c(4.31856, 2.5821, 2.55358), tolerance = 1e-3)
 })
+
+
+test_that("estimate_means, bootstrapped, conf_type", {
+  data(iris)
+  model <- lm(Sepal.Width ~ Species * Petal.Length, data = iris)
+
+  set.seed(123)
+  means <- estimate_means(model, "Species", iterations = 50, method = "boot")
+  expect_equal(means$CI_low, c(3.009, 2.4629, 2.14355), tolerance = 1e-3)
+
+  set.seed(123)
+  means <- estimate_means(
+    model,
+    "Species",
+    iterations = 50,
+    method = "boot",
+    conf_type = "norm"
+  )
+  expect_equal(means$CI_low, c(3.04674, 2.47268, 2.23722), tolerance = 1e-3)
+})

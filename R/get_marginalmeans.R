@@ -255,7 +255,7 @@ get_marginalmeans <- function(
   }
 
   # reserved for "inferences()", i.e. when we have "iterations"
-  fun_args$method <- NULL
+  fun_args$method <- fun_args$conf_type <- NULL
 
   # Fourth step: compute marginal means ---------------------------------------
   # ---------------------------------------------------------------------------
