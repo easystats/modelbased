@@ -437,19 +437,34 @@ estimate_contrasts(
 
 - iterations:
 
-  This argument has two distinct effects, depending on the context. When
-  `effectsize = "boot"`, it defines the number of bootstrap resamples
-  used to calculate the effect size (via
-  [`bootES::bootES()`](https://rdrr.io/pkg/bootES/man/bootES.html)), and
-  defaults to `200` in this case. For Bayesian models used in
-  [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md),
-  [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md),
-  or `estimate_contrasts()` (and when `backend = "marginaleffects"`), it
-  is passed to the `ndraws` argument of the related `marginaleffects`
-  functions, and defines the number of posterior draws to sample from.
-  If `NULL` (the default), all draws are used. Note that `ndraws`
-  currently only has an effect for Bayesian models fit with **brms** or
-  **MCMCglmm**.
+  This argument has three distinct effects, depending on the context:
+
+  - When `effectsize = "boot"`, it defines the number of bootstrap
+    resamples used to calculate the effect size (via
+    [`bootES::bootES()`](https://rdrr.io/pkg/bootES/man/bootES.html)),
+    defaulting to `200`.
+
+  - For Bayesian models in
+    [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md),
+    [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md),
+    or `estimate_contrasts()` (with `backend = "marginaleffects"`), it
+    is passed to the `ndraws` argument of the underlying
+    `marginaleffects` functions and defines the number of posterior
+    draws to sample.
+
+  - For non-Bayesian models, setting `iterations` to a non-`NULL` value
+    triggers an additional call to
+    [`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html)
+    (with `R = iterations`) to compute bootstrapped estimates. In this
+    case, you must also specify the `method` argument, which can be one
+    of `"delta"`, `"boot"`, `"fwb"`, `"rsample"`, `"simulation"`,
+    `"conformal_split"`, `"conformal_cv+"`, `"conformal_quantile"`, or
+    `"conformal_full"`.
+
+  Defaults to `NULL` (for Bayesian models, all posterior draws are used;
+  for non-Bayesian models, no bootstrapping is performed). Note that
+  `ndraws` currently only has an effect for Bayesian models fit with
+  **brms** or **MCMCglmm**.
 
 - es_type:
 

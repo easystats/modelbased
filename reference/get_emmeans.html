@@ -17,7 +17,7 @@ wrappers around emmeans::emmeans() and emmeans::emtrends()."><meta property="og:
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -508,16 +508,23 @@ methods are ignored.</p></dd>
 
 
 <dt id="arg-iterations">iterations<a class="anchor" aria-label="anchor" href="#arg-iterations"></a></dt>
-<dd><p>This argument has two distinct effects, depending on the
-context. When <code>effectsize = "boot"</code>, it defines the number of bootstrap
-resamples used to calculate the effect size (via <code><a href="https://rdrr.io/pkg/bootES/man/bootES.html" class="external-link">bootES::bootES()</a></code>), and
-defaults to <code>200</code> in this case. For Bayesian models used in <code><a href="estimate_means.html">estimate_means()</a></code>,
-<code><a href="estimate_slopes.html">estimate_slopes()</a></code>, or <code><a href="estimate_contrasts.html">estimate_contrasts()</a></code> (and when
-<code>backend = "marginaleffects"</code>), it is passed to the <code>ndraws</code> argument of the
-related <code>marginaleffects</code> functions, and defines the number of posterior
-draws to sample from. If <code>NULL</code> (the default), all draws are used. Note
-that <code>ndraws</code> currently only has an effect for Bayesian models fit with
-<strong>brms</strong> or <strong>MCMCglmm</strong>.</p></dd>
+<dd><p>This argument has three distinct effects, depending on the
+context:</p><ul><li><p>When <code>effectsize = "boot"</code>, it defines the number of bootstrap resamples
+used to calculate the effect size (via <code><a href="https://rdrr.io/pkg/bootES/man/bootES.html" class="external-link">bootES::bootES()</a></code>), defaulting
+to <code>200</code>.</p></li>
+<li><p>For Bayesian models in <code><a href="estimate_means.html">estimate_means()</a></code>, <code><a href="estimate_slopes.html">estimate_slopes()</a></code>, or
+<code><a href="estimate_contrasts.html">estimate_contrasts()</a></code> (with <code>backend = "marginaleffects"</code>), it is passed
+to the <code>ndraws</code> argument of the underlying <code>marginaleffects</code> functions and
+defines the number of posterior draws to sample.</p></li>
+<li><p>For non-Bayesian models, setting <code>iterations</code> to a non-<code>NULL</code> value
+triggers an additional call to <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code> (with <code>R = iterations</code>) to compute bootstrapped estimates. In this case, you must also
+specify the <code>method</code> argument, which can be one of <code>"delta"</code>, <code>"boot"</code>,
+<code>"fwb"</code>, <code>"rsample"</code>, <code>"simulation"</code>, <code>"conformal_split"</code>,
+<code>"conformal_cv+"</code>, <code>"conformal_quantile"</code>, or <code>"conformal_full"</code>.</p></li>
+</ul><p>Defaults to <code>NULL</code> (for Bayesian models, all posterior draws are used; for
+non-Bayesian models, no bootstrapping is performed). Note that <code>ndraws</code>
+currently only has an effect for Bayesian models fit with <strong>brms</strong> or
+<strong>MCMCglmm</strong>.</p></dd>
 
 </dl></div>
 
