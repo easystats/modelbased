@@ -459,7 +459,18 @@ estimate_contrasts(
     case, you must also specify the `method` argument, which can be one
     of `"delta"`, `"boot"`, `"fwb"`, `"rsample"`, `"simulation"`,
     `"conformal_split"`, `"conformal_cv+"`, `"conformal_quantile"`, or
-    `"conformal_full"`.
+    `"conformal_full"`. Optionally, you can also pass `conf_type` (via
+    `...`) to specify the type of interval to construct, depending on
+    `method`:
+
+    - `"boot"`: `"perc"`, `"norm"`, `"basic"`, or `"bca"`
+
+    - `"fwb"`: `"perc"`, `"norm"`, `"wald"`, `"basic"`, `"bc"`, or
+      `"bca"`
+
+    - `"rsample"`: `"perc"` or `"bca"`
+
+    - `"simulation"`: `"perc"` or `"wald"`
 
   Defaults to `NULL` (for Bayesian models, all posterior draws are used;
   for non-Bayesian models, no bootstrapping is performed). Note that
