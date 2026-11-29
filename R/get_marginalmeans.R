@@ -344,6 +344,7 @@ get_marginalmeans <- function(
         joint_test = joint_test,
         omnibus_test = omnibus_test,
         null = dots$null,
+        inference_method = dots$method,
         vcov = vcov_means,
         equivalence = dots$equivalence
       )
@@ -723,7 +724,7 @@ get_marginalmeans <- function(
     "preserve_range", "coef_name", "slope", "ci", "model_info", "contrast_filter", "null",
     "iterations", "keep_iterations", "joint_test", "omnibus_test", "vcov",
     "equivalence", "context_effects", "renamed_focal", "re_intercept", "re_form_na",
-    "re_form_formula"
+    "re_form_formula", "inference_method"
   )
 }
 
