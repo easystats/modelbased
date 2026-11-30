@@ -13,6 +13,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex
       Predictors held at: species (Adelie), bill_len (44)
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -30,6 +31,7 @@
       Predictors modulated: sex
       Predictors held at: bill_len (44)
       Predictors averaged over a balanced grid: species
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -46,6 +48,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex
       Predictors averaged within levels of sex: species, bill_len
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -62,6 +65,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex
       Predictors averaged over the full sample: species, bill_len
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -96,6 +100,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex, bill_dep
       Predictors held at: species (Adelie), bill_len (44)
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -131,6 +136,7 @@
       Predictors modulated: sex, bill_dep
       Predictors held at: bill_len (44)
       Predictors averaged over a balanced grid: species
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -157,6 +163,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex, bill_dep
       Predictors averaged within levels of sex and bill_dep: species, bill_len
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -191,6 +198,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex, bill_dep
       Predictors averaged over the full sample: species, bill_len
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -215,6 +223,7 @@
       Variable predicted: body_mass
       Predictors modulated: bill_dep
       Predictors held at: species (Adelie), sex (female), bill_len (44)
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -240,6 +249,7 @@
       Predictors modulated: bill_dep
       Predictors held at: bill_len (44)
       Predictors averaged over a balanced grid: species, sex
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -258,6 +268,7 @@
       Variable predicted: body_mass
       Predictors modulated: bill_dep
       Predictors averaged within levels of bill_dep: species, sex, bill_len
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -282,6 +293,7 @@
       Variable predicted: body_mass
       Predictors modulated: bill_dep
       Predictors averaged over the full sample: species, sex, bill_len
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -302,6 +314,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex, species
       Predictors held at: bill_dep (17), bill_len (44)
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -322,6 +335,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex, species
       Predictors held at: bill_dep (17), bill_len (44)
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -342,6 +356,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex, species
       Predictors averaged within levels of sex and species: bill_dep, bill_len
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -362,6 +377,7 @@
       Variable predicted: body_mass
       Predictors modulated: sex, species
       Predictors averaged over the full sample: bill_dep, bill_len
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -380,6 +396,7 @@
       Variable predicted: cbind(incidence, size - incidence)
       Predictors modulated: period
       Random effects: Averaged over a balanced grid of cluster levels.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 ---
@@ -399,6 +416,7 @@
       Variable predicted: cbind(incidence, size - incidence)
       Predictors modulated: period
       Random effects: Conditional on a typical cluster.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 ---
@@ -418,6 +436,7 @@
       Variable predicted: cbind(incidence, size - incidence)
       Predictors modulated: period
       Random effects: Marginalized across clusters.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 ---
@@ -437,6 +456,7 @@
       Variable predicted: cbind(incidence, size - incidence)
       Predictors modulated: period
       Random effects: Conditional on a typical cluster.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 ---
@@ -455,6 +475,7 @@
       Predictors modulated: sex
       Predictors held at: body_mass (4.2e+03)
       Predictors averaged over a balanced grid: species
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the inverse-link-scale.
 
 ---
@@ -472,5 +493,6 @@
       Variable predicted: bill_dep
       Predictors modulated: sex
       Predictors averaged within levels of sex: species, body_mass
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 

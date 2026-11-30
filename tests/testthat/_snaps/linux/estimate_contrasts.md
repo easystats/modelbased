@@ -39,6 +39,7 @@
       
       Variable predicted: mpg
       Predictors contrasted: three, vs, am
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -56,6 +57,7 @@
       Variable predicted: mpg
       Predictors contrasted: am
       Predictors averaged over a balanced grid: three, vs
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 # estimate_contrasts - filtering works
@@ -75,6 +77,7 @@
       Variable predicted: neg_c_7
       Predictors contrasted: c172code
       Predictors averaged over a balanced grid: e16sex, c161sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -94,6 +97,7 @@
       Variable predicted: neg_c_7
       Predictors contrasted: c161sex
       Predictors averaged over a balanced grid: e16sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -146,6 +150,7 @@
       Predictors contrasted: barthtot
       Predictors held at: barthtot (65)
       Predictors averaged over a balanced grid: e16sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -177,6 +182,7 @@
       Variable predicted: neg_c_7
       Predictors contrasted: barthtot
       Predictors held at: barthtot (65)
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 # estimate_contrasts - simple contrasts and with - in levels works
@@ -196,6 +202,7 @@
       Variable predicted: Sepal.Length
       Predictors contrasted: Species
       Predictors held at: Sepal.Width (3.1)
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -227,6 +234,7 @@
       Variable predicted: alertness
       Predictors contrasted: time, coffee
       Predictors averaged over a balanced grid: sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -249,6 +257,7 @@
       Variable predicted: alertness
       Predictors contrasted: time
       Predictors averaged over a balanced grid: sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -365,6 +374,7 @@
       Predictors contrasted: mined, spp
       Predictors held at: cover (8.7e-11)
       Random effects: Averaged over a balanced grid of cluster levels.
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
       Contrasts are on the response-scale.
 
@@ -390,6 +400,7 @@
       Predictors contrasted: mined
       Predictors held at: cover (8.7e-11)
       Random effects: Averaged over a balanced grid of cluster levels.
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
       Contrasts are on the response-scale.
 
@@ -421,6 +432,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species, Petal.Width
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -451,6 +463,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species, Petal.Width=c(1, 2)
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -480,6 +493,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 # estimate_contrasts - test all combinations of contrast and by, with filtering
@@ -523,6 +537,7 @@
       
       Variable predicted: score
       Predictors contrasted: grp, time, x
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -550,6 +565,7 @@
       
       Variable predicted: score
       Predictors contrasted: grp, time
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -569,6 +585,7 @@
       
       Variable predicted: score
       Predictors contrasted: grp
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -587,6 +604,7 @@
       Variable predicted: score
       Predictors contrasted: grp
       Predictors averaged over a balanced grid: x
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -608,6 +626,7 @@
       
       Variable predicted: score
       Predictors contrasted: grp, time, x='a'
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -625,6 +644,7 @@
       
       Variable predicted: score
       Predictors contrasted: grp, time=1
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -642,6 +662,7 @@
       
       Variable predicted: score
       Predictors contrasted: grp
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -659,6 +680,7 @@
       
       Variable predicted: score
       Predictors contrasted: time=c(1,2)
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -675,5 +697,6 @@
       
       Variable predicted: score
       Predictors contrasted: grp, time=2
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
