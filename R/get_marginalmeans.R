@@ -628,15 +628,21 @@ get_marginalmeans <- function(
     conf_type,
     switch(
       dots$method,
-      boot = c("quantile", "perc", "norm", "basic", "bca"),
+      boot = c("quantile", "eti", "perc", "normal", "norm", "basic", "bca"),
       fwp = c(
-        "quantile", "perc", "norm", "wald", "basic", "bc", "bca"
+        "quantile", "perc", "eti", "norm", "normal", "wald", "basic", "bc", "bca"
       ),
       rsample = c("quantile", "perc", "bca"),
       simulation = c("quantile", "perc", "wald")
     )
   )
-  dots$conf_type <- switch(dots$conf_type, quantile = "perc", dots$conf_type)
+  dots$conf_type <- switch(
+    dots$conf_type,
+    quantile = "perc",
+    normal = ,
+    eti = "norm",
+    dots$conf_type
+  )
 
   list(
     estimated = do.call(marginaleffects::inferences, c(list(x, R = iterations), dots)),
