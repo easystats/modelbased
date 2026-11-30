@@ -907,7 +907,8 @@ equivalence_columns <- c(
     unique(c(
       coefficient_name, "Coefficient", "Slope", "Predicted", "Median", "Mean",
       "MAP", "SE", "CI_low", "CI_high", "Statistic", "df", "df_error", "pd",
-      "ps", "ROPE_low", "ROPE_high", "ROPE_Percentage", "p", "p_Equivalence"
+      "ps", "ROPE_low", "ROPE_high", "ROPE_Percentage", "p", "p_Equivalence",
+      "p_MAP"
     )),
     colnames(params)
   )

@@ -202,7 +202,7 @@ test_that("estimate_means, bootstrapped centrality", {
     centrality = "median",
     test = c("p_map", "pd")
   )
-  expect_named(means, c("Species", "p_MAP", "Median", "CI_low", "CI_high", "pd"))
+  expect_named(means, c("Species", "Median", "CI_low", "CI_high", "pd", "p_MAP"))
 })
 
 
