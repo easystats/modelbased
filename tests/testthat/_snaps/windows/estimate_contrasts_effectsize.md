@@ -16,6 +16,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -36,6 +37,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -62,6 +64,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -82,6 +85,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -108,6 +112,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -135,6 +140,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -161,6 +167,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 # estimate_contrasts - marginaleffects backend
@@ -180,6 +187,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -199,6 +207,7 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -218,5 +227,6 @@
       
       Variable predicted: Sepal.Width
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 

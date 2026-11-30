@@ -11,11 +11,19 @@ test_that("plots ordinal", {
   m <- MASS::polr(Species ~ Sepal.Width, data = iris)
   out <- estimate_means(m, by = "Sepal.Width")
   set.seed(123)
-  vdiffr::expect_doppelganger("plot-ordinal-1", plot(out, show_data = FALSE))
+  vdiffr::expect_doppelganger(
+    "plot-ordinal-1",
+    plot(out, show_data = FALSE),
+    variant = snapshot_variant()
+  )
 
   out <- estimate_relation(m, by = "Sepal.Width", verbose = FALSE)
   set.seed(123)
-  vdiffr::expect_doppelganger("plot-ordinal-2", plot(out, show_data = FALSE))
+  vdiffr::expect_doppelganger(
+    "plot-ordinal-2",
+    plot(out, show_data = FALSE),
+    variant = snapshot_variant()
+  )
 })
 
 
@@ -25,11 +33,19 @@ test_that("plots package ordinal", {
 
   out <- estimate_means(m1, by = "temp")
   set.seed(123)
-  vdiffr::expect_doppelganger("plot-ordinal-3", plot(out, show_data = FALSE))
+  vdiffr::expect_doppelganger(
+    "plot-ordinal-3",
+    plot(out, show_data = FALSE),
+    variant = snapshot_variant()
+  )
 
   out <- estimate_relation(m1, by = "temp", verbose = FALSE)
   set.seed(123)
-  vdiffr::expect_doppelganger("plot-ordinal-4", plot(out, show_data = FALSE))
+  vdiffr::expect_doppelganger(
+    "plot-ordinal-4",
+    plot(out, show_data = FALSE),
+    variant = snapshot_variant()
+  )
 })
 
 

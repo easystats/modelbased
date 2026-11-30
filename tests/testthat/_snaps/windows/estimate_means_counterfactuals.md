@@ -20,6 +20,7 @@
       Predictors modulated: spp
       Predictors averaged over a balanced grid: mined
       Random effects: Averaged over a balanced grid of cluster levels.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 ---
@@ -44,6 +45,7 @@
       Predictors modulated: spp
       Predictors averaged over the full sample: mined
       Random effects: Marginalized across clusters.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 ---
@@ -68,6 +70,7 @@
       Predictors modulated: spp
       Predictors averaged over a balanced grid: mined
       Random effects: Averaged over a balanced grid of cluster levels.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the inverse-link-scale.
 
 ---
@@ -92,6 +95,7 @@
       Predictors modulated: spp
       Predictors averaged over the full sample: mined
       Random effects: Marginalized across clusters.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the inverse-link-scale.
 
 ---
@@ -118,6 +122,7 @@
       Variable predicted: Reaction
       Predictors modulated: Days
       Random effects: Averaged over a balanced grid of cluster levels.
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -143,4 +148,5 @@
       Variable predicted: Reaction
       Predictors modulated: Days
       Random effects: Marginalized across clusters.
+      Standard errors and confidence intervals are based on the delta method.
 

@@ -128,6 +128,7 @@
       
       Variable predicted: Species
       Predictors modulated: Sepal.Width
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 ---
@@ -172,6 +173,7 @@
       
       Variable predicted: Species
       Predictors modulated: Sepal.Width
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the probs-scale.
 
 # estimate_means, print bracl
@@ -196,6 +198,7 @@
       Variable predicted: species
       Predictors modulated: island
       Predictors averaged over a balanced grid: sex
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the probs-scale.
 
 ---
@@ -220,5 +223,6 @@
       Variable predicted: species
       Predictors modulated: island
       Predictors averaged over a balanced grid: sex
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the probs-scale.
 
