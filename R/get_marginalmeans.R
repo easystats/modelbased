@@ -610,17 +610,7 @@ get_marginalmeans <- function(
   # validate correct "method" options
   dots$method <- insight::validate_argument(
     method,
-    c(
-      "delta",
-      "boot",
-      "fwb",
-      "rsample",
-      "simulation",
-      "conformal_split",
-      "conformal_cv+",
-      "conformal_quantile",
-      "conformal_full"
-    )
+    c("delta", "boot", "fwb", "rsample", "simulation")
   )
 
   # check if conf_type has correct option, if specified

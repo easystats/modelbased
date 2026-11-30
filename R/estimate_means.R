@@ -273,10 +273,9 @@
 #' alternatively obtain uncertainty intervals via `marginaleffects::inferences()`
 #' by specifying both `iterations` (number of resamples or draws) and `method`.
 #' Supported strategies include **bootstrap** resampling (`"boot"`, `"fwb"`,
-#' `"rsample"`), **simulation-based inference** (`"simulation"`), and
-#' **conformal prediction** intervals (`"conformal_split"`, `"conformal_cv+"`,
-#' `"conformal_quantile"`, `"conformal_full"`). See the `iterations` argument
-#' description and [`marginaleffects::inferences()`] for details.
+#' `"rsample"`) and **simulation-based inference** (`"simulation"`). See the
+#' `iterations` argument description and [`marginaleffects::inferences()`] for
+#' details.
 #'
 #' @section Predictions and contrasts at meaningful values (data grids):
 #'

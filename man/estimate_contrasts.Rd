@@ -337,10 +337,9 @@ defines the number of posterior draws to sample.
 triggers an additional call to \code{marginaleffects::inferences()} (with \code{R = iterations}) to compute standard errors and confidence intervals based on
 the delta-method, bootstrapping, simulations, or conformal predictions. In
 this case, you must also specify the \code{method} argument, which can be one of
-\code{"delta"}, \code{"boot"}, \code{"fwb"}, \code{"rsample"}, \code{"simulation"},
-\code{"conformal_split"}, \code{"conformal_cv+"}, \code{"conformal_quantile"}, or
-\code{"conformal_full"}. Optionally, you can also pass \code{conf_type} (via \code{...})
-to specify the type of interval to construct, depending on \code{method}:
+\code{"delta"}, \code{"boot"}, \code{"fwb"}, \code{"rsample"}, or \code{"simulation"}. Optionally,
+you can also pass \code{conf_type} (via \code{...}) to specify the type of interval
+to construct, depending on \code{method}:
 \itemize{
 \item \code{"boot"}: \code{"perc"}, \code{"norm"}, \code{"basic"}, or \code{"bca"}
 \item \code{"fwb"}: \code{"perc"}, \code{"norm"}, \code{"wald"}, \code{"basic"}, \code{"bc"}, or \code{"bca"}
@@ -683,10 +682,9 @@ combined with robust or clustered variance-covariance matrices via the
 alternatively obtain uncertainty intervals via \code{marginaleffects::inferences()}
 by specifying both \code{iterations} (number of resamples or draws) and \code{method}.
 Supported strategies include \strong{bootstrap} resampling (\code{"boot"}, \code{"fwb"},
-\code{"rsample"}), \strong{simulation-based inference} (\code{"simulation"}), and
-\strong{conformal prediction} intervals (\code{"conformal_split"}, \code{"conformal_cv+"},
-\code{"conformal_quantile"}, \code{"conformal_full"}). See the \code{iterations} argument
-description and \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}} for details.
+\code{"rsample"}) and \strong{simulation-based inference} (\code{"simulation"}). See the
+\code{iterations} argument description and \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}} for
+details.
 }
 
 \examples{

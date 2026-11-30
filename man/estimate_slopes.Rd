@@ -379,10 +379,9 @@ combined with robust or clustered variance-covariance matrices via the
 alternatively obtain uncertainty intervals via \code{marginaleffects::inferences()}
 by specifying both \code{iterations} (number of resamples or draws) and \code{method}.
 Supported strategies include \strong{bootstrap} resampling (\code{"boot"}, \code{"fwb"},
-\code{"rsample"}), \strong{simulation-based inference} (\code{"simulation"}), and
-\strong{conformal prediction} intervals (\code{"conformal_split"}, \code{"conformal_cv+"},
-\code{"conformal_quantile"}, \code{"conformal_full"}). See the \code{iterations} argument
-description and \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}} for details.
+\code{"rsample"}) and \strong{simulation-based inference} (\code{"simulation"}). See the
+\code{iterations} argument description and \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}} for
+details.
 }
 
 \examples{

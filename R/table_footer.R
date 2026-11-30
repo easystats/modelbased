@@ -21,6 +21,8 @@
   model_info <- info$model_info
   marginalization <- info$estimate
   rope <- info$equivalence
+  inference_method <- info$inference_method
+  iterations <- info$iterations
 
   # make sure we definitely have model information
   if (is.null(model_info) && !is.null(model)) {
@@ -214,6 +216,34 @@
         "cluster."
       )
     }
+  }
+
+  # Uncertainty estimation  ------------------------------------------------
+  # ------------------------------------------------------------------------
+
+  if (!model_info$is_bayesian) {
+    if (is.null(inference_method)) {
+      inference_method <- "delta"
+    }
+    table_footer <- paste0(
+      table_footer,
+      switch(
+        inference_method,
+        delta = "\nStandard errors and confidence intervals are based on the delta method.",
+        boot = ,
+        fwb = ,
+        rsample = paste0(
+          "\nConfidence intervals are based on bootstrap resampling (",
+          iterations,
+          " iterations)."
+        ),
+        simulation = paste0(
+          "\nConfidence intervals are based on simulation-based inference (",
+          iterations,
+          " iterations)."
+        )
+      )
+    )
   }
 
   # P-value adjustment footer ------------------------------------------------
