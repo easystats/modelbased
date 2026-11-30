@@ -191,7 +191,7 @@ data. It is a nice insight into the “true” underlying probabilities.
 `predicted`` ``<-`` `[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model``, keep_iterations ``=`` ``TRUE``, iterations ``=`` ``100``)`\
 \
 `# Format draws for plotting`\
-`iterations`` ``<-`` ``bayestestR``::`[`reshape_iterations`](https://rdrr.io/pkg/bayestestR/man/reshape_iterations.html)`(``predicted``)`\
+`iterations`` ``<-`` ``bayestestR``::`[`reshape_iterations`](https://easystats.github.io/bayestestR/reference/reshape_iterations.html)`(``predicted``)`\
 `iterations``$``group`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``iterations``$``iter_group``, ``iterations``$``Species``)`\
 \
 `iris`` ``|>`\
@@ -214,7 +214,7 @@ setting the iterations argument to some number (e.g., 50).
 `predicted`` ``<-`` `[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model``, keep_iterations ``=`` ``TRUE``, iterations ``=`` ``50``)`\
 \
 `# Format draws for plotting`\
-`iterations`` ``<-`` ``bayestestR``::`[`reshape_iterations`](https://rdrr.io/pkg/bayestestR/man/reshape_iterations.html)`(``predicted``)`\
+`iterations`` ``<-`` ``bayestestR``::`[`reshape_iterations`](https://easystats.github.io/bayestestR/reference/reshape_iterations.html)`(``predicted``)`\
 `iterations``$``group`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``iterations``$``iter_group``, ``iterations``$``Species``)`\
 \
 `p`` ``<-`` ``iris`` ``|>`\

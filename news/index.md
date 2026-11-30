@@ -678,7 +678,7 @@ CRAN release: 2025-12-08
 - Better formatting of the output for equivalence-tests, when the
   `equivalence` argument was used. Related docs were added. It is also
   possible to use
-  [`parameters::equivalence_test()`](https://rdrr.io/pkg/bayestestR/man/equivalence_test.html)
+  [`parameters::equivalence_test()`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)
   on *modelbased* objects.
 
 - Function calls are now saved as `call` attribute in *modelbased*

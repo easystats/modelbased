@@ -25,7 +25,7 @@ the following dataset:
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``333``)`\
 \
 `# Generate data`\
-`data`` ``<-`` ``bayestestR``::`[`simulate_correlation`](https://rdrr.io/pkg/bayestestR/man/simulate_correlation.html)`(``r ``=`` ``0.85``, n ``=`` ``1000``, names ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"y"``, ``"x"``)``, mean ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``100``, ``0``)``, sd ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``15``, ``1``)``)`\
+`data`` ``<-`` ``bayestestR``::`[`simulate_correlation`](https://easystats.github.io/bayestestR/reference/simulate_correlation.html)`(``r ``=`` ``0.85``, n ``=`` ``1000``, names ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"y"``, ``"x"``)``, mean ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``100``, ``0``)``, sd ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``15``, ``1``)``)`\
 \
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``data``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x``, ``y``)``)`` ``+`\
 `  `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(``)`

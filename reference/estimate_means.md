@@ -277,7 +277,7 @@ estimate_means(
   `iter_1`, `iter_2`, and so on. If `keep_iterations` is a positive
   number, only as many columns as indicated in `keep_iterations` will be
   added to the output. You can reshape them to a long format by running
-  [`bayestestR::reshape_iterations()`](https://rdrr.io/pkg/bayestestR/man/reshape_iterations.html).
+  [`bayestestR::reshape_iterations()`](https://easystats.github.io/bayestestR/reference/reshape_iterations.html).
 
 - backend:
 
@@ -308,7 +308,7 @@ estimate_means(
   [`insight::get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html),
   to functions from the **emmeans** or **marginaleffects** package, or
   to process Bayesian models via
-  [`bayestestR::describe_posterior()`](https://rdrr.io/pkg/bayestestR/man/describe_posterior.html).
+  [`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html).
   Examples:
 
   - [`insight::get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html):
@@ -336,7 +336,7 @@ estimate_means(
     `emtrends()`. Additional arguments can be passed to these functions.
 
   - Bayesian models: For Bayesian models, parameters are cleaned using
-    [`bayestestR::describe_posterior()`](https://rdrr.io/pkg/bayestestR/man/describe_posterior.html),
+    [`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html),
     thus, arguments like, for example, `centrality`, `rope_range`, or
     `test` are passed to that function.
 
@@ -406,11 +406,11 @@ estimates, while point estimates remain unchanged as returned by
 [`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html).
 However, if `centrality` is specified, the draws are treated as
 posterior draws and the output is summarized using
-[`bayestestR::describe_posterior()`](https://rdrr.io/pkg/bayestestR/man/describe_posterior.html).
+[`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html).
 In this case, additional indices such as the probability of direction
 (`"pd"`) or MAP-based *p*-values (`"p_map"`) can also be requested via
 the `test` argument (see
-[`bayestestR::describe_posterior()`](https://rdrr.io/pkg/bayestestR/man/describe_posterior.html)
+[`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html)
 for details).
 
 ## Predictions and contrasts at meaningful values (data grids)
