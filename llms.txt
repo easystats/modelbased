@@ -831,8 +831,8 @@ least-squares means*. <https://doi.org/10.32614/CRAN.package.emmeans>
   analysis](https://easystats.github.io/modelbased/articles/estimate_contrasts.md):
 - [How to use Mixed models to Estimate Individuals'
   Scores](https://easystats.github.io/modelbased/articles/estimate_grouplevel.md):
-- [What are, why use and how to get marginal
-  means](https://easystats.github.io/modelbased/articles/estimate_means.md):
+- [What are marginal means, why use them, and how to get
+  them?](https://easystats.github.io/modelbased/articles/estimate_means.md):
 - [Visualize effects and
   interactions](https://easystats.github.io/modelbased/articles/estimate_relation.md):
 - [Use a model to make

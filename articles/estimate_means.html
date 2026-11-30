@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>What are, why use and how to get marginal means • modelbased</title>
+<title>What are marginal means, why use them, and how to get them? • modelbased</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -19,7 +19,7 @@
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="What are, why use and how to get marginal means">
+<meta property="og:title" content="What are marginal means, why use them, and how to get them?">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -136,7 +136,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>What are, why use and how to get marginal means</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>What are marginal means, why use them, and how to get them?</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/easystats/modelbased/blob/main/vignettes/estimate_means.Rmd" class="external-link"><code>vignettes/estimate_means.Rmd</code></a></small>
@@ -145,22 +145,23 @@
 
     
     
-<p>This vignette will introduce the concept of <strong>marginal
-means</strong>.</p>
+<p>This vignette introduces the concept of <strong>estimated marginal
+means</strong> (also known as <em>model-based means</em> or <em>adjusted
+predictions</em>).</p>
 <div class="section level2">
 <h2 id="raw-means">Raw Means<a class="anchor" aria-label="anchor" href="#raw-means"></a>
 </h2>
 <p>The <a href="https://en.wikipedia.org/wiki/Iris_flower_data_set" class="external-link"><code>iris</code></a>
 dataset, available in base <code>R</code>, contains observations of
-three types of <em>iris</em> flowers (the <code>Species</code>
-variable); <em>Setosa</em>, <em>Versicolor</em> and <em>Virginica</em>,
-for which different features were measured, such as the length and width
-of the sepals and petals.</p>
-<p>A traditional starting point, when reporting such data, is to start
-by descriptive statistics. For instance, <strong>what is the mean
-<code>Sepal.Width</code> for each of the three species</strong>.</p>
-<p>We can compute the means very easily by grouping the observations by
-species, and then computing the mean and the standard deviation
+three species of <em>iris</em> flowers (<code>Species</code>:
+<em>setosa</em>, <em>versicolor</em>, and <em>virginica</em>), for which
+different features were measured, such as the length and width of the
+sepals and petals.</p>
+<p>A traditional starting point when reporting such data is descriptive
+statistics. For instance, <strong>what is the mean
+<code>Sepal.Width</code> for each of the three species?</strong></p>
+<p>We can compute these means easily by grouping the observations by
+<code>Species</code> and calculating the mean and standard deviation
 (SD):</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/easystats/" class="external-link">easystats</a></span><span class="op">)</span></span>
@@ -179,36 +180,35 @@ species, and then computing the mean and the standard deviation
 &gt; setosa     |     0.95 | 50 |         0
 &gt; versicolor |    -0.37 | 50 |         0
 &gt; virginica  |     0.71 | 50 |         0</code></pre>
-<p>We can also visualize it with a plot:</p>
+<p>We can also visualize the distribution with a plot:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">iris</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Species</span>, y <span class="op">=</span> <span class="va">Sepal.Width</span>, fill <span class="op">=</span> <span class="va">Species</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_violin.html" class="external-link">geom_violin</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html" class="external-link">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_violin.html" class="external-link">geom_violin</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html" class="external-link">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.05</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://easystats.github.io/see/reference/theme_modern.html" class="external-link">theme_modern</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="estimate_means_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="100%"></p>
-<p>However, these <strong>raw means</strong> might be biased, as the
-number of observations in each group might be different. Moreover, there
-might be some hidden covariance or mediation with other variables in the
-dataset, creating a “spurious” influence (confounding) on the means.</p>
-<p><strong>How can we take these influences into account while
-calculating means?</strong></p>
+<p>However, <strong>raw (unadjusted) means</strong> can be misleading
+when group sizes are unbalanced or when predictors covary with other
+variables in the dataset, creating a confounding influence on the group
+averages.</p>
+<p><strong>How can we account for other variables while estimating group
+means?</strong></p>
 </div>
 <div class="section level2">
 <h2 id="marginal-means">Marginal Means<a class="anchor" aria-label="anchor" href="#marginal-means"></a>
 </h2>
-<p>Another way of analysing the means is to actually
-<strong>statistically model them</strong>, rather than simply describe
-them as they appear in the data. For instance, we could fit a simple
-Bayesian linear regression modelling the relationship between
-<code>Species</code> and <code>Sepal.Width</code>.</p>
-<p>Marginal means are basically means extracted from a statistical
-model, and represent average of response variable (here,
-<code>Sepal.Width</code>) for each level of predictor variable (here,
-<code>Species</code>).</p>
+<p>Another way of analyzing group means is to <strong>statistically
+model them</strong>, rather than simply describing them as they appear
+in the raw data. For instance, we can fit a linear regression model
+relating <code>Species</code> to <code>Sepal.Width</code> and extract
+the expected values from the fitted model.</p>
+<p>Estimated marginal means represent the predicted average of the
+response variable (here, <code>Sepal.Width</code>) for each level of a
+focal predictor (here, <code>Species</code>):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/modelbased/">modelbased</a></span><span class="op">)</span></span>
-<span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Sepal.Width</span> <span class="op">~</span> <span class="va">Species</span>, data <span class="op">=</span> <span class="va">iris</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Sepal.Width</span> <span class="op">~</span> <span class="va">Species</span>, data <span class="op">=</span> <span class="va">iris</span><span class="op">)</span></span>
 <span><span class="va">means</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model</span>, by <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span>
 <span><span class="va">means</span></span></code></pre></div>
 <pre><code>&gt; Conditional Predictions
@@ -222,30 +222,30 @@ model, and represent average of response variable (here,
 &gt; Variable predicted: Sepal.Width
 &gt; Predictors modulated: Species
 &gt; Standard errors and confidence intervals are based on the delta method.</code></pre>
-<p>Note that the means computed here are the same as the raw means we
-created above, because we just have a single, categorical predictor in
-our model. For more complex models, we can adjust the predicted means
-for other confounders and, as a result, will also get <em>adjusted
+<p>Note that the means computed here are identical to the raw means
+above, because <code>Species</code> is the only predictor in the model.
+Once we include additional covariates, <code><a href="../reference/estimate_means.html">estimate_means()</a></code>
+adjusts the predictions for those variables, yielding <em>adjusted
 means</em>.</p>
-<p>We can now add these means, as well as the <a href="https://easystats.github.io/bayestestR/articles/credible_interval.html" class="external-link"><strong>credible
-interval (CI)</strong></a> representing the uncertainty of the
-estimation, as an overlay on the previous plot:</p>
+<p>We can overlay these model-based means and their <strong>95%
+confidence intervals (CI)</strong> onto the previous plot:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">iris</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Species</span>, y <span class="op">=</span> <span class="va">Sepal.Width</span>, fill <span class="op">=</span> <span class="va">Species</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_violin.html" class="external-link">geom_violin</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html" class="external-link">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">means</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Mean</span>, group <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_violin.html" class="external-link">geom_violin</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html" class="external-link">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.05</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">means</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Mean</span>, group <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">means</span>,</span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Mean</span>, ymin <span class="op">=</span> <span class="va">CI_low</span>, ymax <span class="op">=</span> <span class="va">CI_high</span><span class="op">)</span>,</span>
-<span>    size <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>    color <span class="op">=</span> <span class="st">"white"</span></span>
+<span>    size <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"black"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://easystats.github.io/see/reference/theme_modern.html" class="external-link">theme_modern</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">p</span></span></code></pre></div>
 <p><img src="estimate_means_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="100%"></p>
-<p>Note that <em>modelbased</em> provides some automated plotting
-capabilities for quick visual checks:</p>
+<p>Note that <strong>modelbased</strong> also provides built-in plotting
+methods (via the <strong>see</strong> package) for quick visual
+checks:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">means</span><span class="op">)</span></span></code></pre></div>
 <p><img src="estimate_means_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="100%"></p>
@@ -253,51 +253,52 @@ capabilities for quick visual checks:</p>
 <div class="section level2">
 <h2 id="complex-models">Complex Models<a class="anchor" aria-label="anchor" href="#complex-models"></a>
 </h2>
-<p>The power of marginal means resides in the fact that they can be
-estimated from much more complex models. For instance, we could fit a
+<p>The real strength of <code><a href="../reference/estimate_means.html">estimate_means()</a></code> lies in estimating
+adjusted means from more complex models. For instance, we can fit a
 model that takes into account the interaction with the other variable,
-<code>Petal.Width</code>. The estimated means will be “adjusted” (or
-will take into account) for variations of these other components.</p>
+<code>Petal.Width</code>. By default
+(<code>estimate = "typical"</code>), <code><a href="../reference/estimate_means.html">estimate_means()</a></code> holds
+continuous covariates at their mean value, thereby adjusting the group
+means for differences in <code>Petal.Width</code> across species:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Sepal.Width</span> <span class="op">~</span> <span class="va">Species</span> <span class="op">+</span> <span class="va">Petal.Width</span>, data <span class="op">=</span> <span class="va">iris</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Sepal.Width</span> <span class="op">~</span> <span class="va">Species</span> <span class="op">*</span> <span class="va">Petal.Width</span>, data <span class="op">=</span> <span class="va">iris</span><span class="op">)</span></span>
 <span><span class="va">means_complex</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model</span>, by <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span>
-<span></span>
 <span><span class="va">means_complex</span></span></code></pre></div>
 <pre><code>&gt; Conditional Predictions
 &gt; 
-&gt; Species    | Mean |   SE |       95% CI | t(146)
+&gt; Species    | Mean |   SE |       95% CI | t(144)
 &gt; ------------------------------------------------
-&gt; setosa     | 4.17 | 0.12 | [3.93, 4.42] |  33.89
-&gt; versicolor | 2.67 | 0.05 | [2.58, 2.76] |  59.07
-&gt; virginica  | 2.33 | 0.11 | [2.11, 2.54] |  21.39
+&gt; setosa     | 4.23 | 0.39 | [3.45, 5.00] |  10.83
+&gt; versicolor | 2.64 | 0.05 | [2.54, 2.74] |  52.14
+&gt; virginica  | 2.45 | 0.14 | [2.18, 2.72] |  18.04
 &gt; 
 &gt; Variable predicted: Sepal.Width
 &gt; Predictors modulated: Species
 &gt; Predictors held at: Petal.Width (1.2)
 &gt; Standard errors and confidence intervals are based on the delta method.</code></pre>
-<p>Now let’s add to our previous plot the marginal means from the more
-complex model (shown in purple) next to each other, which should help us
-notice how the adjusted means change depending on the predictors.</p>
+<p>Let’s add the adjusted means from this multivariable model (in
+purple) to our previous plot to see how accounting for
+<code>Petal.Width</code> changes the estimated group averages:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">means_complex</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Mean</span>, group <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, color <span class="op">=</span> <span class="st">"purple"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">means_complex</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Mean</span>, group <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, color <span class="op">=</span> <span class="st">"purple"</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">means_complex</span>,</span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Mean</span>, ymin <span class="op">=</span> <span class="va">CI_low</span>, ymax <span class="op">=</span> <span class="va">CI_high</span><span class="op">)</span>,</span>
-<span>    size <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>    size <span class="op">=</span> <span class="fl">0.8</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"purple"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <p><img src="estimate_means_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="100%"></p>
-<p>That’s interesting! It seems that after adjusting (“controlling for”)
-the model for petal characteristics, the differences between
-<code>Species</code> seem to be magnified!</p>
-<p><strong>But are these differences “significant”?</strong></p>
-<p>That’s where the contrast analysis comes into play! Click <a href="https://easystats.github.io/modelbased/articles/estimate_contrasts.html">here
-to read the tutorial on <strong>contrast analysis</strong></a>.</p>
-</div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
-</h2>
+<p>After controlling for <code>Petal.Width</code>, the differences in
+<code>Sepal.Width</code> between the three species become even more
+pronounced!</p>
+<p><strong>But are these differences statistically
+meaningful?</strong></p>
+<p>That is where contrast analysis comes into play. See the vignette on
+<a href="https://easystats.github.io/modelbased/articles/estimate_contrasts.html">contrast
+analysis</a> for details, or consult the <a href="https://easystats.github.io/modelbased/articles/technical_marginalization.html">marginalization
+methods vignette</a> to learn about different ways of averaging over
+covariates via the <code>estimate</code> argument.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
