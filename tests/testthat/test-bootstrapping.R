@@ -156,3 +156,42 @@ test_that("estimate_means, simulation", {
   means <- estimate_means(model, "Species", iterations = 20, method = "simulation")
   expect_equal(means$CI_low, c(3.48839, 2.48111, 2.33685), tolerance = 1e-3)
 })
+
+
+test_that("estimate_means, bootstrapped centrality", {
+  data(iris)
+  model <- lm(Sepal.Width ~ Species * Petal.Length, data = iris)
+
+  set.seed(123)
+  means <- estimate_means(model, "Species", iterations = 20, centrality = "mean")
+  expect_named(
+    means,
+    c(
+      "Species",
+      "ROPE_CI",
+      "Mean",
+      "CI_low",
+      "CI_high",
+      "pd",
+      "ROPE_low",
+      "ROPE_high",
+      "ROPE_Percentage"
+    )
+  )
+
+  means <- estimate_means(model, "Species", iterations = 20, centrality = "median")
+  expect_named(
+    means,
+    c(
+      "Species",
+      "ROPE_CI",
+      "Median",
+      "CI_low",
+      "CI_high",
+      "pd",
+      "ROPE_low",
+      "ROPE_high",
+      "ROPE_Percentage"
+    )
+  )
+})

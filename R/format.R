@@ -849,7 +849,7 @@ equivalence_columns <- c(
   # models - in this case, we want to modify the dots, so tidy output does not
   # use the Bayesian machinery.
   dots <- list(...)
-  if (!info$is_bayesian) {
+  if (!info$is_bayesian && is.null(dots$centrality)) {
     # check if user requested bootstrap or simulated draws for non-Bayesian models
     # modelbased sets default-values, when these arguments are not passed via
     # `...`. In this case, `...` do not contain the arguments "method" and

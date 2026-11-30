@@ -185,7 +185,9 @@
 #' Defaults to `NULL` (for Bayesian models, all posterior draws are used; for
 #' non-Bayesian models, no bootstrapping is performed). Note that `ndraws`
 #' currently only has an effect for Bayesian models fit with **brms** or
-#' **MCMCglmm**.
+#' **MCMCglmm**. For non-Bayesian models, if argument `centrality` is specified,
+#' bootstrapped samples will be treated as posterior draws, which returns the
+#' same statistics as for Bayesian models (by default, `pd` and `ROPE`).
 #' @param keep_iterations If `TRUE`, will keep all iterations (draws) of
 #' bootstrapped or Bayesian models. They will be added as additional columns
 #' named `iter_1`, `iter_2`, and so on. If `keep_iterations` is a positive
@@ -505,6 +507,14 @@
 #'   by = "Species",
 #'   iterations = 50,
 #'   method = "simulation"
+#' )
+#'
+#' # request "Bayesian indices" with `centrality`
+#' estimate_means(
+#'   model,
+#'   by = "Species",
+#'   iterations = 50,
+#'   centrality = "median"
 #' )
 #'
 #' # Methods that can be applied to it:

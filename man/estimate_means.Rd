@@ -190,7 +190,9 @@ on bootstrapping or simulations. In this case, you can also specify the
 Defaults to \code{NULL} (for Bayesian models, all posterior draws are used; for
 non-Bayesian models, no bootstrapping is performed). Note that \code{ndraws}
 currently only has an effect for Bayesian models fit with \strong{brms} or
-\strong{MCMCglmm}.}
+\strong{MCMCglmm}. For non-Bayesian models, if argument \code{centrality} is specified,
+bootstrapped samples will be treated as posterior draws, which returns the
+same statistics as for Bayesian models (by default, \code{pd} and \code{ROPE}).}
 
 \item{keep_iterations}{If \code{TRUE}, will keep all iterations (draws) of
 bootstrapped or Bayesian models. They will be added as additional columns
