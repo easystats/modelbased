@@ -309,6 +309,15 @@
 #' or the [marginaleffects book](https://marginaleffects.com/chapters/uncertainty.html)
 #' (*Arel-Bundock 2026*) for details.
 #'
+#' By default, bootstrap or simulation draws only affect uncertainty estimates,
+#' while point estimates remain unchanged as returned by
+#' `marginaleffects::inferences()`. However, if `centrality` is specified, the
+#' draws are treated as posterior draws and the output is summarized using
+#' [`bayestestR::describe_posterior()`]. In this case, additional indices such
+#' as the probability of direction (`"pd"`) or MAP-based *p*-values (`"p_map"`)
+#' can also be requested via the `test` argument (see
+#' [`bayestestR::describe_posterior()`] for details).
+#'
 #' @section Predictions and contrasts at meaningful values (data grids):
 #'
 #' To define representative values for focal predictors (specified in `by`,
@@ -514,7 +523,8 @@
 #'   model,
 #'   by = "Species",
 #'   iterations = 50,
-#'   centrality = "median"
+#'   centrality = "median",
+#'   test = c("pd", "p_map")
 #' )
 #'
 #' # Methods that can be applied to it:

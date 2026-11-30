@@ -346,6 +346,15 @@ type of confidence interval to construct can be specified via \code{ci_method}.
 See the \code{iterations} argument description, \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}},
 or the \href{https://marginaleffects.com/chapters/uncertainty.html}{marginaleffects book}
 (\emph{Arel-Bundock 2026}) for details.
+
+By default, bootstrap or simulation draws only affect uncertainty estimates,
+while point estimates remain unchanged as returned by
+\code{marginaleffects::inferences()}. However, if \code{centrality} is specified, the
+draws are treated as posterior draws and the output is summarized using
+\code{\link[bayestestR:describe_posterior]{bayestestR::describe_posterior()}}. In this case, additional indices such
+as the probability of direction (\code{"pd"}) or MAP-based \emph{p}-values (\code{"p_map"})
+can also be requested via the \code{test} argument (see
+\code{\link[bayestestR:describe_posterior]{bayestestR::describe_posterior()}} for details).
 }
 
 \section{Predictions and contrasts at meaningful values (data grids)}{
@@ -542,6 +551,15 @@ estimate_means(
   by = "Species",
   iterations = 50,
   method = "simulation"
+)
+
+# request "Bayesian indices" with `centrality`
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50,
+  centrality = "median",
+  test = c("pd", "p_map")
 )
 
 # Methods that can be applied to it:

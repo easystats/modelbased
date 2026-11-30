@@ -160,7 +160,13 @@
         ),
         dots
       ))
-      comparisons_args[c("method", "conf_type", "ci_method", "centrality")] <- NULL
+      comparisons_args[c(
+        "method",
+        "conf_type",
+        "ci_method",
+        "centrality",
+        "test"
+      )] <- NULL
       if (model_info$is_bayesian) {
         comparisons_args$ndraws <- iterations
       }

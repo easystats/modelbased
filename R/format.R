@@ -839,33 +839,22 @@ equivalence_columns <- c(
   # in contrasts.
   output_focal <- focal_terms[focal_terms %in% colnames(x)]
 
+  # we have to check dots and remove multiple matching arguments
+  dots <- list(...)
+  dots["method"] <- NULL
+  # check if we want to process non-Bayesian bootstrap draws as Bayesian-styled
+  # output or not
+  if (!info$is_bayesian && is.null(dots$centrality)) {
+    attr(x, "skip_bayesian_output") <- TRUE
+  } else {
+    attr(x, "skip_bayesian_output") <- FALSE
+  }
+
   # tidy output - we want to tidy the output, using `model_parameters()` or
   # `describe_posterior()` for Bayesian models. We also need to know how the
   # coefficient column is named, because we replace that column name with an
   # appropriate name of the predictions (e.g. "Difference", "Probability" or
   # "Mean")
-
-  # we have to check dots and check if we have bootstrap draws for non-Bayesian
-  # models - in this case, we want to modify the dots, so tidy output does not
-  # use the Bayesian machinery.
-  dots <- list(...)
-  if (!info$is_bayesian && is.null(dots$centrality)) {
-    # check if user requested bootstrap or simulated draws for non-Bayesian models
-    # modelbased sets default-values, when these arguments are not passed via
-    # `...`. In this case, `...` do not contain the arguments "method" and
-    # "iterations", which means that "parameters::model_parameters" considers
-    # these models as "Bayesian" marginaleffects object, using the
-    # Bayes-tidy-style. We don't want this for non-Bayesian models and have to
-    # explicitly set these arguments
-    iterations <- attr(x, "iterations", exact = TRUE)
-    inference_method <- attr(x, "inference_method", exact = TRUE)
-    # set arguments explicitly
-    if (!is.null(iterations) && !is.null(inference_method)) {
-      dots$method <- inference_method
-      dots$iterations <- iterations
-    }
-  }
-
   params <- .safe(suppressWarnings(do.call(
     parameters::model_parameters,
     c(list(x, ci = ci, diagnostic = NULL, verbose = FALSE), dots)
@@ -918,7 +907,8 @@ equivalence_columns <- c(
     unique(c(
       coefficient_name, "Coefficient", "Slope", "Predicted", "Median", "Mean",
       "MAP", "SE", "CI_low", "CI_high", "Statistic", "df", "df_error", "pd",
-      "ps", "ROPE_low", "ROPE_high", "ROPE_Percentage", "p", "p_Equivalence"
+      "ps", "ROPE_low", "ROPE_high", "ROPE_Percentage", "p", "p_Equivalence",
+      "p_MAP"
     )),
     colnames(params)
   )

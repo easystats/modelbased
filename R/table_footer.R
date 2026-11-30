@@ -422,19 +422,25 @@
 # Table footer slopes =========================================================
 
 .table_footer_slopes <- function(x, model = NULL, info = NULL) {
+  # grab meta-information
   model_info <- info$model_info
   rope <- info$equivalence
+  inference_method <- info$inference_method
+  iterations <- info$iterations
+  transform <- info$transform
+
   # make sure we definitely have model information
   if (is.null(model_info) && !is.null(model)) {
     model_info <- insight::model_info(model, response = 1)
   }
-  transform <- info$transform
 
   table_footer <- paste("\nMarginal effects estimated for", info$trend)
   if (!is.null(attributes(x)$slope)) {
     table_footer <- paste0(table_footer, "\nType of slope was ", attributes(x)$slope)
   }
+
   # ordinal models, emmeans backend: tell user about the prediction mode
+  # --------------------------------------------------------------------
   if (!is.null(info$ordinal_mode)) {
     table_footer <- paste0(
       table_footer,
@@ -443,6 +449,9 @@
       "-scale."
     )
   }
+
+  # Scale
+  # --------------------------------------------------------------------
   if (isTRUE(model_info$is_linear) && !isTRUE(transform)) {
     # add information about response transformation
     trans_fun <- .safe(insight::find_transformation(model))
@@ -455,7 +464,40 @@
       )
     }
   }
-  # ROPE?
+
+  # Uncertainty estimation  ------------------------------------------------
+  # ------------------------------------------------------------------------
+
+  if (!model_info$is_bayesian) {
+    if (is.null(inference_method)) {
+      inference_method <- "delta"
+    }
+    # skip footer-info for delta-method for now...
+    if (!identical(inference_method, "delta")) {
+      table_footer <- paste0(
+        table_footer,
+        switch(
+          inference_method,
+          boot = ,
+          fwb = ,
+          rsample = paste0(
+            "\nConfidence intervals are based on bootstrap resampling (",
+            iterations,
+            " iterations)."
+          ),
+          simulation = paste0(
+            "\nConfidence intervals are based on simulation-based inference (",
+            iterations,
+            " iterations)."
+          ),
+          "\nStandard errors and confidence intervals are based on the delta method."
+        )
+      )
+    }
+  }
+
+  # ROPE? -----------------------------------------------------------------
+  # -----------------------------------------------------------------------
   if (!is.null(rope)) {
     table_footer <- paste0(
       table_footer,
