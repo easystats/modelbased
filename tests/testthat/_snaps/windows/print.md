@@ -141,6 +141,7 @@
       Variable predicted: neg_c_7
       Predictors modulated: c12hour, c172code, c161sex
       Predictors held at: barthtot (65)
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -263,6 +264,7 @@
       
       Variable predicted: neg_c_7
       Predictors modulated: c12hour, barthtot = [sd], c161sex, c172code, e16sex
+      Standard errors and confidence intervals are based on the delta method.
 
 # estimate_means - using display() to print multiple by's
 
@@ -299,7 +301,8 @@
       | 100     | high level of education         | Female  | 13.21 | 0.84 | (11.56, 14.85) | 15.75  |
       +=========+=================================+=========+=======+======+================+========+
       | Variable predicted: neg_c_7<br>Predictors modulated: c12hour = c(50, 100), c172code,         |
-      | c161sex<br>Predictors held at: barthtot (65)                                                 |
+      | c161sex<br>Predictors held at: barthtot (65)<br>Standard errors and confidence intervals     |
+      | are based on the delta method.                                                               |
       +=========+=================================+=========+=======+======+================+========+
       Table: Conditional Predictions 
 
@@ -352,6 +355,7 @@
       
       Variable predicted: neg_c_7
       Predictors modulated: c161sex, c172code, e16sex, nur_pst
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -402,6 +406,7 @@
       
       Variable predicted: neg_c_7
       Predictors modulated: c161sex, c172code, e16sex, nur_pst
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -445,7 +450,7 @@
       Female  | high level of education         | male   | Care Level 3/3+ | 0      | 11.00 | 2.28 | [  6.51, 15.49] |   4.82
       Male    | low level of education          | female | Care Level 3/3+ | 0      |  8.50 | 1.61 | [  5.33, 11.67] |   5.27
       Female  | low level of education          | female | Care Level 3/3+ | 0      |  8.67 | 1.32 | [  6.08, 11.26] |   6.58
-      Male    | intermediate level of education | female | Care Level 3/3+ | 0      |  9.13 | 0.81 | [  7.54, 10.71] |  11.31
+      Male    | intermediate level of education | female | Care Level 3/3+ | 0      |  9.12 | 0.81 | [  7.54, 10.71] |  11.31
       Female  | intermediate level of education | female | Care Level 3/3+ | 0      |  9.78 | 0.76 | [  8.28, 11.27] |  12.86
       Male    | high level of education         | female | Care Level 3/3+ | 0      |  9.00 | 2.28 | [  4.51, 13.49] |   3.94
       Female  | high level of education         | female | Care Level 3/3+ | 0      |  9.00 | 1.32 | [  6.41, 11.59] |   6.83
@@ -488,6 +493,7 @@
       
       Variable predicted: neg_c_7
       Predictors modulated: c161sex, c172code, e16sex, nur_pst, negc7d
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -531,7 +537,7 @@
       Female  |                                 |        |                 |        | 11.00 | 2.28 | [  6.51, 15.49] |   4.82
       Male    | low level of education          | female |                 |        |  8.50 | 1.61 | [  5.33, 11.67] |   5.27
       Female  |                                 |        |                 |        |  8.67 | 1.32 | [  6.08, 11.26] |   6.58
-      Male    | intermediate level of education |        |                 |        |  9.13 | 0.81 | [  7.54, 10.71] |  11.31
+      Male    | intermediate level of education |        |                 |        |  9.12 | 0.81 | [  7.54, 10.71] |  11.31
       Female  |                                 |        |                 |        |  9.78 | 0.76 | [  8.28, 11.27] |  12.86
       Male    | high level of education         |        |                 |        |  9.00 | 2.28 | [  4.51, 13.49] |   3.94
       Female  |                                 |        |                 |        |  9.00 | 1.32 | [  6.41, 11.59] |   6.83
@@ -574,6 +580,7 @@
       
       Variable predicted: neg_c_7
       Predictors modulated: c161sex, c172code, e16sex, nur_pst, negc7d
+      Standard errors and confidence intervals are based on the delta method.
 
 # estimate_means - protect integers
 
@@ -596,6 +603,7 @@
       Variable predicted: neg_c_7
       Predictors modulated: c160age=[fivenum], c161sex
       Predictors held at: barthtot (65), e16sex (male)
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -621,6 +629,7 @@
       Predictors modulated: c160age=[fivenum], c161sex
       Predictors held at: barthtot (65)
       Predictors averaged over a balanced grid: e16sex
+      Standard errors and confidence intervals are based on the delta method.
 
 # estimate_contrasts - by with special character
 
@@ -644,6 +653,7 @@
       
       Variable predicted: neg_c_7
       Predictors contrasted: c172code
+      Standard errors and confidence intervals are based on the delta method.
       p-value adjustment method: Holm (1979)
 
 ---
@@ -695,6 +705,7 @@
       
       Variable predicted: neg_c_7
       Predictors contrasted: c172code, barthtot = [sd]
+      Standard errors and confidence intervals are based on the delta method.
       p-value adjustment method: Holm (1979)
 
 ---
@@ -719,6 +730,7 @@
       
       Variable predicted: neg_c_7
       Predictors contrasted: c172code
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -770,6 +782,7 @@
       
       Variable predicted: neg_c_7
       Predictors contrasted: c172code, barthtot = [sd]
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 # estimate_means - by is list
@@ -791,6 +804,7 @@
       Variable predicted: neg_c_7
       Predictors modulated: c172code = c('low', 'high'), c161sex = c('Female', 'Male')
       Predictors averaged over a balanced grid: e16sex
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -811,6 +825,7 @@
       Variable predicted: neg_c_7
       Predictors modulated: c172code = c('low', 'high'), c161sex = c('Female', 'Male')
       Predictors averaged over a balanced grid: e16sex
+      Standard errors and confidence intervals are based on the delta method.
 
 # estimate_epectation - don't print empty RE columns
 
@@ -832,6 +847,7 @@
       Variable predicted: count
       Predictors modulated: spp
       Predictors held at: mined (yes)
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the conditional-scale.
 
 # print - layouts and include data grid
@@ -849,6 +865,7 @@
       
       Variable predicted: Petal.Length
       Predictors modulated: Species
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -865,6 +882,7 @@
       
       Variable predicted: Petal.Length
       Predictors modulated: Species
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -881,6 +899,7 @@
       
       Variable predicted: Petal.Length
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -898,6 +917,7 @@
       
       Variable predicted: Petal.Length
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -923,6 +943,7 @@
       Variable predicted: wt
       Predictors modulated: qsec
       Predictors held at: mpg (20)
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -947,4 +968,5 @@
       Variable predicted: wt
       Predictors modulated: qsec
       Predictors held at: mpg (20)
+      Standard errors and confidence intervals are based on the delta method.
 

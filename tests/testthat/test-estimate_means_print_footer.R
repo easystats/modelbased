@@ -9,10 +9,22 @@ test_that("estimate_means - print footer for estimate types and re.form", {
 
   # one categorical
   model <- lm(body_mass ~ species + sex + bill_len, data = penguins)
-  expect_snapshot(print(estimate_means(model, "sex", estimate = "specific")))
-  expect_snapshot(print(estimate_means(model, "sex", estimate = "typical")))
-  expect_snapshot(print(estimate_means(model, "sex", estimate = "average")))
-  expect_snapshot(print(estimate_means(model, "sex", estimate = "population")))
+  expect_snapshot(
+    print(estimate_means(model, "sex", estimate = "specific")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, "sex", estimate = "typical")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, "sex", estimate = "average")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, "sex", estimate = "population")),
+    variant = snapshot_variant()
+  )
 
   # warnings
   expect_no_warning(estimate_means(model, "sex", estimate = "average"))
@@ -20,26 +32,22 @@ test_that("estimate_means - print footer for estimate types and re.form", {
 
   # one categorical, one numeric
   model <- lm(body_mass ~ species + bill_dep * sex + bill_len, data = penguins)
-  expect_snapshot(print(estimate_means(
-    model,
-    c("sex", "bill_dep"),
-    estimate = "specific"
-  )))
-  expect_snapshot(print(estimate_means(
-    model,
-    c("sex", "bill_dep"),
-    estimate = "typical"
-  )))
-  expect_snapshot(print(estimate_means(
-    model,
-    c("sex", "bill_dep"),
-    estimate = "average"
-  )))
-  expect_snapshot(print(estimate_means(
-    model,
-    c("sex", "bill_dep"),
-    estimate = "population"
-  )))
+  expect_snapshot(
+    print(estimate_means(model, c("sex", "bill_dep"), estimate = "specific")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, c("sex", "bill_dep"), estimate = "typical")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, c("sex", "bill_dep"), estimate = "average")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, c("sex", "bill_dep"), estimate = "population")),
+    variant = snapshot_variant()
+  )
 
   # check warnings
   expect_warning(estimate_means(model, c("sex", "bill_dep"), estimate = "average"))
@@ -54,15 +62,22 @@ test_that("estimate_means - print footer for estimate types and re.form", {
 
   # one numeric
   model <- lm(body_mass ~ species + bill_dep + sex + bill_len, data = penguins)
-  expect_snapshot(print(estimate_means(model, "bill_dep", estimate = "specific")))
-  expect_snapshot(print(estimate_means(model, "bill_dep", estimate = "typical")))
-  expect_snapshot(print(estimate_means(
-    model,
-    "bill_dep",
-    estimate = "average",
-    verbose = FALSE
-  )))
-  expect_snapshot(print(estimate_means(model, "bill_dep", estimate = "population")))
+  expect_snapshot(
+    print(estimate_means(model, "bill_dep", estimate = "specific")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, "bill_dep", estimate = "typical")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, "bill_dep", estimate = "average", verbose = FALSE)),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, "bill_dep", estimate = "population")),
+    variant = snapshot_variant()
+  )
 
   # check warnings
   expect_warning(estimate_means(model, "bill_dep", estimate = "average"))
@@ -75,18 +90,22 @@ test_that("estimate_means - print footer for estimate types and re.form", {
 
   # two categorical
   model <- lm(body_mass ~ species * sex + bill_dep + bill_len, data = penguins)
-  expect_snapshot(print(estimate_means(
-    model,
-    c("sex", "species"),
-    estimate = "specific"
-  )))
-  expect_snapshot(print(estimate_means(model, c("sex", "species"), estimate = "typical")))
-  expect_snapshot(print(estimate_means(model, c("sex", "species"), estimate = "average")))
-  expect_snapshot(print(estimate_means(
-    model,
-    c("sex", "species"),
-    estimate = "population"
-  )))
+  expect_snapshot(
+    print(estimate_means(model, c("sex", "species"), estimate = "specific")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, c("sex", "species"), estimate = "typical")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, c("sex", "species"), estimate = "average")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(model, c("sex", "species"), estimate = "population")),
+    variant = snapshot_variant()
+  )
 
   # check warnings
   expect_no_warning(estimate_means(model, c("sex", "species"), estimate = "average"))
@@ -99,20 +118,22 @@ test_that("estimate_means - print footer for estimate types and re.form", {
     family = binomial
   )
 
-  expect_snapshot(print(estimate_means(m, by = "period", estimate = "typical")))
-  expect_snapshot(print(estimate_means(
-    m,
-    by = "period",
-    estimate = "typical",
-    re.form = NA
-  )))
-  expect_snapshot(print(estimate_means(m, by = "period", estimate = "average")))
-  expect_snapshot(print(estimate_means(
-    m,
-    by = "period",
-    estimate = "average",
-    re.form = NA
-  )))
+  expect_snapshot(
+    print(estimate_means(m, by = "period", estimate = "typical")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(m, by = "period", estimate = "typical", re.form = NA)),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(m, by = "period", estimate = "average")),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(estimate_means(m, by = "period", estimate = "average", re.form = NA)),
+    variant = snapshot_variant()
+  )
 
   # inverse link
   skip_if_not_installed("datawizard")
@@ -125,8 +146,11 @@ test_that("estimate_means - print footer for estimate types and re.form", {
   )
 
   # default is predict = "inverse_link"
-  expect_snapshot(print(estimate_means(m, "sex")))
+  expect_snapshot(print(estimate_means(m, "sex")), variant = snapshot_variant())
 
   # default is predict = "response"
-  expect_snapshot(print(estimate_means(m, "sex", estimate = "average")))
+  expect_snapshot(
+    print(estimate_means(m, "sex", estimate = "average")),
+    variant = snapshot_variant()
+  )
 })

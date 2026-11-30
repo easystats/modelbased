@@ -25,6 +25,7 @@
       Variable predicted: count
       Predictors modulated: mined, spp
       Random effects: Averaged over a balanced grid of cluster levels.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the inverse-link-scale.
 
 ---
@@ -62,6 +63,7 @@
       Variable predicted: count
       Predictors modulated: mined, spp
       Random effects: Averaged over a balanced grid of cluster levels.
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 ---
@@ -90,5 +92,6 @@
       
       Variable predicted: count
       Predictors modulated: mined, spp
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the inverse-link-scale.
 

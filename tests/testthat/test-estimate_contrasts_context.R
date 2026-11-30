@@ -66,7 +66,6 @@ test_that("estimate_contrast, context effects, linear", {
   )
   expect_identical(out$Level1, c("2009 - 2007", "2009 - 2008"))
 
-  skip_on_os(c("mac", "linux"))
   m <- lm(bill_dep ~ sex * year * (bill_len_between + bill_len_within), data = d)
   out <- estimate_contrasts(
     m,
@@ -75,21 +74,42 @@ test_that("estimate_contrast, context effects, linear", {
   )
   expect_identical(
     capture.output(out),
-    c(
-      "Conditional Contrasts",
-      "",
-      "sex    | year | Difference |   SE |         95% CI |     z |      p",
-      "-------------------------------------------------------------------",
-      "female | 2007 |      -0.28 | 0.08 | [-0.45, -0.12] | -3.41 | < .001",
-      "female | 2008 |      -0.26 | 0.06 | [-0.37, -0.15] | -4.47 | < .001",
-      "female | 2009 |      -0.24 | 0.10 | [-0.42, -0.05] | -2.47 |  0.013",
-      "male   | 2007 |      -0.46 | 0.10 | [-0.65, -0.26] | -4.60 | < .001",
-      "male   | 2008 |      -0.28 | 0.06 | [-0.40, -0.15] | -4.41 | < .001",
-      "male   | 2009 |      -0.10 | 0.10 | [-0.30,  0.11] | -0.93 |  0.355",
-      "",
-      "Variable predicted: bill_dep",
-      "Predictors contrasted: bill_len_between, bill_len_within",
-      "p-values are uncorrected."
+    switch(
+      snapshot_variant(),
+      linux = c(
+        "Conditional Contrasts",
+        "",
+        "sex    | year | Difference |   SE |         95% CI |     z |      p",
+        "-------------------------------------------------------------------",
+        "female | 2007 |      -0.28 | 0.08 | [-0.45, -0.12] | -3.41 | < .001",
+        "female | 2008 |      -0.26 | 0.06 | [-0.37, -0.15] | -4.47 | < .001",
+        "female | 2009 |      -0.24 | 0.10 | [-0.42, -0.05] | -2.47 |  0.013",
+        "male   | 2007 |      -0.46 | 0.10 | [-0.65, -0.26] | -4.60 | < .001",
+        "male   | 2008 |      -0.28 | 0.06 | [-0.40, -0.15] | -4.41 | < .001",
+        "male   | 2009 |      -0.10 | 0.10 | [-0.30,  0.11] | -0.93 |  0.355",
+        "",
+        "Variable predicted: bill_dep",
+        "Predictors contrasted: bill_len_between, bill_len_within",
+        "Standard errors and confidence intervals are based on the delta method.",
+        "p-values are uncorrected."
+      ),
+      windows = c(
+        "Conditional Contrasts",
+        "",
+        "sex    | year | Difference |   SE |         95% CI |     z |      p",
+        "-------------------------------------------------------------------",
+        "female | 2007 |      -0.28 | 0.08 | [-0.45, -0.12] | -3.41 | < .001",
+        "female | 2008 |      -0.26 | 0.06 | [-0.37, -0.15] | -4.47 | < .001",
+        "female | 2009 |      -0.24 | 0.10 | [-0.42, -0.05] | -2.47 |  0.013",
+        "male   | 2007 |      -0.46 | 0.10 | [-0.65, -0.26] | -4.60 | < .001",
+        "male   | 2008 |      -0.28 | 0.06 | [-0.40, -0.15] | -4.41 | < .001",
+        "male   | 2009 |      -0.10 | 0.10 | [-0.30,  0.11] | -0.93 |  0.355",
+        "",
+        "Variable predicted: bill_dep",
+        "Predictors contrasted: bill_len_between, bill_len_within",
+        "Standard errors and confidence intervals are based on the delta method.",
+        "p-values are uncorrected."
+      )
     )
   )
   out <- estimate_contrasts(
@@ -99,18 +119,36 @@ test_that("estimate_contrast, context effects, linear", {
   )
   expect_identical(
     capture.output(out),
-    c(
-      "Conditional Contrasts",
-      "",
-      "Level1 | Level2 | year | Difference |   SE |        95% CI |     z |     p",
-      "--------------------------------------------------------------------------",
-      "male   | female | 2007 |      -0.17 | 0.13 | [-0.43, 0.08] | -1.33 | 0.183",
-      "male   | female | 2008 |      -0.02 | 0.09 | [-0.18, 0.15] | -0.18 | 0.854",
-      "male   | female | 2009 |       0.14 | 0.14 | [-0.14, 0.42] |  0.99 | 0.320",
-      "",
-      "Variable predicted: bill_dep",
-      "Predictors contrasted: bill_len_between, bill_len_within",
-      "p-values are uncorrected."
+    switch(
+      snapshot_variant(),
+      linux = c(
+        "Conditional Contrasts",
+        "",
+        "Level1 | Level2 | year | Difference |   SE |        95% CI |     z |     p",
+        "--------------------------------------------------------------------------",
+        "male   | female | 2007 |      -0.17 | 0.13 | [-0.43, 0.08] | -1.33 | 0.183",
+        "male   | female | 2008 |      -0.02 | 0.09 | [-0.18, 0.15] | -0.18 | 0.854",
+        "male   | female | 2009 |       0.14 | 0.14 | [-0.14, 0.42] |  0.99 | 0.320",
+        "",
+        "Variable predicted: bill_dep",
+        "Predictors contrasted: bill_len_between, bill_len_within",
+        "Standard errors and confidence intervals are based on the delta method.",
+        "p-values are uncorrected."
+      ),
+      windows = c(
+        "Conditional Contrasts",
+        "",
+        "Level1 | Level2 | year | Difference |   SE |        95% CI |     z |     p",
+        "--------------------------------------------------------------------------",
+        "male   | female | 2007 |      -0.17 | 0.13 | [-0.43, 0.08] | -1.33 | 0.183",
+        "male   | female | 2008 |      -0.02 | 0.09 | [-0.18, 0.15] | -0.18 | 0.854",
+        "male   | female | 2009 |       0.14 | 0.14 | [-0.14, 0.42] |  0.99 | 0.320",
+        "",
+        "Variable predicted: bill_dep",
+        "Predictors contrasted: bill_len_between, bill_len_within",
+        "Standard errors and confidence intervals are based on the delta method.",
+        "p-values are uncorrected."
+      )
     )
   )
 })

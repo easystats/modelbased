@@ -234,16 +234,19 @@ test_that("estimate_contrasts - Frequentist, Three factors 1", {
     tolerance = 1e-4
   )
   skip_on_ci()
-  expect_snapshot(print(
-    estimate_contrasts(
-      model,
-      contrast = c("vs", "am"),
-      by = "gear",
-      backend = "marginaleffects"
+  expect_snapshot(
+    print(
+      estimate_contrasts(
+        model,
+        contrast = c("vs", "am"),
+        by = "gear",
+        backend = "marginaleffects"
+      ),
+      zap_small = TRUE,
+      table_width = Inf
     ),
-    zap_small = TRUE,
-    table_width = Inf
-  ))
+    variant = snapshot_variant()
+  )
 })
 
 
@@ -807,38 +810,47 @@ test_that("estimate_contrasts - marginaleffects, comparisons, validate against p
   skip_if_not_installed("Formula")
   data(coffee_data, package = "modelbased")
   m <- lm(alertness ~ time * coffee + sex, data = coffee_data)
-  expect_snapshot(print(
-    estimate_contrasts(
-      m,
-      c("time", "coffee"),
-      backend = "marginaleffects",
-      p_adjust = "none"
+  expect_snapshot(
+    print(
+      estimate_contrasts(
+        m,
+        c("time", "coffee"),
+        backend = "marginaleffects",
+        p_adjust = "none"
+      ),
+      zap_small = TRUE,
+      table_width = Inf
     ),
-    zap_small = TRUE,
-    table_width = Inf
-  ))
-  expect_snapshot(print(
-    estimate_contrasts(
-      m,
-      c("time", "coffee"),
-      backend = "marginaleffects",
-      p_adjust = "none",
-      comparison = ratio ~ reference | coffee
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(
+      estimate_contrasts(
+        m,
+        c("time", "coffee"),
+        backend = "marginaleffects",
+        p_adjust = "none",
+        comparison = ratio ~ reference | coffee
+      ),
+      zap_small = TRUE,
+      table_width = Inf
     ),
-    zap_small = TRUE,
-    table_width = Inf
-  ))
-  expect_snapshot(print(
-    estimate_contrasts(
-      m,
-      c("time", "coffee"),
-      backend = "marginaleffects",
-      p_adjust = "none",
-      comparison = "(b2-b1)=(b4-b3)"
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(
+      estimate_contrasts(
+        m,
+        c("time", "coffee"),
+        backend = "marginaleffects",
+        p_adjust = "none",
+        comparison = "(b2-b1)=(b4-b3)"
+      ),
+      zap_small = TRUE,
+      table_width = Inf
     ),
-    zap_small = TRUE,
-    table_width = Inf
-  ))
+    variant = snapshot_variant()
+  )
   out1 <- estimate_contrasts(
     m,
     c("time", "coffee"),
@@ -863,28 +875,34 @@ test_that("estimate_contrasts - marginaleffects, comparisons, validate against p
   )
   expect_equal(out1$Difference, -1.927659, tolerance = 1e-4)
   expect_equal(out1$Difference, (out2[5] - out2[3]), tolerance = 1e-4, ignore_attr = TRUE)
-  expect_snapshot(print(
-    estimate_contrasts(
-      m,
-      c("time", "coffee"),
-      backend = "marginaleffects",
-      p_adjust = "none",
-      comparison = "b5=b3"
+  expect_snapshot(
+    print(
+      estimate_contrasts(
+        m,
+        c("time", "coffee"),
+        backend = "marginaleffects",
+        p_adjust = "none",
+        comparison = "b5=b3"
+      ),
+      zap_small = TRUE,
+      table_width = Inf
     ),
-    zap_small = TRUE,
-    table_width = Inf
-  ))
+    variant = snapshot_variant()
+  )
 
   # validated against ggeffects::test_predictions()
   data(efc, package = "modelbased")
   efc <- datawizard::to_factor(efc, c("c161sex", "c172code", "e16sex", "e42dep"))
   fit <- lm(neg_c_7 ~ c12hour + barthtot + c161sex + e42dep * c172code, data = efc)
-  expect_snapshot(estimate_contrasts(
-    fit,
-    c("e42dep", "c172code"),
-    comparison = "b6-b3=0",
-    backend = "marginaleffects"
-  ))
+  expect_snapshot(
+    estimate_contrasts(
+      fit,
+      c("e42dep", "c172code"),
+      comparison = "b6-b3=0",
+      backend = "marginaleffects"
+    ),
+    variant = snapshot_variant()
+  )
   out <- estimate_contrasts(
     fit,
     c("e42dep", "c172code"),
@@ -959,14 +977,22 @@ test_that("estimate_contrasts - marginaleffects vs emmeans", {
   expect_equal(out7$estimate, out4$Difference, tolerance = 1e-3)
 
   # test p-adjust
-  expect_snapshot(estimate_contrasts(model, backend = "emmeans"))
-  expect_snapshot(estimate_contrasts(model, backend = "marginaleffects"))
-  expect_snapshot(estimate_contrasts(model, backend = "emmeans", p_adjust = "holm"))
-  expect_snapshot(estimate_contrasts(
-    model,
-    backend = "marginaleffects",
-    p_adjust = "holm"
-  ))
+  expect_snapshot(
+    estimate_contrasts(model, backend = "emmeans"),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    estimate_contrasts(model, backend = "marginaleffects"),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    estimate_contrasts(model, backend = "emmeans", p_adjust = "holm"),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    estimate_contrasts(model, backend = "marginaleffects", p_adjust = "holm"),
+    variant = snapshot_variant()
+  )
 })
 
 
@@ -1096,11 +1122,14 @@ test_that("estimate_contrasts - filtering works", {
   )
 
   fit <- lm(neg_c_7 ~ e16sex + c161sex * c172code, data = efc)
-  expect_snapshot(print(
-    estimate_contrasts(fit, c("c161sex", "c172code"), backend = "marginaleffects"),
-    table_width = Inf,
-    zap_small = TRUE
-  ))
+  expect_snapshot(
+    print(
+      estimate_contrasts(fit, c("c161sex", "c172code"), backend = "marginaleffects"),
+      table_width = Inf,
+      zap_small = TRUE
+    ),
+    variant = snapshot_variant()
+  )
   expect_snapshot(
     print(
       estimate_contrasts(fit, "c161sex", "c172code", backend = "marginaleffects"),
@@ -1424,11 +1453,14 @@ test_that("estimate_contrasts - filtering in `by` works", {
 
 test_that("estimate_contrasts - examples from docs work as intendec", {
   model <- lm(Sepal.Width ~ Species * Petal.Width, data = iris)
-  expect_snapshot(print(
-    estimate_contrasts(model, contrast = "Petal.Width", by = "Species"),
-    zap_small = TRUE,
-    table_width = Inf
-  ))
+  expect_snapshot(
+    print(
+      estimate_contrasts(model, contrast = "Petal.Width", by = "Species"),
+      zap_small = TRUE,
+      table_width = Inf
+    ),
+    variant = snapshot_variant()
+  )
   expect_snapshot(
     print(
       estimate_contrasts(model, contrast = c("Species", "Petal.Width"), length = 2),
@@ -1598,7 +1630,7 @@ test_that("estimate_contrast, slopes with emmeans-2", {
     transform = "exp",
     length = 3
   )
-  expect_snapshot(print(out, table_width = Inf))
+  expect_snapshot(print(out, table_width = Inf), variant = snapshot_variant())
   expect_identical(
     as.character(out$Level1),
     c(

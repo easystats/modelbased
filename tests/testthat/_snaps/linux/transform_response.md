@@ -20,6 +20,7 @@
       
       Variable predicted: dist
       Predictors modulated: speed
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the log-scale (consider `transform=TRUE`).
 
 ---
@@ -44,4 +45,5 @@
       
       Variable predicted: dist
       Predictors modulated: speed
+      Standard errors and confidence intervals are based on the delta method.
 

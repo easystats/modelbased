@@ -21,6 +21,7 @@
       Variable predicted: yield
       Predictors modulated: batch
       Predictors held at: temp (3.3e+02)
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 
 # estimate_relation for betareg
@@ -46,5 +47,6 @@
       Variable predicted: yield
       Predictors modulated: batch
       Predictors held at: temp (3.3e+02)
+      Standard errors and confidence intervals are based on the delta method.
       Predictions are on the response-scale.
 

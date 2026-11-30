@@ -299,7 +299,8 @@ test_that("plots, estimate_means works with Poisson", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     "plot-means-poisson-1-lines",
-    plot(x, show_data = TRUE, join_dots = TRUE)
+    plot(x, show_data = TRUE, join_dots = TRUE),
+    variant = snapshot_variant()
   )
   x <- estimate_means(dat_glm, "fa", backend = "marginaleffects")
   set.seed(123)
@@ -431,7 +432,8 @@ test_that("plots, at special values", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     "plot-expectation-fivenum.2",
-    plot(pr, show_data = FALSE, numeric_as_discrete = FALSE)
+    plot(pr, show_data = FALSE, numeric_as_discrete = FALSE),
+    variant = snapshot_variant()
   )
 })
 
@@ -578,7 +580,8 @@ test_that("plots, glm logistic inside bound", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     "plot-logistic-bounds-2",
-    plot(out1, show_data = FALSE, numeric_as_discrete = FALSE)
+    plot(out1, show_data = FALSE, numeric_as_discrete = FALSE),
+    variant = snapshot_variant()
   )
 })
 
@@ -590,7 +593,8 @@ test_that("plots no CI", {
   x <- estimate_means(model, by = "Species", backend = "marginaleffects")
   vdiffr::expect_doppelganger(
     "plot-means-no-ci-1",
-    plot(modelbased::visualisation_recipe(x, pointrange = list(geom = "point")))
+    plot(modelbased::visualisation_recipe(x, pointrange = list(geom = "point"))),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     "plot-means-no-ci-2",
@@ -598,12 +602,14 @@ test_that("plots no CI", {
       x,
       pointrange = list(geom = "point"),
       join_dots = FALSE
-    ))
+    )),
+    variant = snapshot_variant()
   )
   x <- estimate_means(model, by = "Sepal.Width", backend = "marginaleffects")
   vdiffr::expect_doppelganger(
     "plot-means-no_ci-3",
-    plot(modelbased::visualisation_recipe(x, show_data = FALSE, ribbon = "none"))
+    plot(modelbased::visualisation_recipe(x, show_data = FALSE, ribbon = "none")),
+    variant = snapshot_variant()
   )
 })
 
@@ -614,5 +620,9 @@ test_that("interaction of numerics (Johnson-Neyman)", {
   model <- lm(mpg ~ hp * wt, data = mtcars)
   slopes <- estimate_slopes(model, trend = "hp", by = "wt", length = 200)
   set.seed(123)
-  vdiffr::expect_doppelganger("plot-jonhson-neyman-1", plot(slopes))
+  vdiffr::expect_doppelganger(
+    "plot-jonhson-neyman-1",
+    plot(slopes),
+    variant = snapshot_variant()
+  )
 })
