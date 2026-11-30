@@ -77,6 +77,7 @@
       
       Variable predicted: qol
       Predictors contrasted: gender, employed, age
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -109,6 +110,7 @@
       
       Variable predicted: qol
       Predictors contrasted: gender, employed
+      Standard errors and confidence intervals are based on the delta method.
 
 ---
 
@@ -129,6 +131,7 @@
       
       Variable predicted: qol
       Predictors contrasted: employed
+      Standard errors and confidence intervals are based on the delta method.
 
 # estimate_contrasts - Random Effects Levels, interaction
 
@@ -146,4 +149,5 @@
       
       Variable predicted: qol
       Predictors contrasted: age, employed
+      Standard errors and confidence intervals are based on the delta method.
 

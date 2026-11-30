@@ -13,6 +13,7 @@
       Predictors contrasted: treatment
       Predictors averaged over the full sample: time, education, hospital, age, phq4
       Random effects: Marginalized across clusters.
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -32,5 +33,6 @@
       Predictors contrasted: treatment
       Predictors averaged over the full sample: education, hospital, age, phq4
       Random effects: Marginalized across clusters.
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 

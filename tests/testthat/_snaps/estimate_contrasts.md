@@ -29,6 +29,7 @@
       
       Variable predicted: mpg
       Predictors contrasted: vs, am
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 # estimate_contrasts - marginaleffects, comparisons, validate against predict
@@ -60,6 +61,7 @@
       Variable predicted: alertness
       Predictors contrasted: time, coffee
       Predictors averaged over a balanced grid: sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -81,6 +83,7 @@
       Variable predicted: alertness
       Predictors contrasted: time
       Predictors averaged over a balanced grid: sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 ---
@@ -99,6 +102,7 @@
       Variable predicted: alertness
       Predictors contrasted: time, coffee
       Predictors averaged over a balanced grid: sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
       Parameters:
       b2 = time [noon], coffee [coffee]
@@ -121,6 +125,7 @@
       Variable predicted: alertness
       Predictors contrasted: time, coffee
       Predictors averaged over a balanced grid: sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
       Parameters:
       b5 = time [noon], coffee [control]
@@ -142,6 +147,7 @@
       Predictors contrasted: e42dep, c172code
       Predictors held at: c12hour (42), barthtot (65)
       Predictors averaged over a balanced grid: c161sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
       Parameters:
       b6 = e42dep [slightly dependent], c172code [intermediate level of education]
@@ -165,6 +171,7 @@
       
       Variable predicted: y
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
       Contrasts are on the response-scale.
 
@@ -185,6 +192,7 @@
       
       Variable predicted: y
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
       Contrasts are on the inverse-link-scale.
 
@@ -206,6 +214,7 @@
       
       Variable predicted: y
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-value adjustment method: Holm (1979)
       Contrasts are on the response-scale.
 
@@ -226,6 +235,7 @@
       
       Variable predicted: y
       Predictors contrasted: Species
+      Standard errors and confidence intervals are based on the delta method.
       p-value adjustment method: Holm (1979)
       Contrasts are on the inverse-link-scale.
 
@@ -258,6 +268,7 @@
       Variable predicted: neg_c_7
       Predictors contrasted: c161sex, c172code
       Predictors averaged over a balanced grid: e16sex
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 # estimate_contrasts - examples from docs work as intendec
@@ -277,6 +288,7 @@
       Variable predicted: Sepal.Width
       Predictors contrasted: Petal.Width
       Predictors held at: Petal.Width (1.2)
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
 
 # estimate_contrast, slopes with emmeans-2
@@ -306,6 +318,7 @@
       
       Variable predicted: outcome
       Predictors contrasted: var_binom, var_cont
+      Standard errors and confidence intervals are based on the delta method.
       p-values are uncorrected.
       Contrasts are on the exp-transformed link-scale.
 
