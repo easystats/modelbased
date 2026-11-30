@@ -1,18 +1,18 @@
 # Data grids
 
-Sometimes, for instance for **visualization** purposes, we want to
-extract a **reference grid** (or *data grid*) of our dataset, that we
-will call a **visualisation matrix**. This reference grid usually
-contains the same variables than the original dataset, but reorganized
-in a particular, **balanced**, way. For instance, it might contain all
-the combinations of factors, or equally spread points of a continuous
-variable. These reference grids are often used as data for predictions
-of statistical models, to help us represent and understand them.
+Sometimes - for instance, for **visualization** purposes - we want to
+extract a **reference grid** (or *data grid*) from our dataset, which is
+also referred to as a **visualization matrix**. This reference grid
+usually contains the same variables as the original dataset, but
+reorganized in a **balanced** way: for example, containing all
+combinations of factor levels or equally spaced points of a continuous
+variable. These reference grids are commonly used to generate model
+predictions that help us visualize and understand statistical models.
 
 ## Simple linear regression
 
-For instance, let’s fit a simple linear model that models the
-relationship between `Sepal.Width` and `Sepal.Length`.
+Let’s fit a simple linear model describing the relationship between
+`Sepal.Width` and `Sepal.Length`:
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`easystats`](https://easystats.github.io/easystats/)`)`\
@@ -26,9 +26,10 @@ relationship between `Sepal.Width` and `Sepal.Length`.
     > (Intercept)  |        3.42 | 0.25 | [ 2.92, 3.92] |  13.48 | < .001
     > Sepal Length |       -0.06 | 0.04 | [-0.15, 0.02] |  -1.44 | 0.152
 
-The most obvious way of representing this model is to plot the data
-points and add the regression line using the `geom_smooth` function from
-`ggplot2`:
+The most straightforward way of representing this model is to plot the
+raw data points and add a regression line using
+[`geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)
+from **ggplot2**:
 
 \
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``iris``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Sepal.Length``, y ``=`` ``Sepal.Width``)``)`` ``+`\
@@ -38,16 +39,15 @@ points and add the regression line using the `geom_smooth` function from
 
 ![](visualisation_matrix_files/figure-html/unnamed-chunk-3-1.png)
 
-But how to “access” the data of this regression line? One good option is
-to select some values of of the predictor (`Sepal.Length`), and
-**predict** (using the base R
-[`predict()`](https://rdrr.io/r/stats/predict.html) method for now) the
-response (`Sepal.Width`) using the model. Using these *x* and *y*
-points, we can then create the regression line.
+But how can we access the underlying values of this regression line
+directly? One option is to select representative values of the predictor
+(`Sepal.Length`) and **predict** the response (`Sepal.Width`) from the
+model. Using these *x* and *y* coordinates, we can draw the regression
+line ourselves.
 
-Let’s try the
+Let’s try
 [`get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html)
-function from the **insight** package.
+from the **insight** package:
 
 \
 [`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``iris``[``"Sepal.Length"``]``)`
@@ -67,13 +67,12 @@ function from the **insight** package.
     > 7.50        
     > 7.90
 
-If we pass a numeric column to the function, it will return a vector of
-**equally spread points** (having the same range, i.e., the same minimum
-and maximum, than the original data). The default **length** is 10, but
-we can adjust that through the `length` argument. For instance, for
-linear relationships (i.e., a straight line), two points are in theory
-sufficient. Let’s generate predictions using this reference grid of the
-predictor.
+When we pass a numeric column to
+[`get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html),
+it returns a data frame of **equally spaced points** spanning the same
+range (minimum and maximum) as the original data. The default `length`
+is `10`, which we can adjust via the `length` argument. For a straight
+line, two points are sufficient:
 
 \
 `vizdata`` ``<-`` `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``iris``[``"Sepal.Length"``]``, length ``=`` ``2``)`\
@@ -87,8 +86,8 @@ predictor.
     > 4.30         |      3.15
     > 7.90         |      2.93
 
-Now that we have our *x* and *y* values, we can plot the line as an
-overlay to the actual data points:
+Now that we have our *x* and *y* coordinates, we can overlay the
+regression line onto the raw data points:
 
 \
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``iris``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Sepal.Length``, y ``=`` ``Sepal.Width``)``)`` ``+`\
@@ -98,18 +97,18 @@ overlay to the actual data points:
 
 ![](visualisation_matrix_files/figure-html/unnamed-chunk-6-1.png)
 
-As we can see, it is quite similar to the previous plot. So, when can
-this be useful?
+This reproduces the regression line from
+[`geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html).
+So when is creating a data grid manually particularly useful?
 
 ## Mixed models
 
-Data grids are useful to represent more complex models. For instance, in
-the models above, the **negative** relationship between the length and
-width of the sepals is in fact biased by the presence of three different
-species. One way of adjusting the model for this grouping structure is
-to add it as a **random effect** in a **mixed model**. In the model
-below, the “fixed” effects (the parameters of interest) will be adjusted
-(“averaged over”) to the random effects.
+Data grids are especially helpful for visualizing more complex models.
+In the model above, the apparent **negative** relationship between sepal
+length and width is actually confounded by the presence of three
+different iris species (Simpson’s paradox). One way to account for this
+grouping structure is to include `Species` as a **random effect** in a
+**mixed-effects model**:
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`lme4`](https://github.com/lme4/lme4/)`)`\
@@ -131,16 +130,16 @@ below, the “fixed” effects (the parameters of interest) will be adjusted
     > SD (Intercept: Species) |        0.57
     > SD (Residual)           |        0.29
 
-As we can see, when adjusting for the species, the relationship between
-the two variables **has become positive**!
+Once we account for species differences, the relationship between
+`Sepal.Length` and `Sepal.Width` becomes **positive**!
 
-We can represent it using the same procedure as above, but note that
-instead of using the base R
-[`predict()`](https://rdrr.io/r/stats/predict.html) function, we will be
-using
-[*get_predicted()*](https://easystats.github.io/insight/reference/get_predicted.html),
-from the **insight** package, which is a more robust and user-friendly
-version of [`predict()`](https://rdrr.io/r/stats/predict.html).
+We can visualize this population-level fixed effect using the same
+workflow as above. Instead of base R’s
+[`predict()`](https://rdrr.io/r/stats/predict.html), we use
+[`get_predicted()`](https://easystats.github.io/insight/reference/get_predicted.html)
+from **insight**, which automatically handles missing random-effects
+columns in `vizdata` (setting `re.form = NA`) and returns a clean
+prediction vector:
 
 \
 `vizdata`` ``<-`` `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``iris``[``"Sepal.Length"``]``)`\
@@ -155,9 +154,10 @@ version of [`predict()`](https://rdrr.io/r/stats/predict.html).
 
 ## Fixed variables
 
-The above way of constructing the reference grid, i.e., by providing a
-single column of data to the function, is almost equivalent to the
-following:
+Passing a single column to
+[`get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html)
+is similar to passing the entire data frame while specifying the focal
+predictor in `by`:
 
 \
 `vizdata`` ``<-`` `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``iris``, by ``=`` ``"Sepal.Length"``)`\
@@ -180,14 +180,14 @@ following:
     > 
     > Maintained constant: Sepal.Width, Petal.Length, Petal.Width, Species
 
-However, the other variables (present in the dataframe but not selected
-as `at`) are “fixed”, *i.e.*, they are maintained at specific values.
-This is useful when we have other variables in the model in whose effect
-we are not interested.
+Here, all remaining variables present in the data frame (i.e., those not
+listed in `by`) are held constant at representative values. This is
+useful when your model includes control variables whose effects you want
+to hold fixed while visualizing the focal predictor.
 
-By default, **factors** are fixed by their **“reference” level** and
-**numeric variables** are fixed at their **mean**. However, this can be
-easily changed:
+By default, **factors** are fixed at their **reference level** and
+**numeric variables** are fixed at their **mean**. Both defaults can be
+customized:
 
 \
 `vizdata`` ``<-`` `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``iris``, by ``=`` ``"Sepal.Length"``, numerics ``=`` ``"min"``)`\
@@ -212,13 +212,14 @@ easily changed:
 
 ## Target variables
 
-If more than one target variable is selected,
+When more than one variable is specified in `by`,
 [`get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html)
-will return the **combination** of them (*i.e.*, all unique values
-crossed together). This can be useful in the case of an **interaction**
-between a numeric variable and a factor.
+generates all **combinations** of their representative values (a full
+factorial grid). This is ideal for visualizing an **interaction**
+between a numeric predictor and a factor.
 
-Let’s visualise the regression line for each of the levels of `Species`:
+Let’s visualize the separate regression lines for each level of
+`Species`:
 
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Width`` ``~`` ``Sepal.Length`` ``*`` ``Species``, data ``=`` ``iris``)`\
@@ -259,29 +260,30 @@ Let’s visualise the regression line for each of the levels of `Species`:
 
 ## Preserve range
 
-However, it is generally not a good practice to extend the regression
-lines beyond the range of its original data, as it is the case here for
-the **red line**. The `preserve_range` option allows to remove
-observations that are “outside” the original dataset (however, the
-length should be increased to improve the precision toward the edges):
+In the plot above, the regression lines are extrapolated beyond the
+observed range of `Sepal.Length` within each species (most noticeably
+for the red *setosa* line). Setting `preserve_range = TRUE` restricts
+each group’s grid to its observed range in the original data (increasing
+`length` ensures smooth lines right up to the group boundaries):
 
 \
-`vizdata`` ``<-`` `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``iris``,`\
+`vizdata`` ``<-`` `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(`\
+`  ``iris``,`\
 `  by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Sepal.Length"``, ``"Species"``)``,`\
 `  length ``=`` ``100``,`\
 `  preserve_range ``=`` ``TRUE`\
 `)`\
 \
-`vizdata``$``Predicted_Sepal.Width`` ``<-`` `[`get_predicted`](https://easystats.github.io/insight/reference/get_predicted.html)`(``model``, ``vizdata``)`\
+`vizdata``$``Predicted`` ``<-`` `[`get_predicted`](https://easystats.github.io/insight/reference/get_predicted.html)`(``model``, ``vizdata``)`\
 \
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``iris``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Sepal.Length``, y ``=`` ``Sepal.Width``, color ``=`` ``Species``)``)`` ``+`\
 `  `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(``)`` ``+`\
-`  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted_Sepal.Width``)``, linewidth ``=`` ``1``)`` ``+`\
+`  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
 ![](visualisation_matrix_files/figure-html/unnamed-chunk-12-1.png)
 
-## Visualising an interaction between two numeric variables (three-way interaction)
+## Visualising an interaction between two numeric variables
 
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Petal.Length`` ``*`` ``Petal.Width``, data ``=`` ``iris``)`\
@@ -294,37 +296,24 @@ length should be increased to improve the precision toward the edges):
     > Petal Width                |       -1.24 | 0.22 | [-1.67, -0.81] |  -5.65 | < .001
     > Petal Length × Petal Width |        0.19 | 0.03 | [ 0.12,  0.25] |   5.62 | < .001
 
-This idea can also be used to visualise interactions between two numeric
-variables, **aka the nightmare of every scientist**. One possibility is
-to basically represent the relationship between the response and one
-predictor **at a few representative values of the second predictor**.
+Data grids can also be used to visualize interactions between two
+continuous variables. A common strategy is to plot the relationship
+between the response and the first predictor across **a few
+representative values of the second predictor** (a moderator).
 
-In this case, we will represent the regression line between
-`Sepal.Length` and `Petal.Length` and a 5 equally spaced values of
-`Petal.Length`, to get a feel for the interaction.
-
-We can obtain the right reference grid quite easily by chaining two data
-grids together as follows:
+Here, we evaluate the relationship between `Sepal.Length` and
+`Petal.Length` (using 10 equally spaced values) at 5 equally spaced
+values of `Petal.Width`. `length` accepts a vector with one value per
+focal variable:
 
 \
-`vizdata`` ``<-`` ``iris`` ``|>`\
-`  `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Petal.Length"``, ``"Petal.Width"``)``, length ``=`` ``10``)`` ``|>`\
-`  `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``"Petal.Width"``, length ``=`` ``5``, numerics ``=`` ``"all"``)`
+`vizdata`` ``<-`` `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``iris``, by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Petal.Length"``, ``"Petal.Width"``)``, length ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``10``, ``5``)``)`\
+`vizdata``$``Predicted`` ``<-`` `[`get_predicted`](https://easystats.github.io/insight/reference/get_predicted.html)`(``model``, ``vizdata``)`
 
-What did we do here? We started by generating a reference grid
-containing all the combinations between the 10 equally spread values of
-the two target variables, creating `10 * 10 = 100` rows. The next step
-was to reduce `Petal.Length` to a set of 5 values, but without touching
-the other variables (*i.e.*, keeping the 10 values created for
-`Petal.Length`). This was achieved using `numerics = "all"`.
-
-We can then visualise it as follows:
+We can then plot the resulting lines, coloring them by `Petal.Width`:
 
 \
-`vizdata``$``Predicted`` ``<-`` `[`get_predicted`](https://easystats.github.io/insight/reference/get_predicted.html)`(``model``, ``vizdata``)`\
-\
-`iris`` ``|>`\
-`  `[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(`[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Petal.Length``, y ``=`` ``Sepal.Length``, color ``=`` ``Petal.Width``)``)`` ``+`\
+[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``iris``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Petal.Length``, y ``=`` ``Sepal.Length``, color ``=`` ``Petal.Width``)``)`` ``+`\
 `  `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(``)`` ``+`\
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``, group ``=`` ``Petal.Width``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`scale_color_viridis_c`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``)`` ``+`\
@@ -332,18 +321,17 @@ We can then visualise it as follows:
 
 ![](visualisation_matrix_files/figure-html/unnamed-chunk-15-1.png)
 
-Such plot can be more clear by expressing the interaction variable in
-terms of deviations from the mean (as a standardized variable).
+Such plots often become easier to interpret when the moderator values
+are expressed in standard deviations from the mean:
 
 \
-`# Express values in an abstract way`\
 `vizdata``$``Petal.Width`` ``<-`` ``effectsize``::`[`format_standardize`](https://easystats.github.io/effectsize/reference/format_standardize.html)`(`\
 `  ``vizdata``$``Petal.Width``,`\
 `  reference ``=`` ``iris``$``Petal.Width`\
 `)`\
 \
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``iris``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Petal.Length``, y ``=`` ``Sepal.Length``)``)`` ``+`\
-`  ``# Only shapes from 21 to 25 have a fill aesthetic`\
+`  ``# Only shapes 21 to 25 support a fill aesthetic`\
 `  `[`geom_point2`](https://easystats.github.io/see/reference/geom_point2.html)`(`[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``fill ``=`` ``Petal.Width``)``, color ``=`` ``"white"``, shape ``=`` ``21``, size ``=`` ``5``)`` ``+`\
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``, color ``=`` ``Petal.Width``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`scale_color_viridis_d`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``direction ``=`` ``-``1``)`` ``+`\
@@ -352,18 +340,18 @@ terms of deviations from the mean (as a standardized variable).
 
 ![](visualisation_matrix_files/figure-html/unnamed-chunk-16-1.png)
 
-As the `Petal.Width` increases (becomes yellow), the coefficient between
-`Petal.Length` and `Sepal.Length` increases (the slope is more steep).
-Although, as we can guess, this in fact captures the underlying effect
-of species… **but we’ll leave discussing the meaningfulness of your
-models to you :)**
+As `Petal.Width` increases (toward yellow), the slope between
+`Petal.Length` and `Sepal.Length` becomes steeper. (In this dataset,
+this pattern largely reflects differences across the three iris
+species—but we leave substantive model interpretation to you!)
 
 ## `get_datagrid()` also runs directly on model objects
 
-To illustrate this, let’s set up a **general additive mixed model
-(GAMM)**, where we are going to specify a **smooth term** (a non-linear
-relationship; specified by [`s()`](https://rdrr.io/pkg/mgcv/man/s.html)
-function) and some **random effects** structure.
+You can also pass a fitted model object directly to
+[`get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html).
+To illustrate this, let’s fit a **generalized additive mixed model
+(GAMM)** with a non-linear smooth term
+([`s()`](https://rdrr.io/pkg/mgcv/man/s.html)) and a random intercept:
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(``gamm4``)`\
@@ -374,8 +362,8 @@ function) and some **random effects** structure.
 `  data ``=`` ``iris`\
 `)`
 
-One can directly extract the visualization matrix for this model by
-entering the entire object into the function:
+Extracting the visualization grid directly from the model object works
+out of the box:
 
 \
 [`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``model``, length ``=`` ``3``, include_random ``=`` ``FALSE``)`
@@ -394,8 +382,8 @@ entering the entire object into the function:
     > 1.30        |         7.90
     > 2.50        |         7.90
 
-We also skip the smooth term if we are interested only in the fixed
-effects:
+We can also omit the smooth term if we are only interested in the
+parametric fixed effects:
 
 \
 [`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``model``, length ``=`` ``3``, include_random ``=`` ``FALSE``, include_smooth ``=`` ``FALSE``)`
@@ -410,7 +398,7 @@ effects:
     > 
     > Maintained constant: Sepal.Length
 
-We can also include random effects:
+Or include the random-effects grouping variable in the grid:
 
 \
 [`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``model``, length ``=`` ``5``, include_random ``=`` ``TRUE``)`
@@ -435,25 +423,32 @@ We can also include random effects:
 
 ## Controlled standardized change
 
-Although the plot above is nice, and all, we would like the standardized
-changes in SD to be smoother (e.g., by increments of 1 SD). This can be
-achieved by first requesting the values that we want, and then
-**unstandardizing** it.
+In the numeric interaction plot above, the 5 equally spaced values of
+`Petal.Width` correspond to arbitrary fractions of standard deviations.
+If we instead want clean, standardized increments (such as -1\text{ SD},
+the mean, and +1\text{ SD}, or steps from -2\text{ SD} to +2\text{ SD}),
+we can use the `[sd]` shortcut (or `range = "sd"`) directly in
+[`get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html)
+or
+[`estimate_relation()`](https://easystats.github.io/modelbased/reference/estimate_expectation.md):
 
-Let’s use the same model as above, and then obtain a data grid with
-specific values for `Petal.Width`.
-
 \
-`vizdata`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Petal.Length`` ``*`` ``Petal.Width``, data ``=`` ``iris``)`` ``|>`\
-`  `[`get_datagrid`](https://easystats.github.io/insight/reference/get_datagrid.html)`(``by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Petal.Length"``, ``"Petal.Width = seq(-3, 3)"``)``)`` ``|>`\
-`  `[`unstandardize`](https://easystats.github.io/datawizard/reference/standardize.html)`(``vizdata``, select ``=`` ``"Petal.Width"``)`` ``|>`\
-`  `[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``vizdata``)`\
+`model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Petal.Length`` ``*`` ``Petal.Width``, data ``=`` ``iris``)`\
 \
-`vizdata``$``Petal.Width`` ``<-`` ``effectsize``::`[`format_standardize`](https://easystats.github.io/effectsize/reference/format_standardize.html)`(``vizdata``$``Petal.Width``, reference ``=`` ``iris``$``Petal.Width``)`\
+`vizdata`` ``<-`` `[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(`\
+`  ``model``,`\
+`  by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Petal.Length"``, ``"Petal.Width"``)``,`\
+`  range ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"range"``, ``"sd"``)``,`\
+`  length ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``10``, ``5``)`\
+`)`\
 \
-`# 6. Plot`\
+`vizdata``$``Petal.Width`` ``<-`` ``effectsize``::`[`format_standardize`](https://easystats.github.io/effectsize/reference/format_standardize.html)`(`\
+`  ``vizdata``$``Petal.Width``,`\
+`  reference ``=`` ``iris``$``Petal.Width`\
+`)`\
+\
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``iris``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Petal.Length``, y ``=`` ``Sepal.Length``)``)`` ``+`\
-`  `[`geom_point2`](https://easystats.github.io/see/reference/geom_point2.html)`(`[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``fill ``=`` ``Petal.Width``)``, shape ``=`` ``21``, size ``=`` ``5``)`` ``+`\
+`  `[`geom_point2`](https://easystats.github.io/see/reference/geom_point2.html)`(`[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``fill ``=`` ``Petal.Width``)``, color ``=`` ``"white"``, shape ``=`` ``21``, size ``=`` ``5``)`` ``+`\
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``, color ``=`` ``Petal.Width``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`scale_color_viridis_d`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``direction ``=`` ``-``1``)`` ``+`\
 `  `[`scale_fill_viridis_c`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``guide ``=`` ``"none"``)`` ``+`\
