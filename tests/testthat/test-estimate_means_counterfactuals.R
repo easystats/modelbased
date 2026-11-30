@@ -17,16 +17,16 @@ test_that("estimate_means() - counterfactuals", {
       zap_small = TRUE,
       table_width = Inf
     ),
-    variant = "windows"
-  ) # nolint
+    variant = snapshot_variant()
+  )
   expect_snapshot(
     print(
       estimate_means(m, "spp", backend = "marginaleffects", estimate = "population"),
       zap_small = TRUE,
       table_width = Inf
     ),
-    variant = "windows"
-  ) # nolint
+    variant = snapshot_variant()
+  )
 
   expect_snapshot(
     print(
@@ -34,8 +34,8 @@ test_that("estimate_means() - counterfactuals", {
       zap_small = TRUE,
       table_width = Inf
     ),
-    variant = "windows"
-  ) # nolint
+    variant = snapshot_variant()
+  )
   expect_snapshot(
     print(
       estimate_means(
@@ -48,8 +48,8 @@ test_that("estimate_means() - counterfactuals", {
       zap_small = TRUE,
       table_width = Inf
     ),
-    variant = "windows"
-  ) # nolint
+    variant = snapshot_variant()
+  )
 
   out1 <- estimate_means(m, "spp", backend = "marginaleffects", predict = "inverse_link")
   out2 <- estimate_means(m, "spp", backend = "emmeans")
@@ -66,14 +66,14 @@ test_that("estimate_means() - counterfactuals", {
       zap_small = TRUE,
       table_width = Inf
     ),
-    variant = "windows"
-  ) # nolint
+    variant = snapshot_variant()
+  )
   expect_snapshot(
     print(
       estimate_means(m, "Days", backend = "marginaleffects", estimate = "population"),
       zap_small = TRUE,
       table_width = Inf
     ),
-    variant = "windows"
-  ) # nolint
+    variant = snapshot_variant()
+  )
 })

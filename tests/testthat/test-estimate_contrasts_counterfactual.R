@@ -164,7 +164,7 @@ test_that("estimate_contrast, counterfactual, custom hypothesis", {
   expect_equal(out$Difference, -4.591834, tolerance = 1e-3)
   expect_identical(
     attributes(out)$table_footer[1],
-    "\nVariable predicted: QoL\nPredictors contrasted: treatment\nPredictors averaged over the full sample: education, hospital, age, phq4\nRandom effects: Marginalized across clusters.\np-values are uncorrected.\nParameters:\nb3 = treatment [0], time [2]\nb1 = treatment [0], time [1]\nb4 = treatment [1], time [2]\nb2 = treatment [1], time [1]\n"
+    "\nVariable predicted: QoL\nPredictors contrasted: treatment\nPredictors averaged over the full sample: education, hospital, age, phq4\nRandom effects: Marginalized across clusters.\nStandard errors and confidence intervals are based on the delta method.\np-values are uncorrected.\nParameters:\nb3 = treatment [0], time [2]\nb1 = treatment [0], time [1]\nb4 = treatment [1], time [2]\nb2 = treatment [1], time [1]\n"
   )
 })
 
@@ -244,5 +244,5 @@ test_that("estimate_contrast, counterfactual, snapshots, Level-columns", {
     estimate = "population",
     weights = "ipw"
   )
-  expect_snapshot(print(out, table_width = Inf), variant = "windows")
+  expect_snapshot(print(out, table_width = Inf), variant = snapshot_variant())
 })
