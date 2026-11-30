@@ -49,6 +49,7 @@ test_that("estimate_contrasts - joint test, 2-way", {
       "3   | 114 | 2.35 | 0.076",
       "",
       "Predictors averaged over a balanced grid: coffee",
+      "Standard errors and confidence intervals are based on the delta method.",
       "p-values are uncorrected.",
       "Null-hypothesis: Group means equal 16.20"
     )
@@ -74,6 +75,7 @@ test_that("estimate_contrasts - joint test, 2-way", {
       "3   | 114 | 2.35 | 0.076",
       "",
       "Predictors averaged within levels of time: coffee",
+      "Standard errors and confidence intervals are based on the delta method.",
       "p-values are uncorrected.",
       "Null-hypothesis: Group means equal 16.20"
     )
@@ -224,11 +226,9 @@ withr::with_options(
   test_that("estimate_contrasts - joint test, works with select printing", {
     data(coffee_data, package = "modelbased")
     m <- lm(alertness ~ time * coffee, data = coffee_data)
-    expect_snapshot(estimate_contrasts(
-      m,
-      contrast = "time",
-      by = "coffee",
-      comparison = "joint"
-    ))
+    expect_snapshot(
+      estimate_contrasts(m, contrast = "time", by = "coffee", comparison = "joint"),
+      variant = snapshot_variant()
+    )
   })
 )

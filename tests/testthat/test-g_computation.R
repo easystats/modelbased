@@ -65,7 +65,7 @@ test_that("estimate_contrasts - ATT and ATU", {
   # error - updated error msg
   expect_error(
     estimate_contrasts(mod, "win_big", newdata = subset(dat, win_big == 1)),
-    regex = "No rows returned"
+    regex = "It seems that"
   )
 })
 

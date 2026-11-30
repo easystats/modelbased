@@ -12,15 +12,15 @@ test_that("estimate_relation prints ordinal models correctly", {
   m <- suppressWarnings(insight::download_model("brms_categorical_2_num"))
   skip_if(is.null(m))
   out <- suppressWarnings(estimate_relation(m))
-  expect_snapshot(print(out, zap_small = TRUE), variant = "windows")
+  expect_snapshot(print(out, zap_small = TRUE), variant = snapshot_variant())
   out <- suppressWarnings(estimate_means(m, by = "Sepal.Width"))
-  expect_snapshot(print(out, zap_small = TRUE), variant = "windows")
+  expect_snapshot(print(out, zap_small = TRUE), variant = snapshot_variant())
 
   m <- MASS::polr(Species ~ Sepal.Width, data = iris)
   out <- estimate_relation(m, verbose = FALSE)
-  expect_snapshot(print(out, zap_small = TRUE), variant = "windows")
+  expect_snapshot(print(out, zap_small = TRUE), variant = snapshot_variant())
   out <- estimate_means(m, by = "Sepal.Width")
-  expect_snapshot(print(out, zap_small = TRUE), variant = "windows")
+  expect_snapshot(print(out, zap_small = TRUE), variant = snapshot_variant())
 
   # keep row column
   out <- suppressWarnings(estimate_relation(m, data = iris[1:3, ], verbose = FALSE))
@@ -289,7 +289,12 @@ test_that("estimate_means, backend emmeans, brms categorical", {
   skip_if(is.null(m))
 
   # one probability per response category
-  out <- suppressWarnings(estimate_means(m, "Sepal.Width", length = 3, backend = "emmeans"))
+  out <- suppressWarnings(estimate_means(
+    m,
+    "Sepal.Width",
+    length = 3,
+    backend = "emmeans"
+  ))
   expected <- as.data.frame(suppressWarnings(emmeans::emmeans(
     m,
     specs = c("Sepal.Width", "rep.meas"),
@@ -329,11 +334,11 @@ test_that("estimate_means, print bracl", {
 
   m <- brglm2::bracl(species ~ island + sex, data = penguins)
   out <- estimate_means(m, by = "island")
-  expect_snapshot(print(out, zap_small = TRUE), variant = "windows")
+  expect_snapshot(print(out, zap_small = TRUE), variant = snapshot_variant())
 
   m <- nnet::multinom(species ~ island + sex, data = penguins)
   out <- estimate_means(m, by = "island")
-  expect_snapshot(print(out, zap_small = TRUE), variant = "windows")
+  expect_snapshot(print(out, zap_small = TRUE), variant = snapshot_variant())
 })
 
 
