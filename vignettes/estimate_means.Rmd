@@ -1,5 +1,5 @@
 ---
-title: "What are, why use and how to get marginal means"
+title: "What are marginal means, why use them, and how to get them?"
 output:
   rmarkdown::html_vignette:
     toc: true
@@ -7,7 +7,7 @@ output:
     fig_height: 6
 tags: [r, estimate, marginal means, emmeans]
 vignette: >
-  %\VignetteIndexEntry{What are, why use and how to get marginal means}
+  %\VignetteIndexEntry{What are marginal means, why use them, and how to get them?}
   \usepackage[utf8]{inputenc}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options:
@@ -27,7 +27,7 @@ knitr::opts_chunk$set(
 )
 options(digits = 2)
 
-pkgs <- c("ggplot2", "easystats", "marginaleffects", "emmeans")
+pkgs <- c("ggplot2", "easystats", "marginaleffects")
 successfully_loaded <- vapply(pkgs, requireNamespace, TRUE, quietly = TRUE)
 
 if (getRversion() < "4.1.0") { # for native pipe
@@ -38,20 +38,17 @@ if (getRversion() < "4.1.0") { # for native pipe
 set.seed(333)
 ```
 
-This vignette will introduce the concept of **marginal means**.
+This vignette introduces the concept of **estimated marginal means** (also known as *model-based means* or *adjusted predictions*).
 
 ## Raw Means
 
-The [`iris`](https://en.wikipedia.org/wiki/Iris_flower_data_set) dataset,
-available in base `R`, contains observations of three types of *iris* flowers (the
-`Species` variable); *Setosa*, *Versicolor* and *Virginica*, for which different
+The [`iris`](https://en.wikipedia.org/wiki/Iris_flower_data_set) dataset, available in base `R`, contains observations of three species of *iris* flowers (`Species`: *setosa*, *versicolor*, and *virginica*), for which different
 features were measured, such as the length and width of the sepals and petals.
 
-A traditional starting point, when reporting such data, is to start by
-descriptive statistics. For instance, **what is the mean `Sepal.Width` for each of the three species**.
+A traditional starting point when reporting such data is descriptive statistics. For instance, **what is the mean `Sepal.Width` for each of the three species?**
 
-We can compute the means very easily by grouping the observations by species,
-and then computing the mean and the standard deviation (SD):
+We can compute these means easily by grouping the observations by `Species` and
+calculating the mean and standard deviation (SD):
 
 ```{r eval=successfully_loaded["easystats"]}
 library(easystats)
@@ -61,104 +58,84 @@ iris |>
   describe_distribution(select = "Sepal.Width")
 ```
 
-We can also visualize it with a plot:
+We can also visualize the distribution with a plot:
 
-```{r eval=successfully_loaded["ggplot2"]}
+```{r eval=all(successfully_loaded[c("easystats", "ggplot2")])}
 library(ggplot2)
+
 ggplot(iris, aes(x = Species, y = Sepal.Width, fill = Species)) +
-  geom_violin() +
-  geom_jitter(width = 0.05) +
+  geom_violin(alpha = 0.4) +
+  geom_jitter(width = 0.05, alpha = 0.5) +
   theme_modern()
 ```
 
-However, these **raw means** might be biased, as the number of observations in
-each group might be different. Moreover, there might be some hidden covariance or
-mediation with other variables in the dataset, creating a "spurious" influence
-(confounding) on the means.
+However, **raw (unadjusted) means** can be misleading when group sizes are unbalanced or when predictors covary with other variables in the dataset, creating a confounding influence on the group averages.
 
-**How can we take these influences into account while calculating means?**
+**How can we account for other variables while estimating group means?**
 
 ## Marginal Means
 
-Another way of analysing the means is to actually **statistically model them**,
-rather than simply describe them as they appear in the data. For instance, we
-could fit a simple Bayesian linear regression modelling the relationship between
-`Species` and `Sepal.Width`.
+Another way of analyzing group means is to **statistically model them**, rather than simply describing them as they appear in the raw data. For instance, we can fit a linear regression model relating `Species` to `Sepal.Width` and extract the expected values from the fitted model.
 
-Marginal means are basically means extracted from a statistical model, and
-represent average of response variable (here, `Sepal.Width`) for each level of
-predictor variable (here, `Species`).
+Estimated marginal means represent the predicted average of the response variable (here, `Sepal.Width`) for each level of a focal predictor (here, `Species`):
 
-
-```{r eval=all(successfully_loaded[c("emmeans", "marginaleffects")])}
-library(modelbased)
+```{r eval=all(successfully_loaded[c("easystats", "marginaleffects")])}
 model <- lm(Sepal.Width ~ Species, data = iris)
 means <- estimate_means(model, by = "Species")
 means
 ```
 
-Note that the means computed here are the same as the raw means we
-created above, because we just have a single, categorical predictor in our model. For more complex models, we can adjust the predicted means for other confounders and, as a result, will also get *adjusted means*.
+Note that the means computed here are identical to the raw means above, because `Species` is the only predictor in the model. Once we include additional covariates, `estimate_means()` adjusts the predictions for those variables, yielding *adjusted means*.
 
-We can now add these means, as well as the [**credible interval (CI)**](https://easystats.github.io/bayestestR/articles/credible_interval.html)
-representing the uncertainty of the estimation, as an overlay on the previous
-plot:
+We can overlay these model-based means and their **95% confidence intervals (CI)** onto the previous plot:
 
-```{r eval=all(successfully_loaded[c("emmeans", "marginaleffects", "ggplot2")])}
+```{r eval=all(successfully_loaded[c("easystats", "marginaleffects", "ggplot2")])}
 p <- ggplot(iris, aes(x = Species, y = Sepal.Width, fill = Species)) +
-  geom_violin() +
-  geom_jitter(width = 0.05) +
-  geom_line(data = means, aes(y = Mean, group = 1)) +
+  geom_violin(alpha = 0.4) +
+  geom_jitter(width = 0.05, alpha = 0.5) +
+  geom_line(data = means, aes(y = Mean, group = 1), linewidth = 0.8) +
   geom_pointrange(
     data = means,
     aes(y = Mean, ymin = CI_low, ymax = CI_high),
-    size = 1,
-    color = "white"
+    size = 0.8,
+    color = "black"
   ) +
-  theme_minimal()
+  theme_modern()
 p
 ```
 
+Note that **modelbased** also provides built-in plotting methods (via the **see** package) for quick visual checks:
 
-Note that *modelbased* provides some automated plotting capabilities for quick visual checks:
-
-```{r eval=all(successfully_loaded[c("emmeans", "marginaleffects", "ggplot2")])}
+```{r eval=all(successfully_loaded[c("easystats", "marginaleffects", "ggplot2")])}
 plot(means)
 ```
 
-
 ## Complex Models
 
-The power of marginal means resides in the fact that they can be estimated from
-much more complex models. For instance, we could fit a model that takes into
-account the interaction with the other variable, `Petal.Width`. The estimated means will be "adjusted" (or will take into
-account) for variations of these other components.
+The real strength of `estimate_means()` lies in estimating adjusted means from more complex models. For instance, we can fit a model that takes into
+account the interaction with the other variable, `Petal.Width`. By default (`estimate = "typical"`), `estimate_means()` holds continuous covariates at their mean value, thereby adjusting the group means for differences in `Petal.Width` across species:
 
-```{r eval=all(successfully_loaded[c("emmeans", "marginaleffects")])}
-model <- lm(Sepal.Width ~ Species + Petal.Width, data = iris)
+```{r eval=all(successfully_loaded[c("easystats", "marginaleffects")])}
+model <- lm(Sepal.Width ~ Species * Petal.Width, data = iris)
 means_complex <- estimate_means(model, by = "Species")
-
 means_complex
 ```
 
-Now let's add to our previous plot the marginal means from the more complex model (shown in purple) next to each other, which should help us notice how the adjusted means change depending on the predictors.
+Let's add the adjusted means from this multivariable model (in purple) to our previous plot to see how accounting for `Petal.Width` changes the estimated group averages:
 
-```{r eval=all(successfully_loaded[c("emmeans", "marginaleffects", "ggplot2")])}
+```{r eval=all(successfully_loaded[c("easystats", "marginaleffects", "ggplot2")])}
 p +
-  geom_line(data = means_complex, aes(y = Mean, group = 1), color = "purple") +
+  geom_line(data = means_complex, aes(y = Mean, group = 1), color = "purple", linewidth = 0.8) +
   geom_pointrange(
     data = means_complex,
     aes(y = Mean, ymin = CI_low, ymax = CI_high),
-    size = 1,
+    size = 0.8,
     color = "purple"
   )
 ```
 
-That's interesting! It seems that after adjusting ("controlling for") the model for petal
-characteristics, the differences between `Species` seem to be magnified!
+After controlling for `Petal.Width`, the differences in `Sepal.Width` between the three species become even more pronounced!
 
-**But are these differences "significant"?**
+**But are these differences statistically meaningful?**
 
-That's where the contrast analysis comes into play! Click [here to read the tutorial on **contrast analysis**](https://easystats.github.io/modelbased/articles/estimate_contrasts.html).
-
-## References
+That is where contrast analysis comes into play. See the vignette on [contrast analysis](https://easystats.github.io/modelbased/articles/estimate_contrasts.html) for details, or consult the [marginalization methods vignette](https://easystats.github.io/modelbased/articles/technical_marginalization.html) to learn about different ways of averaging over covariates via the `estimate` argument.
