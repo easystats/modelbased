@@ -12,7 +12,6 @@ vignette: >
   %\VignetteEngine{knitr::rmarkdown}
 editor_options:
   chunk_output_type: console
-bibliography: bibliography.bib
 ---
 
 ```{r, include=FALSE}
@@ -25,32 +24,30 @@ knitr::opts_chunk$set(
   out.width = "100%",
   dpi = 300
 )
+options(digits = 2)
 
 if (!requireNamespace("ggplot2", quietly = TRUE) ||
   !requireNamespace("see", quietly = TRUE) ||
   !requireNamespace("marginaleffects", quietly = TRUE) ||
-  !requireNamespace("emmeans", quietly = TRUE) ||
-  !requireNamespace("rstanarm", quietly = TRUE)) {
+  !requireNamespace("emmeans", quietly = TRUE)) {
   knitr::opts_chunk$set(eval = FALSE)
 }
 
 set.seed(333)
 ```
 
-# Testing pairwise differences
+## Testing pairwise differences
 
-In the [**previous tutorial**](https://easystats.github.io/modelbased/articles/estimate_means.html),
-we computed marginal means at the 3 different `Species` levels from the
-[`iris`](https://en.wikipedia.org/wiki/Iris_flower_data_set) dataset. However,
-one might also want to **statistically test** the differences between each
-levels, which can be achieved through **contrast analysis**. Although the
-procedure is much more powerful, its aim is analogous to the ***post hoc***
-analysis (pretty much consisting of pairwise *t*-tests), which are heavily
-utilized in behavioral sciences as a way to follow up on hypotheses about global
-differences tested by ANOVAs with more specific hypotheses about pairwise
-differences.
+In the **[previous tutorial](https://easystats.github.io/modelbased/articles/estimate_means.html)**,
+we computed estimated marginal means for the three `Species` levels in the
+[`iris`](https://en.wikipedia.org/wiki/Iris_flower_data_set) dataset. Often,
+however, we also want to **statistically test** the differences between those
+levels, which can be done using **contrast analysis**. Although this framework
+is much more general, its goal is analogous to traditional ***post hoc***
+analyses (such as pairwise *t*-tests), which are widely used to follow up on
+omnibus tests (like ANOVAs) with specific pairwise comparisons.
 
-Let's carry out contrast analysis on the simple model from the previous tutorial:
+Let's start with the simple linear model from the previous tutorial:
 
 ```{r}
 library(ggplot2)
@@ -64,19 +61,20 @@ plot(means, point = list(width = 0.1)) +
   theme_minimal()
 ```
 
-**Contrast analysis** can be achieved through the `estimate_contrasts`
-function:
+We can compute all pairwise differences using `estimate_contrasts()`:
 
 ```{r}
 estimate_contrasts(model, contrast = "Species")
 ```
 
-We can conclude that all pairwise differences are statistically significant.
+All three pairwise differences are statistically significant. (Note that
+*p*-values are uncorrected by default; you can apply multiple-testing
+corrections such as `"tukey"` or `"holm"` via the `p_adjust` argument.)
 
-# Complex model
+## Complex models
 
-Again, as contrast analysis is based on marginal means, it can be applied to
-more complex models:
+Just like `estimate_means()`, contrast analysis can be applied to more complex
+models that include covariates or interactions:
 
 ```{r}
 model <- lm(Sepal.Width ~ Species * Petal.Width, data = iris)
@@ -84,45 +82,48 @@ contrasts <- estimate_contrasts(model, contrast = "Species")
 contrasts
 ```
 
-For instance, if we add `Petal.Width` in the model, we can see that the
-difference between *versicolor* and *virginica* becomes not significant (and
-even changes sign).
+By default (`estimate = "typical"`), `estimate_contrasts()` evaluates the
+species differences at the mean value of `Petal.Width` (`1.2`). At this average
+petal width, the difference between *virginica* and *versicolor* changes sign
+and is no longer statistically significant.
 
-Note that we can plot simple contrast analysis through **lighthouse plots**:
+We can visualize these means and pairwise contrasts together using a
+**lighthouse plot**:
 
 ```{r}
 plot(contrasts, estimate_means(model, by = "Species")) +
   theme_minimal()
 ```
 
-These represent the estimated means and their CI range (in black), while the
-grey areas show the CI range of the difference (as compared to the point
-estimate). One easy way to interpret lighthouse plots is that if the whole beam
-goes up or down (i.e., the upper limit and the lower limit are of the same direction),
-the difference is likely significant.
+The black points and vertical bars show the estimated means and their 95%
+confidence intervals, while the grey shaded beams show the 95% confidence
+intervals of the pairwise differences relative to each group mean. As a rule
+of thumb, if an entire beam slopes strictly upward or downward (meaning both
+the lower and upper bounds of the difference have the same sign), that pairwise
+difference is statistically significant.
 
-# Changes in difference
+## Changes in differences across a continuous moderator
 
-Interestingly, we can also see how these differences are modulated by another
-continuous variable. Based on the model above (including the interaction with
-`Petal.Width`), we will compute the contrasts at 100 equally-spaced points of
-`Petal.Width`, that we will then visualise.
+When a categorical predictor interacts with a continuous variable, we can also
+examine how the pairwise contrasts change across the range of that moderator.
+Using our interaction model above, we compute the species contrasts across 100
+equally spaced values of `Petal.Width` and visualize the resulting trajectories:
 
-```{r, fig}
+```{r}
 contrasts <- estimate_contrasts(
   model,
   contrast = "Species",
   by = "Petal.Width",
   length = 100,
-  # we use a emmeans here because marginaleffects doesn't
-  # generate more than 25 rows for pairwise comparisons
+  # we use emmeans here because marginaleffects limits grid size
+  # for pairwise comparisons by default
   backend = "emmeans"
 )
 
-# Create a variable with the two levels concatenated
+# Create a label combining the two contrasted levels
 contrasts$Contrast <- paste(contrasts$Level1, "-", contrasts$Level2)
 
-# Visualise the changes in the differences
+# Visualize how the differences vary across Petal.Width
 ggplot(contrasts, aes(x = Petal.Width, y = Difference)) +
   geom_ribbon(aes(fill = Contrast, ymin = CI_low, ymax = CI_high), alpha = 0.2) +
   geom_line(aes(colour = Contrast), linewidth = 1) +
@@ -131,12 +132,16 @@ ggplot(contrasts, aes(x = Petal.Width, y = Difference)) +
   ylab("Difference")
 ```
 
-As we can see, the difference between *versicolor* and *virginica* increases as
-`Petal.Width` increases.
+As `Petal.Width` increases, the difference between *virginica* and *versicolor*
+(blue line) reverses direction—from slightly positive at very small petal
+widths to clearly negative (and statistically distinct from zero) at larger
+petal widths.
 
-# Conclusion
+## Conclusion
 
-Contrast analysis can be a powerful tool to interpret and understand statistical
-models.
-
-# References
+Contrast analysis provides a unified, model-based way to test specific
+differences between group levels—whether unconditionally, adjusted for
+covariates, or conditional on specific values of a moderator. For continuous
+predictors where you want to estimate slopes (rates of change) rather than
+discrete differences, see the companion tutorial on
+[marginal effects (`estimate_slopes()`)](https://easystats.github.io/modelbased/articles/estimate_slopes.html).
