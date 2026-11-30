@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -265,6 +265,7 @@ methods.</p>
 <span><span class="co">#&gt; Variable predicted: Reaction</span></span>
 <span><span class="co">#&gt; Predictors modulated: Days</span></span>
 <span><span class="co">#&gt; Random effects: Averaged over a balanced grid of cluster levels.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># `estimate = "typical"`, `re.form = NA`: a "typical" observation</span></span>
 <span><span class="co"># for a "typical" (average) cluster - `re.form = NA` has no effect here</span></span>
@@ -287,6 +288,7 @@ methods.</p>
 <span><span class="co">#&gt; Variable predicted: Reaction</span></span>
 <span><span class="co">#&gt; Predictors modulated: Days</span></span>
 <span><span class="co">#&gt; Random effects: Conditional on a typical cluster.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># fully marginalized predictions, still same result as above</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model</span>, <span class="st">"Days"</span>, estimate <span class="op">=</span> <span class="st">"average"</span><span class="op">)</span></span>
@@ -307,7 +309,8 @@ methods.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: Reaction</span></span>
 <span><span class="co">#&gt; Predictors modulated: Days</span></span>
-<span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span></code></pre></div>
+<span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="imbalanced-data">Imbalanced Data<a class="anchor" aria-label="anchor" href="#imbalanced-data"></a>
@@ -342,6 +345,7 @@ when we have <em>linear</em> mixed models.</p>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
 <span><span class="co">#&gt; Predictors averaged over a balanced grid: body_mass</span></span>
 <span><span class="co">#&gt; Random effects: Averaged over a balanced grid of cluster levels.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># (fully) marginal predictions</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model</span>, <span class="st">"sex"</span>, estimate <span class="op">=</span> <span class="st">"average"</span><span class="op">)</span></span>
@@ -356,6 +360,7 @@ when we have <em>linear</em> mixed models.</p>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
 <span><span class="co">#&gt; Predictors averaged within levels of sex: body_mass</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># marginal predictions conditioning on a "typical" cluster</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model</span>, <span class="st">"sex"</span>, estimate <span class="op">=</span> <span class="st">"average"</span>, re.form <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
@@ -369,7 +374,8 @@ when we have <em>linear</em> mixed models.</p>
 <span><span class="co">#&gt; Variable predicted: bill_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
 <span><span class="co">#&gt; Predictors averaged within levels of sex: body_mass</span></span>
-<span><span class="co">#&gt; Random effects: Conditional on a typical cluster.</span></span></code></pre></div>
+<span><span class="co">#&gt; Random effects: Conditional on a typical cluster.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="excursus-technical-details">Excursus: Technical Details<a class="anchor" aria-label="anchor" href="#excursus-technical-details"></a>
@@ -446,6 +452,7 @@ lower (0.66 for <code>camper = 0</code> and 1.68 for
 <span><span class="co">#&gt; Predictors modulated: camper</span></span>
 <span><span class="co">#&gt; Predictors held at: child (0.68)</span></span>
 <span><span class="co">#&gt; Random effects: Averaged over a balanced grid of cluster levels.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; Predictions are on the response-scale.</span></span>
 <span></span>
 <span><span class="co"># conditional predictions for a "typical" cluster</span></span>
@@ -461,6 +468,7 @@ lower (0.66 for <code>camper = 0</code> and 1.68 for
 <span><span class="co">#&gt; Predictors modulated: camper</span></span>
 <span><span class="co">#&gt; Predictors held at: child (0.68)</span></span>
 <span><span class="co">#&gt; Random effects: Conditional on a typical cluster.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; Predictions are on the response-scale.</span></span></code></pre></div>
 <p>When using <code>estimate = "average"</code> to average across all
 observations and clusters, the differences between marginal and
@@ -483,6 +491,7 @@ the predictions for “typical” observations based on the default
 <span><span class="co">#&gt; Predictors modulated: camper</span></span>
 <span><span class="co">#&gt; Predictors averaged within levels of camper: child</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; Predictions are on the response-scale.</span></span>
 <span></span>
 <span><span class="co"># marginal predictions, conditioning on a "typical" cluster</span></span>
@@ -498,6 +507,7 @@ the predictions for “typical” observations based on the default
 <span><span class="co">#&gt; Predictors modulated: camper</span></span>
 <span><span class="co">#&gt; Predictors averaged within levels of camper: child</span></span>
 <span><span class="co">#&gt; Random effects: Conditional on a typical cluster.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; Predictions are on the response-scale.</span></span></code></pre></div>
 <p>This highlights that in GLMMs, the choice between marginal and
 conditional predictions significantly impacts the estimated means and,

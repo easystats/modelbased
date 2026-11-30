@@ -52,6 +52,7 @@ Let’s look at a simple example.
 `#> Predictors modulated: x1`\
 `#> Predictors held at: x2 (10)`\
 `#> Predictors averaged over a balanced grid: x3`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the inverse-link-scale.`
 
 ### Contrasts and comparisons for categorical focal terms
@@ -74,6 +75,7 @@ probabilities (in percentage points).
 `#> Predictors contrasted: x1`\
 `#> Predictors held at: x2 (10)`\
 `#> Predictors averaged over a balanced grid: x3`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Contrasts are on the inverse-link-scale.`
 
@@ -98,6 +100,7 @@ this case as *log-odds*. To do so, use `predict = "link"`.
 `#> Predictors contrasted: x1`\
 `#> Predictors held at: x2 (10)`\
 `#> Predictors averaged over a balanced grid: x3`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Contrasts are on the link-scale.`
 
@@ -121,6 +124,7 @@ to *odds ratios*, we can use `transform = "exp"` in combination with
 `#> Predictors contrasted: x1`\
 `#> Predictors held at: x2 (10)`\
 `#> Predictors averaged over a balanced grid: x3`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Contrasts are on the exp-transformed link-scale.`
 

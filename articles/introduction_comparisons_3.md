@@ -54,7 +54,8 @@ increases by one unit.
 `#> `\
 `#> Variable predicted: Sepal.Width`\
 `#> Predictors modulated: Sepal.Length=c(4,5,6,7)`\
-`#> Predictors averaged over a balanced grid: Species`
+`#> Predictors averaged over a balanced grid: Species`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 Consequently, in this case of a simple slope, we see the same result for
 the estimated linear trend of `Sepal.Length`:
@@ -134,6 +135,7 @@ pairwise comparison between slopes. To do this, we use
 `#> Variable predicted: Sepal.Width`\
 `#> Predictors contrasted: Sepal.Length`\
 `#> Predictors held at: Sepal.Length (5.8)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 The linear trend of `Sepal.Length` within `setosa` is significantly
@@ -187,6 +189,7 @@ second difference is between levels `setosa` (0.80) and `virginica`
 `#> Variable predicted: Sepal.Width`\
 `#> Predictors contrasted: Sepal.Length`\
 `#> Predictors held at: Sepal.Length (5.8)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Parameters:`\
 `#> b1 = Species [setosa]`\
@@ -265,6 +268,7 @@ the slope of the red line, and so on.
 `#> Variable predicted: Sepal.Width`\
 `#> Predictors contrasted: Petal.Length`\
 `#> Predictors held at: Petal.Length (3.8)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 #### Floodlight analysis and Johnson-Neyman intervals

@@ -119,6 +119,7 @@ Data stems from the [discovr](https://www.discovr.rocks) package (Field
 `#> Variable predicted: happiness`\
 `#> Predictors modulated: dose_original`\
 `#> Predictors held at: puppy_love (-5.9e-17)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# treat_vs_none (i.e. average of short and long vs. none)`\
 `# this contrasts corresponds to the estimate of the model m1, 1.94`\
@@ -132,6 +133,7 @@ Data stems from the [discovr](https://www.discovr.rocks) package (Field
 `#> Variable predicted: happiness`\
 `#> Predictors contrasted: dose_original`\
 `#> Predictors held at: puppy_love (-5.9e-17)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Parameters:`\
 `#> b2 = dose_original [15 mins]`\
@@ -150,6 +152,7 @@ Data stems from the [discovr](https://www.discovr.rocks) package (Field
 `#> Variable predicted: happiness`\
 `#> Predictors contrasted: dose_original`\
 `#> Predictors held at: puppy_love (-5.9e-17)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Parameters:`\
 `#> b3 = dose_original [30 mins]`\
@@ -251,6 +254,7 @@ joint tests, set `comparison = "joint"`.
 `#> `\
 `#> Variable predicted: alertness`\
 `#> Predictors contrasted: time`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 \
 `# jointly test whether the contrasts of all levels of time have an`\
@@ -263,6 +267,7 @@ joint tests, set `comparison = "joint"`.
 `#> time     | coffee  | 2   | 114 | 1.76 | 0.176`\
 `#> time     | control | 2   | 114 | 5.29 | 0.006`\
 `#> `\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 The above example can be easily expanded to three-way interactions.
@@ -287,6 +292,7 @@ The above example can be easily expanded to three-way interactions.
 `#> time     | coffee  | male   | 2   | 108 | 23.33 | < .001`\
 `#> time     | control | male   | 2   | 108 | 43.33 | < .001`\
 `#> `\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ## Conclusion

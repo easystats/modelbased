@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -366,6 +366,7 @@ simpler approach.</p>
 <span><span class="co">#&gt; Predictors contrasted: treatment</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: time, education, hospital, age, phq4</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -429,6 +430,7 @@ our <code>treatment</code> predictor.</p>
 <span><span class="co">#&gt; Predictors contrasted: treatment</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: time, education, hospital, age, phq4</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -460,6 +462,7 @@ similar.</p>
 <span><span class="co">#&gt; Predictors contrasted: treatment</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: education, hospital, age, phq4</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span></code></pre></div>
 <p>But is the <em>change</em> in the ATE between two time points
 statistically significant? In other words, is the ATE increasing (or
@@ -485,6 +488,7 @@ this vignette</a>) to check this!</p>
 <span><span class="co">#&gt; Predictors contrasted: treatment</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: education, hospital, age, phq4</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span>
 <span><span class="co">#&gt; Parameters:</span></span>
 <span><span class="co">#&gt; b3 = treatment [0], time [2]</span></span>
@@ -528,6 +532,7 @@ estimated difference of 5.64.</p>
 <span><span class="co">#&gt; Predictors held at: hospital (0.95), age (0.22), phq4 (-0.076)</span></span>
 <span><span class="co">#&gt; Predictors averaged over a balanced grid: time, education</span></span>
 <span><span class="co">#&gt; Random effects: Averaged over a balanced grid of cluster levels.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span>
 <span></span>
 <span><span class="co"># complex model, with IPW *and* G-computation (double-robust) is accurate!</span></span>
@@ -542,6 +547,7 @@ estimated difference of 5.64.</p>
 <span><span class="co">#&gt; Predictors contrasted: treatment</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: time, education, hospital, age, phq4</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -579,6 +585,7 @@ already receive it.</p>
 <span><span class="co">#&gt; Predictors contrasted: treatment</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: time, education, hospital, age, phq4</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span>
 <span></span>
 <span><span class="co"># the ATU - apply g-computation only to the subset of the conrol</span></span>
@@ -599,6 +606,7 @@ already receive it.</p>
 <span><span class="co">#&gt; Predictors contrasted: treatment</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: time, education, hospital, age, phq4</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span></code></pre></div>
 <p>It is helpful to calculate both ATT and ATU, as they can differ
 substantially, indicating a potential bias in the selection mechanism of
@@ -686,6 +694,7 @@ option (which is equivalent to the Huber-White estimator).</p>
 <span><span class="co">#&gt; Predictors contrasted: treatment</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: time, education, hospital, age, phq4</span></span>
 <span><span class="co">#&gt; Random effects: Marginalized across clusters.</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span></code></pre></div>
 <p>A fully Bayesian approach, as demonstrated here, also provides a
 robust alternative.</p>

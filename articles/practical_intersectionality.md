@@ -394,6 +394,7 @@ first ten rows for demonstrating purpose.
 `#> `\
 `#> Variable predicted: qol`\
 `#> Predictors contrasted: gender, employed, age`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 If we only want to modulate one factor and compare those groups within
@@ -435,6 +436,7 @@ of the remaining predictors.
 `#> Variable predicted: qol`\
 `#> Predictors contrasted: gender, employed`\
 `#> Random effects: Marginalized across remaining clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 E.g., if we look at the plot and want to know whether female persons
@@ -463,6 +465,7 @@ following code:
 `#> Variable predicted: qol`\
 `#> Predictors contrasted: employed`\
 `#> Random effects: Marginalized across remaining clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ### 6. Strata-level residuals: Specific additive vs. multiplicative effects

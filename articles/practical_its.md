@@ -124,7 +124,8 @@ the factual (`event = Post-Event`) and counterfactual
 `#> 200  | Post-Event | 4055.53 (4025.14, 4085.92)`\
 `#> `\
 `#> Variable predicted: outcome`\
-`#> Predictors modulated: time=c(199,200), event`
+`#> Predictors modulated: time=c(199,200), event`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 To directly test if the immediate “jump” or “level change” at the moment
 of the intervention is statistically significant, we can use
@@ -142,6 +143,7 @@ We ask for the difference between `event = Post-Event` and
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: event`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 The output shows a large, statistically significant difference of about
@@ -186,6 +188,7 @@ this time contrasting the slopes of `time` across the levels of `event`.
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: time`\
 `#> Predictors held at: time (1.8e+02)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 The result is a significant difference of approximately 5. This is our

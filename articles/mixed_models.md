@@ -98,6 +98,7 @@ all marginalization methods.
 `#> Variable predicted: Reaction`\
 `#> Predictors modulated: Days`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `` # `estimate = "typical"`, `re.form = NA`: a "typical" observation ``\
 `` # for a "typical" (average) cluster - `re.form = NA` has no effect here ``\
@@ -120,6 +121,7 @@ all marginalization methods.
 `#> Variable predicted: Reaction`\
 `#> Predictors modulated: Days`\
 `#> Random effects: Conditional on a typical cluster.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# fully marginalized predictions, still same result as above`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"Days"``, estimate ``=`` ``"average"``)`\
@@ -140,7 +142,8 @@ all marginalization methods.
 `#> `\
 `#> Variable predicted: Reaction`\
 `#> Predictors modulated: Days`\
-`#> Random effects: Marginalized across clusters.`
+`#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 #### Imbalanced Data
 
@@ -176,6 +179,7 @@ models.
 `#> Predictors modulated: sex`\
 `#> Predictors averaged over a balanced grid: body_mass`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# (fully) marginal predictions`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"sex"``, estimate ``=`` ``"average"``)`\
@@ -190,6 +194,7 @@ models.
 `#> Predictors modulated: sex`\
 `#> Predictors averaged within levels of sex: body_mass`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# marginal predictions conditioning on a "typical" cluster`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"sex"``, estimate ``=`` ``"average"``, re.form ``=`` ``NA``)`\
@@ -203,7 +208,8 @@ models.
 `#> Variable predicted: bill_len`\
 `#> Predictors modulated: sex`\
 `#> Predictors averaged within levels of sex: body_mass`\
-`#> Random effects: Conditional on a typical cluster.`
+`#> Random effects: Conditional on a typical cluster.`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 #### Excursus: Technical Details
 
@@ -275,6 +281,7 @@ for `camper = 1`) compared to conditional predictions (using
 `#> Predictors modulated: camper`\
 `#> Predictors held at: child (0.68)`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the response-scale.`\
 \
 `# conditional predictions for a "typical" cluster`\
@@ -290,6 +297,7 @@ for `camper = 1`) compared to conditional predictions (using
 `#> Predictors modulated: camper`\
 `#> Predictors held at: child (0.68)`\
 `#> Random effects: Conditional on a typical cluster.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the response-scale.`
 
 When using `estimate = "average"` to average across all observations and
@@ -314,6 +322,7 @@ previous output.
 `#> Predictors modulated: camper`\
 `#> Predictors averaged within levels of camper: child`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the response-scale.`\
 \
 `# marginal predictions, conditioning on a "typical" cluster`\
@@ -329,6 +338,7 @@ previous output.
 `#> Predictors modulated: camper`\
 `#> Predictors averaged within levels of camper: child`\
 `#> Random effects: Conditional on a typical cluster.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the response-scale.`
 
 This highlights that in GLMMs, the choice between marginal and

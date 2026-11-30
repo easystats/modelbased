@@ -91,6 +91,7 @@ Let us look at the adjusted predictions.
 `#> Variable predicted: outcome`\
 `#> Predictors modulated: episode`\
 `#> Predictors averaged over a balanced grid: grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``my_predictions``)`
 
@@ -127,6 +128,7 @@ comparisons.
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode`\
 `#> Predictors averaged over a balanced grid: grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 For our quantity of interest, the contrast between episode levels 2 and
@@ -151,6 +153,7 @@ directly, to simplify the output:
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode=c(1,2)`\
 `#> Predictors averaged over a balanced grid: grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ### Does same level of episode differ between groups?
@@ -191,6 +194,7 @@ of the involved interaction term.
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors modulated: episode, grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``my_predictions``)`
 
@@ -234,6 +238,7 @@ are our two variables used for the interaction.
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode, grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 For our quantity of interest, the contrast between groups `treatment`
@@ -267,7 +272,8 @@ specific comparison, we have two options to simplify the output:
 `#> 3       | treatment | -0.09 (-0.39,  0.21)`\
 `#> `\
 `#> Variable predicted: outcome`\
-`#> Predictors modulated: episode, grp`
+`#> Predictors modulated: episode, grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 In the above output, each row is considered as one coefficient of
 interest. Our groups we want to include in our comparison are rows two
@@ -289,6 +295,7 @@ calculate the desired comparison directly:
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode, grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Parameters:`\
 `#> b2 = episode [2], grp [control]`\
@@ -311,6 +318,7 @@ also simplify the output using an alternative syntax:
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode=2, grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 This is equivalent to the above example, where we directly specified the
@@ -346,6 +354,7 @@ predicted values), thus we `comparison` whether `"b4 = b3"`.
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode, grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Parameters:`\
 `#> b4 = episode [1], grp [treatment]`\
@@ -368,7 +377,8 @@ in the `by` or `contrast` argument:
 `#> 3       | treatment | -0.09 (-0.39,  0.21)`\
 `#> `\
 `#> Variable predicted: outcome`\
-`#> Predictors modulated: episode=c(1,3), grp`
+`#> Predictors modulated: episode=c(1,3), grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 `episode = 1` in the `treatment` group and `episode = 3` in the
 `control` group refer now to rows two and three in the reduced output,
@@ -388,6 +398,7 @@ thus we also can obtain the desired comparison this way:
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode = c(1, 3), grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Parameters:`\
 `#> b3 = episode [1], grp [treatment]`\
@@ -419,7 +430,8 @@ As a reminder, we look at the table of predictions again:
 `#> 3       | treatment | -0.09 (-0.39,  0.21)`\
 `#> `\
 `#> Variable predicted: outcome`\
-`#> Predictors modulated: episode, grp`
+`#> Predictors modulated: episode, grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 The first difference of episode levels 1 and 2 in the control group
 refer to rows one and two in the above table (`b1` and `b2`). The
@@ -442,6 +454,7 @@ differences are equal: `comparison = "(b1 - b2) = (b4 - b5)"`.
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode, grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Parameters:`\
 `#> b1 = episode [1], grp [control]`\
@@ -511,6 +524,7 @@ interest located in row 8.
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode=c(1,2), grp`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ## Conclusion

@@ -455,13 +455,13 @@ estimate_contrasts(
   - For non-Bayesian models, setting `iterations` to a non-`NULL` value
     triggers an additional call to
     [`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html)
-    (with `R = iterations`) to compute bootstrapped estimates. In this
-    case, you must also specify the `method` argument, which can be one
-    of `"delta"`, `"boot"`, `"fwb"`, `"rsample"`, `"simulation"`,
-    `"conformal_split"`, `"conformal_cv+"`, `"conformal_quantile"`, or
-    `"conformal_full"`. Optionally, you can also pass `conf_type` (via
-    `...`) to specify the type of interval to construct, depending on
-    `method`:
+    (with `R = iterations`) to compute standard errors and confidence
+    intervals based on the delta-method, bootstrapping, simulations, or
+    conformal predictions. In this case, you must also specify the
+    `method` argument, which can be one of `"delta"`, `"boot"`, `"fwb"`,
+    `"rsample"`, or `"simulation"`. Optionally, you can also pass
+    `conf_type` (via `...`) to specify the type of interval to
+    construct, depending on `method`:
 
     - `"boot"`: `"perc"`, `"norm"`, `"basic"`, or `"bca"`
 
@@ -834,6 +834,23 @@ to specify the assumed variance).
 In particular for mixed models, using `"response"` is recommended,
 because averaging across random effects groups is then more accurate.
 
+## Uncertainty
+
+For non-Bayesian models, standard errors and confidence intervals are
+computed analytically using the **delta method** by default (which can
+be combined with robust or clustered variance-covariance matrices via
+the `vcov` argument). When `backend = "marginaleffects"` (the default),
+you can alternatively obtain uncertainty intervals via
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html)
+by specifying both `iterations` (number of resamples or draws) and
+`method`. Supported strategies include **bootstrap** resampling
+(`"boot"`, `"fwb"`, `"rsample"`) and **simulation-based inference**
+(`"simulation"`). See the `iterations` argument description,
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html),
+or the
+[marginaleffects-book](https://marginaleffects.com/chapters/uncertainty.html)
+(*Arel-Bundock 2026*) for details.
+
 ## References
 
 - Mize, T., & Han, B. (2025). Inequality and Total Effect Summary
@@ -871,6 +888,7 @@ estimate_contrasts(model)
 #> 
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Species
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -891,6 +909,7 @@ estimate_contrasts(model)
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Species
 #> Predictors held at: Petal.Width (1.2)
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -907,6 +926,7 @@ estimate_contrasts(model, contrast = "Petal.Width", by = "Species")
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Petal.Width
 #> Predictors held at: Petal.Width (1.2)
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -934,6 +954,7 @@ estimate_contrasts(model, contrast = c("Species", "Petal.Width"), length = 2)
 #> 
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Species, Petal.Width
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -961,6 +982,7 @@ estimate_contrasts(model, contrast = c("Species", "Petal.Width = c(1, 2)"))
 #> 
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Species, Petal.Width = c(1, 2)
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1001,6 +1023,7 @@ estimate_contrasts(model, by = "Petal.Width", length = 4)
 #> 
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Species
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1018,6 +1041,7 @@ standardize(estimated)
 #> 
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Species
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1052,6 +1076,7 @@ estimate_contrasts(model, "time", by = "education")
 #> Variable predicted: QoL
 #> Predictors contrasted: time
 #> Predictors averaged over a balanced grid: grp
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1076,6 +1101,7 @@ estimate_contrasts(
 #> Predictors contrasted: time
 #> Predictors held at: time (2)
 #> Predictors averaged over a balanced grid: grp
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1109,6 +1135,7 @@ estimate_contrasts(
 #> Variable predicted: QoL
 #> Predictors contrasted: time
 #> Predictors held at: time (2)
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1136,6 +1163,7 @@ estimate_contrasts(
 #> Variable predicted: QoL
 #> Predictors contrasted: time
 #> Predictors held at: time (2)
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1175,6 +1203,7 @@ estimate_contrasts(
 #> 
 #> Variable predicted: happiness
 #> Predictors contrasted: puppy_love
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1197,6 +1226,7 @@ estimate_contrasts(model)
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Species
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1282,6 +1312,7 @@ estimate_contrasts(m, contrast = "time", by = "coffee", comparison = "joint")
 #> time     | coffee  | 2   | 114 | 1.76 | 0.176
 #> time     | control | 2   | 114 | 5.29 | 0.006
 #> 
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 # global omnibus test to test for differences between "time" levels
@@ -1293,6 +1324,7 @@ estimate_contrasts(m, contrast = "time", comparison = "omnibus")
 #> 3   | 114 | 2.35 | 0.076
 #> 
 #> Predictors averaged over a balanced grid: coffee
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> Null-hypothesis: Group means equal 16.20
 #> 
@@ -1305,6 +1337,7 @@ estimate_contrasts(m, contrast = "time", comparison = "omnibus", null = 15)
 #> 3   | 114 | 3.72 | 0.014
 #> 
 #> Predictors averaged over a balanced grid: coffee
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> Null-hypothesis: Group means equal 15.00
 #> 
@@ -1337,6 +1370,7 @@ estimate_contrasts(model, c("phq4_within", "phq4_between"), by = "time")
 #> Variable predicted: QoL
 #> Predictors contrasted: phq4_within, phq4_between
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1353,6 +1387,7 @@ estimate_contrasts(model, c("phq4_within", "phq4_between"))
 #> Variable predicted: QoL
 #> Predictors contrasted: phq4_within, phq4_between
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1377,6 +1412,7 @@ estimate_contrasts(model, c("phq4_within", "phq4_between"), by = "education")
 #> Variable predicted: QoL
 #> Predictors contrasted: phq4_within, phq4_between
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1394,6 +1430,7 @@ estimate_contrasts(model, c("phq4_within", "phq4_between", "education"))
 #> Variable predicted: QoL
 #> Predictors contrasted: phq4_within, phq4_between
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1417,6 +1454,7 @@ estimate_contrasts(model, "education=c('low', 'mid')", by = "time")
 #> Variable predicted: QoL
 #> Predictors contrasted: education=c('low', 'mid')
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1440,6 +1478,7 @@ estimate_contrasts(model,
 #> Variable predicted: QoL
 #> Predictors contrasted: education=c('low', 'mid')
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 
@@ -1463,6 +1502,7 @@ estimate_contrasts(model,
 #> Variable predicted: QoL
 #> Predictors contrasted: education=c('low', 'mid')
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 # }

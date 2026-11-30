@@ -87,6 +87,7 @@ print(out)
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 as.data.frame(out)

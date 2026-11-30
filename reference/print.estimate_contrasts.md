@@ -191,6 +191,7 @@ print(out)
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # smaller set of columns
@@ -205,6 +206,7 @@ print(out, select = "minimal")
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # remove redundant labels
@@ -233,5 +235,6 @@ print(out, full_labels = FALSE, select = "{estimate} ({se})")
 #> 
 #> Variable predicted: neg_c_7
 #> Predictors modulated: c161sex, c172code, e16sex
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 ```

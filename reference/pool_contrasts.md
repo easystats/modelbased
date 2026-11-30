@@ -58,6 +58,7 @@ pool_contrasts(comparisons)
 #> Predictors contrasted: age
 #> Predictors held at: chl (2e+02)
 #> Predictors averaged over a balanced grid: hyp
+#> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
 #> 
 ```

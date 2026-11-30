@@ -87,6 +87,7 @@ pool_predictions(predictions)
 #> Predictors modulated: age
 #> Predictors held at: chl (1.9e+02)
 #> Predictors averaged over a balanced grid: hyp
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # estimated slopes (marginal effects)

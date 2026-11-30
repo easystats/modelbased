@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -192,6 +192,7 @@ regression models are shown as <em>probabilities</em>.</p>
 <span><span class="co">#&gt; Predictors modulated: x1</span></span>
 <span><span class="co">#&gt; Predictors held at: x2 (10)</span></span>
 <span><span class="co">#&gt; Predictors averaged over a balanced grid: x3</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; Predictions are on the inverse-link-scale.</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="contrasts-and-comparisons-for-categorical-focal-terms">Contrasts and comparisons for categorical focal terms<a class="anchor" aria-label="anchor" href="#contrasts-and-comparisons-for-categorical-focal-terms"></a>
@@ -213,6 +214,7 @@ difference between probabilities (in percentage points).</p>
 <span><span class="co">#&gt; Predictors contrasted: x1</span></span>
 <span><span class="co">#&gt; Predictors held at: x2 (10)</span></span>
 <span><span class="co">#&gt; Predictors averaged over a balanced grid: x3</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span>
 <span><span class="co">#&gt; Contrasts are on the inverse-link-scale.</span></span></code></pre></div>
 <p>The difference between the predicted probability of
@@ -236,6 +238,7 @@ in this case as <em>log-odds</em>. To do so, use
 <span><span class="co">#&gt; Predictors contrasted: x1</span></span>
 <span><span class="co">#&gt; Predictors held at: x2 (10)</span></span>
 <span><span class="co">#&gt; Predictors averaged over a balanced grid: x3</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span>
 <span><span class="co">#&gt; Contrasts are on the link-scale.</span></span></code></pre></div>
 <p>The <code>transform</code> argument in
@@ -257,6 +260,7 @@ example, to transform contrasts to <em>odds ratios</em>, we can use
 <span><span class="co">#&gt; Predictors contrasted: x1</span></span>
 <span><span class="co">#&gt; Predictors held at: x2 (10)</span></span>
 <span><span class="co">#&gt; Predictors averaged over a balanced grid: x3</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span><span class="co">#&gt; p-values are uncorrected.</span></span>
 <span><span class="co">#&gt; Contrasts are on the exp-transformed link-scale.</span></span></code></pre></div>
 <p><a href="https://easystats.github.io/modelbased/articles/introduction_comparisons_5.html">Go

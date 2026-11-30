@@ -34,6 +34,7 @@ the actual “true” values. This can be done by generating predictions:
     > 5.40         |      2.93 | 0.08 | [2.78, 3.09] |     -1.23
     > 
     > Variable predicted: Petal.Length
+    > Standard errors and confidence intervals are based on the delta method.
 
 The output is a data frame containing predicted values (the median and
 CI of the posterior distribution) for **each of the value of the

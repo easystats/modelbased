@@ -46,6 +46,7 @@ function:
     > 
     > Variable predicted: Sepal.Width
     > Predictors contrasted: Species
+    > Standard errors and confidence intervals are based on the delta method.
     > p-values are uncorrected.
 
 We can conclude that all pairwise differences are statistically
@@ -72,6 +73,7 @@ applied to more complex models:
     > Variable predicted: Sepal.Width
     > Predictors contrasted: Species
     > Predictors held at: Petal.Width (1.2)
+    > Standard errors and confidence intervals are based on the delta method.
     > p-values are uncorrected.
 
 For instance, if we add `Petal.Width` in the model, we can see that the

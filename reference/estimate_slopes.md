@@ -477,6 +477,23 @@ for some examples, and
 [`insight::get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html)
 to learn more about how to create data grids for predictors of interest.
 
+## Uncertainty
+
+For non-Bayesian models, standard errors and confidence intervals are
+computed analytically using the **delta method** by default (which can
+be combined with robust or clustered variance-covariance matrices via
+the `vcov` argument). When `backend = "marginaleffects"` (the default),
+you can alternatively obtain uncertainty intervals via
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html)
+by specifying both `iterations` (number of resamples or draws) and
+`method`. Supported strategies include **bootstrap** resampling
+(`"boot"`, `"fwb"`, `"rsample"`) and **simulation-based inference**
+(`"simulation"`). See the `iterations` argument description,
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html),
+or the
+[marginaleffects-book](https://marginaleffects.com/chapters/uncertainty.html)
+(*Arel-Bundock 2026*) for details.
+
 ## References
 
 Montiel Olea, J. L., and Plagborg-Møller, M. (2019). Simultaneous

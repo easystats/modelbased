@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -186,6 +186,7 @@ previous tutorial:</p>
 &gt; 
 &gt; Variable predicted: Sepal.Width
 &gt; Predictors contrasted: Species
+&gt; Standard errors and confidence intervals are based on the delta method.
 &gt; p-values are uncorrected.</code></pre>
 <p>We can conclude that all pairwise differences are statistically
 significant.</p>
@@ -210,6 +211,7 @@ applied to more complex models:</p>
 &gt; Variable predicted: Sepal.Width
 &gt; Predictors contrasted: Species
 &gt; Predictors held at: Petal.Width (1.2)
+&gt; Standard errors and confidence intervals are based on the delta method.
 &gt; p-values are uncorrected.</code></pre>
 <p>For instance, if we add <code>Petal.Width</code> in the model, we can
 see that the difference between <em>versicolor</em> and

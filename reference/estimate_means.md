@@ -390,6 +390,23 @@ Finally, one could also estimate the effect of x averaged over all
 conditions, or instead within each condition (using
 [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)).
 
+## Uncertainty
+
+For non-Bayesian models, standard errors and confidence intervals are
+computed analytically using the **delta method** by default (which can
+be combined with robust or clustered variance-covariance matrices via
+the `vcov` argument). When `backend = "marginaleffects"` (the default),
+you can alternatively obtain uncertainty intervals via
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html)
+by specifying both `iterations` (number of resamples or draws) and
+`method`. Supported strategies include **bootstrap** resampling
+(`"boot"`, `"fwb"`, `"rsample"`) and **simulation-based inference**
+(`"simulation"`). See the `iterations` argument description,
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html),
+or the
+[marginaleffects-book](https://marginaleffects.com/chapters/uncertainty.html)
+(*Arel-Bundock 2026*) for details.
+
 ## Predictions and contrasts at meaningful values (data grids)
 
 To define representative values for focal predictors (specified in `by`,
@@ -544,6 +561,10 @@ intervals that lies within the region of practical equivalence).
 
 ## References
 
+Arel-Bundock, Vincent. 2026. Model to Meaning: How to Interpret
+Statistical Models with R and Python. A Chapman & Hall Book. Boca Raton
+London New York: CRC Press, Taylor & Francis Group.
+
 Chatton, A. and Rohrer, J.M. 2024. The Causal Cookbook: Recipes for
 Propensity Scores, G-Computation, and Doubly Robust Standardization.
 Advances in Methods and Practices in Psychological Science. 2024;7(1).
@@ -586,6 +607,7 @@ estimate_means(model)
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
 #> Predictors held at: Sepal.Width (3.1)
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # the `length` argument is passed to `insight::get_datagrid()` and modulates
@@ -604,6 +626,7 @@ estimate_means(model, by = c("Species", "Sepal.Width"), length = 2)
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species, Sepal.Width
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # an alternative way to setup your data grid is specify the values directly
@@ -621,6 +644,7 @@ estimate_means(model, by = c("Species", "Sepal.Width = c(2, 4)"))
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species, Sepal.Width = c(2, 4)
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # or use one of the many predefined "tokens" that help you creating a useful
@@ -649,6 +673,7 @@ estimate_means(model, by = c("Species", "Sepal.Width = [fivenum]"))
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species, Sepal.Width = [fivenum]
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # \dontrun{
@@ -664,6 +689,7 @@ estimate_means(model, by = "Species = c('versicolor', 'setosa')")
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species = c('versicolor', 'setosa')
 #> Predictors held at: Sepal.Width (3.1)
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 estimate_means(model, by = c("Species", "Sepal.Width = 0"))
 #> Conditional Predictions
@@ -676,6 +702,7 @@ estimate_means(model, by = c("Species", "Sepal.Width = 0"))
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species, Sepal.Width = 0
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # estimate marginal average of response at values for numeric predictor
@@ -693,6 +720,7 @@ estimate_means(model, by = "Sepal.Width", length = 5)
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Sepal.Width
 #> Predictors averaged over a balanced grid: Species
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 estimate_means(model, by = "Sepal.Width = c(2, 4)")
 #> Conditional Predictions
@@ -705,6 +733,7 @@ estimate_means(model, by = "Sepal.Width = c(2, 4)")
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Sepal.Width = c(2, 4)
 #> Predictors averaged over a balanced grid: Species
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # or provide the definition of the data grid as list
@@ -723,6 +752,7 @@ estimate_means(
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Sepal.Width = c(2, 4), Species = c('versicolor', 'setosa')
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # equivalence test: the null-hypothesis is that the estimate is outside
@@ -739,6 +769,7 @@ estimate_means(model, by = "Species", equivalence = c(-4.5, 4.5))
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
 #> Predictors held at: Sepal.Width (3.1)
+#> Standard errors and confidence intervals are based on the delta method.
 #> ROPE: [-4.50, 4.50]
 #> 
 
@@ -758,6 +789,7 @@ standardize(means)
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species, Sepal.Width = 0
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # grids for numeric predictors, combine range and length
@@ -803,6 +835,7 @@ estimate_means(model, c("Sepal.Width", "Petal.Length"), range = "grid")
 #> 
 #> Variable predicted: Sepal.Length
 #> Predictors modulated: Sepal.Width, Petal.Length
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # range from minimum to maximum spread over four values,
@@ -832,6 +865,7 @@ estimate_means(
 #> 
 #> Variable predicted: Sepal.Length
 #> Predictors modulated: Sepal.Width, Petal.Length
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 data <- iris
@@ -855,6 +889,7 @@ estimate_means(model)
 #> Predictors modulated: Species
 #> Predictors held at: Sepal.Width (3.1)
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 estimate_means(model, by = "Sepal.Width", length = 3)
 #> Conditional Predictions
@@ -869,6 +904,7 @@ estimate_means(model, by = "Sepal.Width", length = 3)
 #> Predictors modulated: Sepal.Width
 #> Predictors averaged over a balanced grid: Species
 #> Random effects: Averaged over a balanced grid of cluster levels.
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 # }
 ```

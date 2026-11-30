@@ -82,6 +82,7 @@ each level of predictor variable (here, `Species`).
     > 
     > Variable predicted: Sepal.Width
     > Predictors modulated: Species
+    > Standard errors and confidence intervals are based on the delta method.
 
 Note that the means computed here are the same as the raw means we
 created above, because we just have a single, categorical predictor in
@@ -142,6 +143,7 @@ account) for variations of these other components.
     > Variable predicted: Sepal.Width
     > Predictors modulated: Species
     > Predictors held at: Petal.Width (1.2)
+    > Standard errors and confidence intervals are based on the delta method.
 
 Now let’s add to our previous plot the marginal means from the more
 complex model (shown in purple) next to each other, which should help us

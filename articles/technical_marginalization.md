@@ -65,6 +65,7 @@ are set to their reference level. Thus, a prediction is made for a very
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
 `#> Predictors held at: species (Adelie)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# Alternative code (same result, different wrapper)`\
 [`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``m``, by ``=`` ``"sex"``)`\
@@ -77,7 +78,8 @@ are set to their reference level. Thus, a prediction is made for a very
 `#> `\
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
-`#> Predictors held at: species (Adelie)`
+`#> Predictors held at: species (Adelie)`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 To illustrate, we can calculate this manually. “Female” is the reference
 level for `sex` here. Since `species` is kept at its reference level
@@ -179,7 +181,8 @@ actual empirical data.
 `#> `\
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
-`#> Predictors averaged over a balanced grid: species`
+`#> Predictors averaged over a balanced grid: species`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 ## 3. “Average” Observation
 
@@ -217,7 +220,8 @@ their exact empirical distribution.
 `#> `\
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
-`#> Predictors averaged within levels of sex: species`
+`#> Predictors averaged within levels of sex: species`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 ## 4. “Counterfactual” Observation (also “Population”)
 
@@ -267,7 +271,8 @@ randomization).
 `#> `\
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
-`#> Predictors averaged over the full sample: species`
+`#> Predictors averaged over the full sample: species`\
+`#> Standard errors and confidence intervals are based on the delta method.`
 
 ------------------------------------------------------------------------
 
@@ -388,6 +393,7 @@ precise comparison.
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
 `#> Predictors held at: species (Adelie)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# marginaleffects: The 'newdata = "mean"' argument replicates this`\
 `# "theoretical" observation behavior.`\
@@ -413,6 +419,7 @@ precise comparison.
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
 `#> Predictors averaged over a balanced grid: species`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# marginaleffects: 'newdata = "grid"' creates a similar balanced`\
 `# data grid.`\
@@ -446,6 +453,7 @@ precise comparison.
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
 `#> Predictors averaged within levels of sex: species`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# marginaleffects: Using 'by' without modifying 'newdata' averages`\
 `# predictions over the original empirical dataset.`\
@@ -479,6 +487,7 @@ precise comparison.
 `#> Variable predicted: flipper_len`\
 `#> Predictors modulated: sex`\
 `#> Predictors averaged over the full sample: species`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `# marginaleffects: Using the 'variables' argument automatically`\
 `# triggers this counterfactual approach.`\

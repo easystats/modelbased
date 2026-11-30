@@ -224,6 +224,7 @@ results are equivalent to a simpler approach.
 `#> Predictors contrasted: treatment`\
 `#> Predictors averaged over the full sample: time, education, hospital, age, phq4`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ### ATE calculated from IPW and g-computation in more complex models
@@ -288,6 +289,7 @@ treatment effect cannot be isolated. If we want to know the ATE of
 `#> Predictors contrasted: treatment`\
 `#> Predictors averaged over the full sample: time, education, hospital, age, phq4`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ### Analysing Difference in ATE
@@ -320,6 +322,7 @@ and the `by` argument. As we can see, results are fairly similar.
 `#> Predictors contrasted: treatment`\
 `#> Predictors averaged over the full sample: education, hospital, age, phq4`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 But is the *change* in the ATE between two time points statistically
@@ -348,6 +351,7 @@ to check this!
 `#> Predictors contrasted: treatment`\
 `#> Predictors averaged over the full sample: education, hospital, age, phq4`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Parameters:`\
 `#> b3 = treatment [0], time [2]`\
@@ -393,6 +397,7 @@ estimated difference of 5.64.
 `#> Predictors held at: hospital (0.95), age (0.22), phq4 (-0.076)`\
 `#> Predictors averaged over a balanced grid: time, education`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 \
 `# complex model, with IPW *and* G-computation (double-robust) is accurate!`\
@@ -407,6 +412,7 @@ estimated difference of 5.64.
 `#> Predictors contrasted: treatment`\
 `#> Predictors averaged over the full sample: time, education, hospital, age, phq4`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ### Average treatment effect on the treated and untreated
@@ -445,6 +451,7 @@ already receive it.
 `#> Predictors contrasted: treatment`\
 `#> Predictors averaged over the full sample: time, education, hospital, age, phq4`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 \
 `# the ATU - apply g-computation only to the subset of the conrol`\
@@ -465,6 +472,7 @@ already receive it.
 `#> Predictors contrasted: treatment`\
 `#> Predictors averaged over the full sample: time, education, hospital, age, phq4`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 It is helpful to calculate both ATT and ATU, as they can differ
@@ -549,6 +557,7 @@ function. Package *glmmTMB* supports robust standard errors via the
 `#> Predictors contrasted: treatment`\
 `#> Predictors averaged over the full sample: time, education, hospital, age, phq4`\
 `#> Random effects: Marginalized across clusters.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 A fully Bayesian approach, as demonstrated here, also provides a robust

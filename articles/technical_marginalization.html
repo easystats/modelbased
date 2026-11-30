@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -219,6 +219,7 @@ a very “specific” observation in the dataset (here:
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
 <span><span class="co">#&gt; Predictors held at: species (Adelie)</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># Alternative code (same result, different wrapper)</span></span>
 <span><span class="fu"><a href="../reference/estimate_expectation.html">estimate_relation</a></span><span class="op">(</span><span class="va">m</span>, by <span class="op">=</span> <span class="st">"sex"</span><span class="op">)</span></span>
@@ -231,7 +232,8 @@ a very “specific” observation in the dataset (here:
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
-<span><span class="co">#&gt; Predictors held at: species (Adelie)</span></span></code></pre></div>
+<span><span class="co">#&gt; Predictors held at: species (Adelie)</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span></code></pre></div>
 <p>To illustrate, we can calculate this manually. “Female” is the
 reference level for <code>sex</code> here. Since <code>species</code> is
 kept at its reference level (Adelie), the estimated marginal mean
@@ -330,7 +332,8 @@ regardless of how often it occurs in the actual empirical data.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
-<span><span class="co">#&gt; Predictors averaged over a balanced grid: species</span></span></code></pre></div>
+<span><span class="co">#&gt; Predictors averaged over a balanced grid: species</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="average-observation">3. “Average” Observation<a class="anchor" aria-label="anchor" href="#average-observation"></a>
@@ -368,7 +371,8 @@ terms retain their exact empirical distribution.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
-<span><span class="co">#&gt; Predictors averaged within levels of sex: species</span></span></code></pre></div>
+<span><span class="co">#&gt; Predictors averaged within levels of sex: species</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="counterfactual-observation-also-population">4. “Counterfactual” Observation (also “Population”)<a class="anchor" aria-label="anchor" href="#counterfactual-observation-also-population"></a>
@@ -417,7 +421,8 @@ randomization).</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
-<span><span class="co">#&gt; Predictors averaged over the full sample: species</span></span></code></pre></div>
+<span><span class="co">#&gt; Predictors averaged over the full sample: species</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level2">
@@ -567,6 +572,7 @@ output displays enough decimal places for a precise comparison.</p>
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
 <span><span class="co">#&gt; Predictors held at: species (Adelie)</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># marginaleffects: The 'newdata = "mean"' argument replicates this</span></span>
 <span><span class="co"># "theoretical" observation behavior.</span></span>
@@ -593,6 +599,7 @@ output displays enough decimal places for a precise comparison.</p>
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
 <span><span class="co">#&gt; Predictors averaged over a balanced grid: species</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># marginaleffects: 'newdata = "grid"' creates a similar balanced</span></span>
 <span><span class="co"># data grid.</span></span>
@@ -627,6 +634,7 @@ output displays enough decimal places for a precise comparison.</p>
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
 <span><span class="co">#&gt; Predictors averaged within levels of sex: species</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># marginaleffects: Using 'by' without modifying 'newdata' averages</span></span>
 <span><span class="co"># predictions over the original empirical dataset.</span></span>
@@ -661,6 +669,7 @@ output displays enough decimal places for a precise comparison.</p>
 <span><span class="co">#&gt; Variable predicted: flipper_len</span></span>
 <span><span class="co">#&gt; Predictors modulated: sex</span></span>
 <span><span class="co">#&gt; Predictors averaged over the full sample: species</span></span>
+<span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="co"># marginaleffects: Using the 'variables' argument automatically</span></span>
 <span><span class="co"># triggers this counterfactual approach.</span></span>

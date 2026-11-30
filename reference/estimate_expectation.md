@@ -402,6 +402,7 @@ estimate_expectation(model)
 #> 2.78 |     22.43 | 0.59 | [21.22, 23.64] |     -1.03
 #> 
 #> Variable predicted: mpg
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # Get expected values with confidence interval
@@ -424,6 +425,7 @@ pred
 #> 
 #> Variable predicted: mpg
 #> Predictors modulated: wt
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # Visualisation (see visualisation_recipe())
@@ -461,6 +463,7 @@ z
 #> 
 #> Variable predicted: mpg
 #> Predictors modulated: wt, am
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 unstandardize(z, include_response = FALSE)
 #> Conditional Predictions (standardized)
@@ -490,6 +493,7 @@ unstandardize(z, include_response = FALSE)
 #> 
 #> Variable predicted: mpg
 #> Predictors modulated: wt, am
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # Logistic Models
@@ -533,6 +537,7 @@ estimate_expectation(model)
 #> 2.78 |      0.60 | 0.12 | [0.36, 0.80] |      0.40
 #> 
 #> Variable predicted: vs
+#> Standard errors and confidence intervals are based on the delta method.
 #> Predictions are on the response-scale.
 #> 
 estimate_relation(model)
@@ -553,6 +558,7 @@ estimate_relation(model)
 #> 
 #> Variable predicted: vs
 #> Predictors modulated: wt
+#> Standard errors and confidence intervals are based on the delta method.
 #> Predictions are on the response-scale.
 #> 
 
@@ -599,6 +605,7 @@ estimate_expectation(model)
 #> 2.78 | 4    |     22.81 | 1.11 | [20.64, 24.98] |     -1.41
 #> 
 #> Variable predicted: mpg
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 estimate_relation(model)
 #> Conditional Predictions
@@ -618,6 +625,7 @@ estimate_relation(model)
 #> 
 #> Variable predicted: mpg
 #> Predictors modulated: wt
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # Predict random effects and calculate contrasts
@@ -634,6 +642,7 @@ estim
 #> Variable predicted: mpg
 #> Predictors modulated: gear
 #> Predictors held at: wt (3.2)
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 estimate_contrasts(estim)
@@ -648,6 +657,7 @@ estimate_contrasts(estim)
 #> Variable predicted: mpg
 #> Predictors contrasted: gear
 #> Predictors held at: wt (3.2)
+#> Standard errors and confidence intervals are based on the delta method.
 #> 
 
 # Bayesian models

@@ -34,6 +34,7 @@ expected predictions (read
     > 
     > Variable predicted: Sepal.Length
     > Predictors modulated: Sepal.Width
+    > Standard errors and confidence intervals are based on the delta method.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\

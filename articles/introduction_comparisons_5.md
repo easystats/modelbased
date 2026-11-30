@@ -127,6 +127,7 @@ component.
 `#> Variable predicted: count`\
 `#> Predictors modulated: mined`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the conditional-scale.`\
 \
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m``, ``"mined"``, predict ``=`` ``"conditional"``)`\
@@ -139,6 +140,7 @@ component.
 `#> Variable predicted: count`\
 `#> Predictors contrasted: mined`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Contrasts are on the conditional-scale.`
 
@@ -161,6 +163,7 @@ zero-inflation component.
 `#> Variable predicted: count`\
 `#> Predictors modulated: mined`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the response-scale.`\
 \
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m``, ``"mined"``)`\
@@ -173,6 +176,7 @@ zero-inflation component.
 `#> Variable predicted: count`\
 `#> Predictors contrasted: mined`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Contrasts are on the response-scale.`
 
@@ -194,6 +198,7 @@ use `predict = "zprob"`.
 `#> Variable predicted: count`\
 `#> Predictors modulated: mined`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> Predictions are on the zprob-scale.`\
 \
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m``, ``"mined"``, predict ``=`` ``"zprob"``)`\
@@ -206,5 +211,6 @@ use `predict = "zprob"`.
 `#> Variable predicted: count`\
 `#> Predictors contrasted: mined`\
 `#> Random effects: Averaged over a balanced grid of cluster levels.`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 `#> Contrasts are on the zprob-scale.`

@@ -136,6 +136,7 @@ the three time points.
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
 `#> Predictors held at: time (2)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 This table shows three specific comparisons. To get a single summary
@@ -160,6 +161,7 @@ values of all pairwise differences.
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 **Interpretation**: The mean difference (absolute inequality) is
@@ -194,6 +196,7 @@ initial `comparison` is completed.
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
 `#> Predictors held at: time (2)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ## 5. Relative Inequality
@@ -244,6 +247,7 @@ statistically significant.
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
 `#> Predictors held at: time (2)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ### Calculating the Inequality Ratio
@@ -262,6 +266,7 @@ we set `comparison = "inequality_ratio"`.
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 **Interpretation**: The mean ratio (relative inequality) is **1.14**.
@@ -291,6 +296,7 @@ average of all pairs of ratios.
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
 `#> Predictors held at: time (2)`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 ## 6. Comparing Inequalities Across Groups and Time
@@ -336,6 +342,7 @@ confirm this by calculating the absolute inequality for each group.
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 \
 `# Absolute inequality in Group 2`\
@@ -348,6 +355,7 @@ confirm this by calculating the absolute inequality for each group.
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 As suspected, the absolute inequality in QoL due to education is larger
@@ -380,6 +388,7 @@ directly:
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 We can even test if the difference in absolute inequality between the
@@ -406,6 +415,7 @@ function:
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 As can be seen, the mean difference in absolute inequality between the
@@ -432,6 +442,7 @@ The same can be done for relative inequality:
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`\
 \
 `# and compare if the difference in relative inequality is statistically significant`\
@@ -449,6 +460,7 @@ The same can be done for relative inequality:
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 The mean difference in the relative inequality is 0.05, indicating that
@@ -533,6 +545,7 @@ in inequality directly.
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: time`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 In the above example, we set `integer_as_continuous = TRUE` to ensure
@@ -571,6 +584,7 @@ perform a pairwise comparison of the slopes across groups:
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: time`\
+`#> Standard errors and confidence intervals are based on the delta method.`\
 `#> p-values are uncorrected.`
 
 As we see, the difference in average slopes (i.e. we have a pairwise
