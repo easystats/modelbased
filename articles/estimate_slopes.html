@@ -145,25 +145,27 @@
 
     
     
-<p>This vignette will present how to estimate marginal effects and
-derivatives using <code><a href="../reference/estimate_slopes.html">estimate_slopes()</a></code>.</p>
-<p><strong>Marginal means <em>vs.</em> Marginal effects</strong>.
+<p>This vignette demonstrates how to estimate marginal effects (slopes
+and derivatives) using <code><a href="../reference/estimate_slopes.html">estimate_slopes()</a></code>.</p>
+<p><strong>Marginal means <em>vs.</em> Marginal effects.</strong>
 Marginal slopes are to numeric predictors what marginal means are to
-categorical predictors, in the sense that they can eventually be
-“averaged over” other predictors of the model. The key difference is
-that, while marginal means return averages of the outcome variable,
-which allows you to say for instance “the average reaction time in the
-C1 condition is 1366 ms”, marginal effects return <strong>averages of
-coefficients</strong>. This allows you to say, for instance, “the
-average <em>effect of x</em> in the C1 condition is 0.33”. When you
-visualize marginal effects, the y-axis is the effect/slope/beta of a
-given numeric predictor.</p>
-<p>Let’s see some examples.</p>
+categorical predictors, in the sense that both can be conditioned on or
+averaged over other predictors in the model. The key difference is the
+target quantity: whereas <code><a href="../reference/estimate_means.html">estimate_means()</a></code> returns expected
+values of the outcome variable (e.g., <em>“the average reaction time in
+condition C1 is 1366 ms”</em>), <code><a href="../reference/estimate_slopes.html">estimate_slopes()</a></code> returns
+<strong>derivatives (slopes) of the outcome with respect to a numeric
+predictor</strong> (e.g., <em>“the average effect of <code>x</code> in
+condition C1 is 0.33”</em>). When visualizing marginal effects, the
+y-axis therefore represents the slope (rate of change) of the focal
+numeric predictor rather than the predicted outcome itself.</p>
+<p>Let’s walk through several examples.</p>
 <div class="section level2">
 <h2 id="marginal-effects-over-a-factors-levels">Marginal effects over a factor’s levels<a class="anchor" aria-label="anchor" href="#marginal-effects-over-a-factors-levels"></a>
 </h2>
-<p>Let’s fit a linear model with a factor interacting with a continuous
-predictor and visualize it.</p>
+<p>Let’s fit a linear model with an interaction between a continuous
+predictor (<code>Petal.Length</code>) and a factor
+(<code>Species</code>), and visualize the predicted relationships:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/parameters/" class="external-link">parameters</a></span><span class="op">)</span></span>
@@ -175,8 +177,9 @@ predictor and visualize it.</p>
 <span><span class="fu"><a href="../reference/estimate_expectation.html">estimate_relation</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="estimate_slopes_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="2187.5"></p>
-<p>It seems like the slope of the effect is roughly similar (in the same
-direction) across the different factor levels.</p>
+<p>Visually, the slope of <code>Petal.Length</code> appears positive
+across all three species, though somewhat steeper for
+<em>versicolor</em> and <em>virginica</em> than for <em>setosa</em>:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
 <pre><code>&gt; Parameter                           | Coefficient |   SE |         95% CI
@@ -196,10 +199,10 @@ direction) across the different factor levels.</p>
 &gt; Species [virginica]                 |  -4.97 | &lt; .001
 &gt; Petal Length × Species [versicolor] |   0.97 | 0.334 
 &gt; Petal Length × Species [virginica]  |   1.56 | 0.120</code></pre>
-<p>Moreover, the interaction is not significant. However, we see below
-that removing the interaction does not <em>substantially</em> improve
-the model’s performance. So, for the sake of the demonstration, let’s
-say we want to keep the maximal effect structure.</p>
+<p>In the model summary, the interaction terms are not statistically
+significant, and removing the interaction does not substantially worsen
+model fit. For the sake of demonstration, however, we keep the full
+interaction model:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">Sepal.Length</span> <span class="op">~</span> <span class="va">Petal.Length</span> <span class="op">+</span> <span class="va">Species</span>, data <span class="op">=</span> <span class="va">iris</span><span class="op">)</span></span>
 <span></span>
@@ -209,13 +212,12 @@ say we want to keep the maximal effect structure.</p>
 &gt; model  |    lm |       |  7 |         |     92.77 |      |      
 &gt; model2 |    lm | 26.52 |  5 |      -2 |     96.23 | 3.47 | 0.177
 &gt; Models were detected as nested (in terms of fixed parameters) and are compared in sequential order.</code></pre>
-<p>Although we are satisfied with our model and its performance, imagine
-we are not interested in the effect of <code>Petal.Length</code> for
-different Species, but rather, in its <strong>general trend</strong>
-“across” all different species. We need to compute the <strong>marginal
-effect</strong> of the predictor, which corresponds to its slope
-<em>averaged</em> (it’s a bit more complex than a simple averaging but
-that’s the idea) over the different factor levels.</p>
+<p>Suppose we are not interested in species-specific slopes, but rather
+in the <strong>overall trend</strong> of <code>Petal.Length</code>
+across all species. We can compute its <strong>marginal effect</strong>,
+which averages the slope across the levels of <code>Species</code> (by
+default using equal weights over a balanced grid,
+<code>estimate = "typical"</code>):</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">slopes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_slopes.html">estimate_slopes</a></span><span class="op">(</span><span class="va">model</span>, trend <span class="op">=</span> <span class="st">"Petal.Length"</span><span class="op">)</span></span>
 <span></span>
@@ -228,13 +230,16 @@ that’s the idea) over the different factor levels.</p>
 &gt; 
 &gt; Marginal effects estimated for Petal.Length
 &gt; Type of slope was dY/dX</code></pre>
-<p>We can see that the effect of <code>Petal.Length</code>,
-<strong>marginalized over Species</strong>, is positive and
+<p>The overall effect of <code>Petal.Length</code>, <strong>marginalized
+over <code>Species</code></strong>, is positive and statistically
 significant.</p>
 </div>
 <div class="section level2">
 <h2 id="effects-for-each-factors-levels">Effects for each factor’s levels<a class="anchor" aria-label="anchor" href="#effects-for-each-factors-levels"></a>
 </h2>
+<p>If we instead want the conditional slope of <code>Petal.Length</code>
+separately within each species, we specify
+<code>by = "Species"</code>:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">slopes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_slopes.html">estimate_slopes</a></span><span class="op">(</span><span class="va">model</span>, trend <span class="op">=</span> <span class="st">"Petal.Length"</span>, by <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span>
 <span></span>
@@ -256,18 +261,21 @@ significant.</p>
 <div class="section level2">
 <h2 id="interactions-between-two-continuous-variables">Interactions between two continuous variables<a class="anchor" aria-label="anchor" href="#interactions-between-two-continuous-variables"></a>
 </h2>
-<p>Interactions between two continuous variables are often not
-straightforward to visualize and interpret. Thanks to the model-based
-approach, one can represent the effect of one of the variables as a
-function of the other variable.</p>
-<p>Such plot, also referred to as <strong>Johnson-Neyman
-intervals</strong>, shows how the effect (the “slope”) of one variable
-varies depending on another variable. It is useful in the case of
-complex interactions between continuous variables. See also <a href="https://easystats.github.io/modelbased/articles/introduction_comparisons_3.html">this
+<p>Interactions between two continuous variables can be challenging to
+interpret from regression tables alone. Using
+<code><a href="../reference/estimate_slopes.html">estimate_slopes()</a></code>, we can evaluate how the slope of one
+continuous predictor changes across values of a second continuous
+predictor (a moderator).</p>
+<p>The resulting plot - closely related to <strong>Johnson-Neyman
+intervals</strong> <span class="citation">(Johnson and Fay 1950)</span>
+- displays the estimated slope of the focal predictor along with regions
+where that slope is statistically distinguishable from zero. See also <a href="https://easystats.github.io/modelbased/articles/introduction_comparisons_3.html">this
 vignette</a> for further details.</p>
-<p>For instance, the plot below shows that the effect of <code>hp</code>
-(the y-axis) is significantly negative only when <code>wt</code> is low
-(<code>&lt; ~4</code>).</p>
+<p>For example, in the <code>mtcars</code> dataset, the negative effect
+of horsepower (<code>hp</code>) on fuel efficiency (<code>mpg</code>)
+weakens as vehicle weight (<code>wt</code>) increases, and is
+statistically significant only for lighter cars
+(<code>wt &lt; 3.68</code>):</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">hp</span> <span class="op">*</span> <span class="va">wt</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span></span>
@@ -282,25 +290,22 @@ vignette</a> for further details.</p>
 <h2 id="describing-and-reporting-non-linear-relationships-e-g--in-gams">Describing and reporting non-linear relationships (e.g., in
 GAMs)<a class="anchor" aria-label="anchor" href="#describing-and-reporting-non-linear-relationships-e-g--in-gams"></a>
 </h2>
-<p><strong>Complex problems require modern solutions.</strong></p>
-<p>General Additive Models (GAMs) are a powerful class of models that
-extend the capabilities of traditional GLMs. In particular, they are
-able to parsimoniously model possibly non-linear relationship.</p>
-<p>Let’s take for instance the following model:</p>
+<p><strong>Generalized Additive Models (GAMs)</strong> are a flexible
+class of models that extend GLMs by allowing smooth, non-linear
+relationships between predictors and the outcome.</p>
+<p>Consider the following GAM modeling <code>Sepal.Width</code> as a
+smooth function of <code>Petal.Length</code>:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Fit a non-linear General Additive Model (GAM)</span></span>
+<code class="sourceCode R"><span><span class="co"># Fit a non-linear Generalized Additive Model (GAM)</span></span>
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">mgcv</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">gam</a></span><span class="op">(</span><span class="va">Sepal.Width</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html" class="external-link">s</a></span><span class="op">(</span><span class="va">Petal.Length</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">iris</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/estimate_expectation.html">estimate_relation</a></span><span class="op">(</span><span class="va">model</span>, length <span class="op">=</span> <span class="fl">50</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="estimate_slopes_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="2187.5"></p>
-<p>The GAMs nicely models the complex relationship between the two
-variables (if we don’t take into account the different species of
-course).</p>
-<p>But how to interpret and report in a manuscript such results? We
-can’t simply paste the figure right? Right? Reviewers will want some
-statistics, some numbers between brackets, otherwise it doesn’t look
-serious does it.</p>
+<p>The GAM captures the non-linear relationship between the two
+variables (when ignoring <code>Species</code>).</p>
+<p>However, summarizing and reporting smooth terms in a manuscript can
+be challenging:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">parameters</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
 <pre><code>&gt; # Fixed Effects
@@ -314,38 +319,38 @@ serious does it.</p>
 &gt; Parameter                  |     F |   df |      p
 &gt; --------------------------------------------------
 &gt; Smooth term (Petal Length) | 17.52 | 6.67 | &lt; .001</code></pre>
-<p>The problem with GAMs is that their parameters (i.e., the
-coefficients), are not easily interpretable. Here we can see one line
-corresponding to the smooth term. It’s significant, great, but what does
-it mean? And if we run the GAM using other packages (e.g.,
-<a href="https://mc-stan.org/rstanarm/" class="external-link">rstanarm</a> or <a href="https://github.com/paul-buerkner/brms" class="external-link">brms</a>), the parameters will not
-be the same. What to do!</p>
-<p>Because the meaning of these parameters is somewhat disconnected with
-our need for relationship understanding, another possibility is to
-compute the <strong>marginal linear effect</strong> of the smooth term,
-i.e., the “derivative”, using <code>estimate_slopes</code>.</p>
+<p>Unlike linear regression slopes, the basis coefficients of a smooth
+term are not directly interpretable on their own—the model summary tells
+us that the smooth term is statistically significant (<span class="math inline">F = 17.52, p &lt; .001</span>), but not
+<em>where</em> the curve increases or decreases.</p>
+<p>To quantify the local rate of change along the curve, we can compute
+the <strong>marginal derivative</strong> (instantaneous slope) of the
+smooth term across a grid of <code>Petal.Length</code> values using
+<code><a href="../reference/estimate_slopes.html">estimate_slopes()</a></code>:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Compute derivative</span></span>
-<span><span class="va">deriv</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_slopes.html">estimate_slopes</a></span><span class="op">(</span><span class="va">model</span>,</span>
+<code class="sourceCode R"><span><span class="co"># Compute derivative along the smooth curve</span></span>
+<span><span class="va">deriv</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_slopes.html">estimate_slopes</a></span><span class="op">(</span></span>
+<span>  <span class="va">model</span>,</span>
 <span>  trend <span class="op">=</span> <span class="st">"Petal.Length"</span>,</span>
 <span>  by <span class="op">=</span> <span class="st">"Petal.Length"</span>,</span>
 <span>  length <span class="op">=</span> <span class="fl">100</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Visualise</span></span>
+<span><span class="co"># Visualize</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">deriv</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="estimate_slopes_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="2187.5"></p>
-<p>This plot represents the “slope” of the curve at each point of the
-curve. As you can see, there is a significant negative trend (after
-Petal.Length = 2), followed by a significant positive trend (around
-Petal.Length = 4). <strong>Marginal derivatives</strong> allow us to
-make inferences at each point of the relationship!</p>
-<p>Finally, to help reporting that in a manuscript, we can divide this
-into chunks and obtain a summary for the trend of each chunk, including
-the direction of the effects and whether it is statistically significant
-or not.</p>
+<p>This plot shows the instantaneous slope of the fitted curve at each
+point along <code>Petal.Length</code>. There is a statistically
+significant negative slope between roughly
+<code>Petal.Length = 2.0</code> and <code>3.15</code>, followed by a
+statistically significant positive slope between <code>3.74</code> and
+<code>4.28</code>.</p>
+<p>Finally, calling <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> on the derivative object
+groups the curve into contiguous intervals (analogous to Johnson-Neyman
+intervals), reporting the direction and statistical significance of the
+trend within each region for concise reporting:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">deriv</span><span class="op">)</span></span></code></pre></div>
 <pre><code>&gt; Johnson-Neymann Intervals
@@ -364,12 +369,17 @@ or not.</p>
 &gt; Marginal effects estimated for Petal.Length
 &gt; Type of slope was dY/dX</code></pre>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Johnson, P.O. &amp; Fay, L.C. (1950). The Johnson-Neyman technique,
-its theory and application. Psychometrika, 15, 349-367. doi:
-10.1007/BF02288864</p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-johnson_johnson-neyman_1950" class="csl-entry">
+Johnson, Palmer O., and Leo C. Fay. 1950. <span>“The
+<span>Johnson</span>-<span>Neyman</span> <span>Technique</span>, Its
+<span>Theory</span> and <span>Application</span>.”</span>
+<em>Psychometrika</em> 15 (4): 349–67. <a href="https://doi.org/10.1007/BF02288864" class="external-link">https://doi.org/10.1007/BF02288864</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

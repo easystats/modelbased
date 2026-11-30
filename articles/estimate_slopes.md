@@ -1,26 +1,31 @@
 # Estimate marginal effects
 
-This vignette will present how to estimate marginal effects and
-derivatives using
+This vignette demonstrates how to estimate marginal effects (slopes and
+derivatives) using
 [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md).
 
-**Marginal means *vs.* Marginal effects**. Marginal slopes are to
+**Marginal means *vs.* Marginal effects.** Marginal slopes are to
 numeric predictors what marginal means are to categorical predictors, in
-the sense that they can eventually be “averaged over” other predictors
-of the model. The key difference is that, while marginal means return
-averages of the outcome variable, which allows you to say for instance
-“the average reaction time in the C1 condition is 1366 ms”, marginal
-effects return **averages of coefficients**. This allows you to say, for
-instance, “the average *effect of x* in the C1 condition is 0.33”. When
-you visualize marginal effects, the y-axis is the effect/slope/beta of a
-given numeric predictor.
+the sense that both can be conditioned on or averaged over other
+predictors in the model. The key difference is the target quantity:
+whereas
+[`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md)
+returns expected values of the outcome variable (e.g., *“the average
+reaction time in condition C1 is 1366 ms”*),
+[`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)
+returns **derivatives (slopes) of the outcome with respect to a numeric
+predictor** (e.g., *“the average effect of `x` in condition C1 is
+0.33”*). When visualizing marginal effects, the y-axis therefore
+represents the slope (rate of change) of the focal numeric predictor
+rather than the predicted outcome itself.
 
-Let’s see some examples.
+Let’s walk through several examples.
 
 ## Marginal effects over a factor’s levels
 
-Let’s fit a linear model with a factor interacting with a continuous
-predictor and visualize it.
+Let’s fit a linear model with an interaction between a continuous
+predictor (`Petal.Length`) and a factor (`Species`), and visualize the
+predicted relationships:
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
@@ -35,8 +40,9 @@ predictor and visualize it.
 
 ![](estimate_slopes_files/figure-html/unnamed-chunk-2-1.png)
 
-It seems like the slope of the effect is roughly similar (in the same
-direction) across the different factor levels.
+Visually, the slope of `Petal.Length` appears positive across all three
+species, though somewhat steeper for *versicolor* and *virginica* than
+for *setosa*:
 
 \
 [`parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model``)`
@@ -59,10 +65,10 @@ direction) across the different factor levels.
     > Petal Length × Species [versicolor] |   0.97 | 0.334 
     > Petal Length × Species [virginica]  |   1.56 | 0.120
 
-Moreover, the interaction is not significant. However, we see below that
-removing the interaction does not *substantially* improve the model’s
-performance. So, for the sake of the demonstration, let’s say we want to
-keep the maximal effect structure.
+In the model summary, the interaction terms are not statistically
+significant, and removing the interaction does not substantially worsen
+model fit. For the sake of demonstration, however, we keep the full
+interaction model:
 
 \
 `model2`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Petal.Length`` ``+`` ``Species``, data ``=`` ``iris``)`\
@@ -75,13 +81,11 @@ keep the maximal effect structure.
     > model2 |    lm | 26.52 |  5 |      -2 |     96.23 | 3.47 | 0.177
     > Models were detected as nested (in terms of fixed parameters) and are compared in sequential order.
 
-Although we are satisfied with our model and its performance, imagine we
-are not interested in the effect of `Petal.Length` for different
-Species, but rather, in its **general trend** “across” all different
-species. We need to compute the **marginal effect** of the predictor,
-which corresponds to its slope *averaged* (it’s a bit more complex than
-a simple averaging but that’s the idea) over the different factor
-levels.
+Suppose we are not interested in species-specific slopes, but rather in
+the **overall trend** of `Petal.Length` across all species. We can
+compute its **marginal effect**, which averages the slope across the
+levels of `Species` (by default using equal weights over a balanced
+grid, `estimate = "typical"`):
 
 \
 `slopes`` ``<-`` `[`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(``model``, trend ``=`` ``"Petal.Length"``)`\
@@ -97,10 +101,13 @@ levels.
     > Marginal effects estimated for Petal.Length
     > Type of slope was dY/dX
 
-We can see that the effect of `Petal.Length`, **marginalized over
-Species**, is positive and significant.
+The overall effect of `Petal.Length`, **marginalized over `Species`**,
+is positive and statistically significant.
 
 ## Effects for each factor’s levels
+
+If we instead want the conditional slope of `Petal.Length` separately
+within each species, we specify `by = "Species"`:
 
 \
 `slopes`` ``<-`` `[`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(``model``, trend ``=`` ``"Petal.Length"``, by ``=`` ``"Species"``)`\
@@ -125,20 +132,23 @@ Species**, is positive and significant.
 
 ## Interactions between two continuous variables
 
-Interactions between two continuous variables are often not
-straightforward to visualize and interpret. Thanks to the model-based
-approach, one can represent the effect of one of the variables as a
-function of the other variable.
+Interactions between two continuous variables can be challenging to
+interpret from regression tables alone. Using
+[`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md),
+we can evaluate how the slope of one continuous predictor changes across
+values of a second continuous predictor (a moderator).
 
-Such plot, also referred to as **Johnson-Neyman intervals**, shows how
-the effect (the “slope”) of one variable varies depending on another
-variable. It is useful in the case of complex interactions between
-continuous variables. See also [this
+The resulting plot - closely related to **Johnson-Neyman intervals**
+(Johnson and Fay 1950) - displays the estimated slope of the focal
+predictor along with regions where that slope is statistically
+distinguishable from zero. See also [this
 vignette](https://easystats.github.io/modelbased/articles/introduction_comparisons_3.html)
 for further details.
 
-For instance, the plot below shows that the effect of `hp` (the y-axis)
-is significantly negative only when `wt` is low (`< ~4`).
+For example, in the `mtcars` dataset, the negative effect of horsepower
+(`hp`) on fuel efficiency (`mpg`) weakens as vehicle weight (`wt`)
+increases, and is statistically significant only for lighter cars
+(`wt < 3.68`):
 
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``mpg`` ``~`` ``hp`` ``*`` ``wt``, data ``=`` ``mtcars``)`\
@@ -153,16 +163,15 @@ is significantly negative only when `wt` is low (`< ~4`).
 
 ## Describing and reporting non-linear relationships (e.g., in GAMs)
 
-**Complex problems require modern solutions.**
+**Generalized Additive Models (GAMs)** are a flexible class of models
+that extend GLMs by allowing smooth, non-linear relationships between
+predictors and the outcome.
 
-General Additive Models (GAMs) are a powerful class of models that
-extend the capabilities of traditional GLMs. In particular, they are
-able to parsimoniously model possibly non-linear relationship.
-
-Let’s take for instance the following model:
+Consider the following GAM modeling `Sepal.Width` as a smooth function
+of `Petal.Length`:
 
 \
-`# Fit a non-linear General Additive Model (GAM)`\
+`# Fit a non-linear Generalized Additive Model (GAM)`\
 `model`` ``<-`` ``mgcv``::`[`gam`](https://rdrr.io/pkg/mgcv/man/gam.html)`(``Sepal.Width`` ``~`` `[`s`](https://rdrr.io/pkg/mgcv/man/s.html)`(``Petal.Length``)``, data ``=`` ``iris``)`\
 \
 [`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model``, length ``=`` ``50``)`` ``|>`\
@@ -170,14 +179,11 @@ Let’s take for instance the following model:
 
 ![](estimate_slopes_files/figure-html/unnamed-chunk-8-1.png)
 
-The GAMs nicely models the complex relationship between the two
-variables (if we don’t take into account the different species of
-course).
+The GAM captures the non-linear relationship between the two variables
+(when ignoring `Species`).
 
-But how to interpret and report in a manuscript such results? We can’t
-simply paste the figure right? Right? Reviewers will want some
-statistics, some numbers between brackets, otherwise it doesn’t look
-serious does it.
+However, summarizing and reporting smooth terms in a manuscript can be
+challenging:
 
 \
 `parameters``::`[`parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model``)`
@@ -194,44 +200,42 @@ serious does it.
     > --------------------------------------------------
     > Smooth term (Petal Length) | 17.52 | 6.67 | < .001
 
-The problem with GAMs is that their parameters (i.e., the coefficients),
-are not easily interpretable. Here we can see one line corresponding to
-the smooth term. It’s significant, great, but what does it mean? And if
-we run the GAM using other packages (e.g.,
-[rstanarm](https://mc-stan.org/rstanarm/) or
-[brms](https://github.com/paul-buerkner/brms)), the parameters will not
-be the same. What to do!
+Unlike linear regression slopes, the basis coefficients of a smooth term
+are not directly interpretable on their own—the model summary tells us
+that the smooth term is statistically significant (F = 17.52, p \<
+.001), but not *where* the curve increases or decreases.
 
-Because the meaning of these parameters is somewhat disconnected with
-our need for relationship understanding, another possibility is to
-compute the **marginal linear effect** of the smooth term, i.e., the
-“derivative”, using `estimate_slopes`.
+To quantify the local rate of change along the curve, we can compute the
+**marginal derivative** (instantaneous slope) of the smooth term across
+a grid of `Petal.Length` values using
+[`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md):
 
 \
-`# Compute derivative`\
-`deriv`` ``<-`` `[`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(``model``,`\
+`# Compute derivative along the smooth curve`\
+`deriv`` ``<-`` `[`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(`\
+`  ``model``,`\
 `  trend ``=`` ``"Petal.Length"``,`\
 `  by ``=`` ``"Petal.Length"``,`\
 `  length ``=`` ``100`\
 `)`\
 \
-`# Visualise`\
+`# Visualize`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``deriv``)`` ``+`\
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``, color ``=`` ``"red"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
 ![](estimate_slopes_files/figure-html/unnamed-chunk-10-1.png)
 
-This plot represents the “slope” of the curve at each point of the
-curve. As you can see, there is a significant negative trend (after
-Petal.Length = 2), followed by a significant positive trend (around
-Petal.Length = 4). **Marginal derivatives** allow us to make inferences
-at each point of the relationship!
+This plot shows the instantaneous slope of the fitted curve at each
+point along `Petal.Length`. There is a statistically significant
+negative slope between roughly `Petal.Length = 2.0` and `3.15`, followed
+by a statistically significant positive slope between `3.74` and `4.28`.
 
-Finally, to help reporting that in a manuscript, we can divide this into
-chunks and obtain a summary for the trend of each chunk, including the
-direction of the effects and whether it is statistically significant or
-not.
+Finally, calling [`summary()`](https://rdrr.io/r/base/summary.html) on
+the derivative object groups the curve into contiguous intervals
+(analogous to Johnson-Neyman intervals), reporting the direction and
+statistical significance of the trend within each region for concise
+reporting:
 
 \
 [`summary`](https://rdrr.io/r/base/summary.html)`(``deriv``)`
@@ -254,6 +258,6 @@ not.
 
 ## References
 
-Johnson, P.O. & Fay, L.C. (1950). The Johnson-Neyman technique, its
-theory and application. Psychometrika, 15, 349-367. doi:
-10.1007/BF02288864
+Johnson, Palmer O., and Leo C. Fay. 1950. “The Johnson-Neyman Technique,
+Its Theory and Application.” *Psychometrika* 15 (4): 349–67.
+<https://doi.org/10.1007/BF02288864>.
