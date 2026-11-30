@@ -264,6 +264,20 @@
 #' the effect of x averaged over all conditions, or instead within each
 #' condition (using [estimate_slopes()]).
 #'
+#' @section Uncertainty:
+#'
+#' For non-Bayesian models, standard errors and confidence intervals are
+#' computed analytically using the **delta method** by default (which can be
+#' combined with robust or clustered variance-covariance matrices via the
+#' `vcov` argument). When `backend = "marginaleffects"` (the default), you can
+#' alternatively obtain uncertainty intervals via `marginaleffects::inferences()`
+#' by specifying both `iterations` (number of resamples or draws) and `method`.
+#' Supported strategies include **bootstrap** resampling (`"boot"`, `"fwb"`,
+#' `"rsample"`), **simulation-based inference** (`"simulation"`), and
+#' **conformal prediction** intervals (`"conformal_split"`, `"conformal_cv+"`,
+#' `"conformal_quantile"`, `"conformal_full"`). See the `iterations` argument
+#' description and [`marginaleffects::inferences()`] for details.
+#'
 #' @section Predictions and contrasts at meaningful values (data grids):
 #'
 #' To define representative values for focal predictors (specified in `by`,

@@ -160,6 +160,8 @@
 #'
 #' @inheritSection estimate_means Predictions on different scales
 #'
+#' @inheritSection estimate_means Uncertainty
+
 #' @section Comparison options:
 #'
 #' - `comparison = "pairwise"` (default): This method computes all possible
