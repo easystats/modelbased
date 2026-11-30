@@ -1453,11 +1453,14 @@ test_that("estimate_contrasts - filtering in `by` works", {
 
 test_that("estimate_contrasts - examples from docs work as intendec", {
   model <- lm(Sepal.Width ~ Species * Petal.Width, data = iris)
-  expect_snapshot(print(
-    estimate_contrasts(model, contrast = "Petal.Width", by = "Species"),
-    zap_small = TRUE,
-    table_width = Inf
-  ))
+  expect_snapshot(
+    print(
+      estimate_contrasts(model, contrast = "Petal.Width", by = "Species"),
+      zap_small = TRUE,
+      table_width = Inf
+    ),
+    variant = snapshot_variant()
+  )
   expect_snapshot(
     print(
       estimate_contrasts(model, contrast = c("Species", "Petal.Width"), length = 2),
@@ -1627,7 +1630,7 @@ test_that("estimate_contrast, slopes with emmeans-2", {
     transform = "exp",
     length = 3
   )
-  expect_snapshot(print(out, table_width = Inf))
+  expect_snapshot(print(out, table_width = Inf), variant = snapshot_variant())
   expect_identical(
     as.character(out$Level1),
     c(
