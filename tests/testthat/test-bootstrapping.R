@@ -195,3 +195,30 @@ test_that("estimate_means, bootstrapped centrality", {
     )
   )
 })
+
+
+test_that("estimate_means, bootstrapped centrality", {
+  data(iris)
+  model <- lm(Sepal.Width ~ Species * Petal.Length, data = iris)
+
+  set.seed(123)
+  slopes <- estimate_slopes(
+    model,
+    slope = "Petal.Length",
+    iterations = 20,
+    centrality = "median"
+  )
+  expect_named(
+    slopes,
+    c(
+      "ROPE_CI",
+      "Median",
+      "CI_low",
+      "CI_high",
+      "pd",
+      "ROPE_low",
+      "ROPE_high",
+      "ROPE_Percentage"
+    )
+  )
+})
