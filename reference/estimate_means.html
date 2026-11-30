@@ -31,7 +31,7 @@ the specific considerations for mixed models.
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -146,6 +146,7 @@ therefore strongly recommend thoroughly reading:</p><ul><li><p>the documentation
 <span>  ci <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>  estimate <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  transform <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  iterations <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  keep_iterations <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  backend <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -293,6 +294,37 @@ appropriate transformation-function. Note that no standard errors are returned
 when transformations are applied.</p></dd>
 
 
+<dt id="arg-iterations">iterations<a class="anchor" aria-label="anchor" href="#arg-iterations"></a></dt>
+<dd><p>This argument has three distinct effects, depending on the
+context:</p><ul><li><p>When <code>effectsize = "boot"</code>, it defines the number of bootstrap resamples
+used to calculate the effect size (via <code><a href="https://rdrr.io/pkg/bootES/man/bootES.html" class="external-link">bootES::bootES()</a></code>), defaulting
+to <code>200</code>.</p></li>
+<li><p>For Bayesian models in <code>estimate_means()</code>, <code><a href="estimate_slopes.html">estimate_slopes()</a></code>, or
+<code><a href="estimate_contrasts.html">estimate_contrasts()</a></code> (with <code>backend = "marginaleffects"</code>), it is passed
+to the <code>ndraws</code> argument of the underlying <code>marginaleffects</code> functions and
+defines the number of posterior draws to sample.</p></li>
+<li><p>For non-Bayesian models, setting <code>iterations</code> to a non-<code>NULL</code> value
+triggers an additional call to <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code> (with
+<code>R = iterations</code>) to compute standard errors and confidence intervals based
+on bootstrapping or simulations. In this case, you can also specify the
+<code>method</code> argument, which can be one of <code>"boot"</code> (default), <code>"fwb"</code>,
+<code>"rsample"</code>, or <code>"simulation"</code>. Optionally, you can also pass <code>ci_method</code>
+(via <code>...</code>) to specify the type of interval to construct, depending on
+<code>method</code>:</p><ul><li><p><code>method = "boot"</code>: <code>"quantile"</code>, <code>"norm"</code>, <code>"basic"</code>, or
+<code>"bca"</code></p></li>
+<li><p><code>method = "fwb"</code>: <code>"quantile"</code>, <code>"norm"</code>, <code>"wald"</code>, <code>"basic"</code>,
+<code>"bc"</code>, or <code>"bca"</code></p></li>
+<li><p><code>method = "rsample"</code>: <code>"quantile"</code> or <code>"bca"</code></p></li>
+<li><p><code>method = "simulation"</code>: <code>"quantile"</code> or <code>"wald"</code></p></li>
+</ul></li>
+</ul><p>Defaults to <code>NULL</code> (for Bayesian models, all posterior draws are used; for
+non-Bayesian models, no bootstrapping is performed). Note that <code>ndraws</code>
+currently only has an effect for Bayesian models fit with <strong>brms</strong> or
+<strong>MCMCglmm</strong>. For non-Bayesian models, if argument <code>centrality</code> is specified,
+bootstrapped samples will be treated as posterior draws, which returns the
+same statistics as for Bayesian models (by default, <code>pd</code> and <code>ROPE</code>).</p></dd>
+
+
 <dt id="arg-keep-iterations">keep_iterations<a class="anchor" aria-label="anchor" href="#arg-keep-iterations"></a></dt>
 <dd><p>If <code>TRUE</code>, will keep all iterations (draws) of
 bootstrapped or Bayesian models. They will be added as additional columns
@@ -428,9 +460,10 @@ combined with robust or clustered variance-covariance matrices via the
 alternatively obtain uncertainty intervals via <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code>
 by specifying both <code>iterations</code> (number of resamples or draws) and <code>method</code>.
 Supported strategies include <strong>bootstrap</strong> resampling (<code>"boot"</code>, <code>"fwb"</code>,
-<code>"rsample"</code>) and <strong>simulation-based inference</strong> (<code>"simulation"</code>). See the
-<code>iterations</code> argument description, <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code>, or the
-<a href="https://marginaleffects.com/chapters/uncertainty.html" class="external-link">marginaleffects-book</a>
+<code>"rsample"</code>) and <strong>simulation-based inference</strong> (<code>"simulation"</code>), where the
+type of confidence interval to construct can be specified via <code>ci_method</code>.
+See the <code>iterations</code> argument description, <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code>,
+or the <a href="https://marginaleffects.com/chapters/uncertainty.html" class="external-link">marginaleffects book</a>
 (<em>Arel-Bundock 2026</em>) for details.</p>
     </div>
     <div class="section level2">
@@ -768,6 +801,47 @@ marginaleffects. Andrew Heiss. <a href="https://doi.org/10.59350/xwnfm-x1827" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors held at: Sepal.Width (3.1)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Standard errors and confidence intervals are based on the delta method.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">ROPE: [-4.50, 4.50]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># bootstrapping confidence intervals, requires argument `iterations`</span></span></span>
+<span class="r-in"><span><span class="fu">estimate_means</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">model</span>,</span></span>
+<span class="r-in"><span>  by <span class="op">=</span> <span class="st">"Species"</span>,</span></span>
+<span class="r-in"><span>  iterations <span class="op">=</span> <span class="fl">50</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">Conditional Predictions</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Species    | Coefficient |       95% CI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> setosa     |        1.43 | [1.37, 1.48]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> versicolor |        4.50 | [4.39, 4.64]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> virginica  |        5.61 | [5.47, 5.73]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Variable predicted: Petal.Length</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors modulated: Species</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors held at: Sepal.Width (3.1)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Confidence intervals are based on bootstrap resampling (50 iterations).</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># or use the faster simulation method</span></span></span>
+<span class="r-in"><span><span class="fu">estimate_means</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">model</span>,</span></span>
+<span class="r-in"><span>  by <span class="op">=</span> <span class="st">"Species"</span>,</span></span>
+<span class="r-in"><span>  iterations <span class="op">=</span> <span class="fl">50</span>,</span></span>
+<span class="r-in"><span>  method <span class="op">=</span> <span class="st">"simulation"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">Conditional Predictions</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Species    | Coefficient |       95% CI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> setosa     |        1.43 | [1.30, 1.56]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> versicolor |        4.50 | [4.36, 4.60]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> virginica  |        5.61 | [5.53, 5.70]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Variable predicted: Petal.Length</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors modulated: Species</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors held at: Sepal.Width (3.1)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Confidence intervals are based on simulation-based inference (50 iterations).</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Methods that can be applied to it:</span></span></span>

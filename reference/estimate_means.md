@@ -32,6 +32,7 @@ estimate_means(
   ci = 0.95,
   estimate = NULL,
   transform = NULL,
+  iterations = NULL,
   keep_iterations = FALSE,
   backend = NULL,
   verbose = TRUE,
@@ -225,6 +226,50 @@ estimate_means(
   is called to determine the appropriate transformation-function. Note
   that no standard errors are returned when transformations are applied.
 
+- iterations:
+
+  This argument has three distinct effects, depending on the context:
+
+  - When `effectsize = "boot"`, it defines the number of bootstrap
+    resamples used to calculate the effect size (via
+    [`bootES::bootES()`](https://rdrr.io/pkg/bootES/man/bootES.html)),
+    defaulting to `200`.
+
+  - For Bayesian models in `estimate_means()`,
+    [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md),
+    or
+    [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)
+    (with `backend = "marginaleffects"`), it is passed to the `ndraws`
+    argument of the underlying `marginaleffects` functions and defines
+    the number of posterior draws to sample.
+
+  - For non-Bayesian models, setting `iterations` to a non-`NULL` value
+    triggers an additional call to
+    [`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html)
+    (with `R = iterations`) to compute standard errors and confidence
+    intervals based on bootstrapping or simulations. In this case, you
+    can also specify the `method` argument, which can be one of `"boot"`
+    (default), `"fwb"`, `"rsample"`, or `"simulation"`. Optionally, you
+    can also pass `ci_method` (via `...`) to specify the type of
+    interval to construct, depending on `method`:
+
+    - `method = "boot"`: `"quantile"`, `"norm"`, `"basic"`, or `"bca"`
+
+    - `method = "fwb"`: `"quantile"`, `"norm"`, `"wald"`, `"basic"`,
+      `"bc"`, or `"bca"`
+
+    - `method = "rsample"`: `"quantile"` or `"bca"`
+
+    - `method = "simulation"`: `"quantile"` or `"wald"`
+
+  Defaults to `NULL` (for Bayesian models, all posterior draws are used;
+  for non-Bayesian models, no bootstrapping is performed). Note that
+  `ndraws` currently only has an effect for Bayesian models fit with
+  **brms** or **MCMCglmm**. For non-Bayesian models, if argument
+  `centrality` is specified, bootstrapped samples will be treated as
+  posterior draws, which returns the same statistics as for Bayesian
+  models (by default, `pd` and `ROPE`).
+
 - keep_iterations:
 
   If `TRUE`, will keep all iterations (draws) of bootstrapped or
@@ -401,10 +446,11 @@ you can alternatively obtain uncertainty intervals via
 by specifying both `iterations` (number of resamples or draws) and
 `method`. Supported strategies include **bootstrap** resampling
 (`"boot"`, `"fwb"`, `"rsample"`) and **simulation-based inference**
-(`"simulation"`). See the `iterations` argument description,
+(`"simulation"`), where the type of confidence interval to construct can
+be specified via `ci_method`. See the `iterations` argument description,
 [`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html),
-or the
-[marginaleffects-book](https://marginaleffects.com/chapters/uncertainty.html)
+or the [marginaleffects
+book](https://marginaleffects.com/chapters/uncertainty.html)
 (*Arel-Bundock 2026*) for details.
 
 ## Predictions and contrasts at meaningful values (data grids)
@@ -771,6 +817,47 @@ estimate_means(model, by = "Species", equivalence = c(-4.5, 4.5))
 #> Predictors held at: Sepal.Width (3.1)
 #> Standard errors and confidence intervals are based on the delta method.
 #> ROPE: [-4.50, 4.50]
+#> 
+
+# bootstrapping confidence intervals, requires argument `iterations`
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50
+)
+#> Conditional Predictions
+#> 
+#> Species    | Coefficient |       95% CI
+#> ---------------------------------------
+#> setosa     |        1.43 | [1.37, 1.48]
+#> versicolor |        4.50 | [4.39, 4.64]
+#> virginica  |        5.61 | [5.47, 5.73]
+#> 
+#> Variable predicted: Petal.Length
+#> Predictors modulated: Species
+#> Predictors held at: Sepal.Width (3.1)
+#> Confidence intervals are based on bootstrap resampling (50 iterations).
+#> 
+
+# or use the faster simulation method
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50,
+  method = "simulation"
+)
+#> Conditional Predictions
+#> 
+#> Species    | Coefficient |       95% CI
+#> ---------------------------------------
+#> setosa     |        1.43 | [1.30, 1.56]
+#> versicolor |        4.50 | [4.36, 4.60]
+#> virginica  |        5.61 | [5.53, 5.70]
+#> 
+#> Variable predicted: Petal.Length
+#> Predictors modulated: Species
+#> Predictors held at: Sepal.Width (3.1)
+#> Confidence intervals are based on simulation-based inference (50 iterations).
 #> 
 
 # Methods that can be applied to it:

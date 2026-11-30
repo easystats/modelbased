@@ -17,7 +17,7 @@ wrappers around emmeans::emmeans() and emmeans::emtrends()."><meta property="og:
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -517,20 +517,25 @@ to <code>200</code>.</p></li>
 to the <code>ndraws</code> argument of the underlying <code>marginaleffects</code> functions and
 defines the number of posterior draws to sample.</p></li>
 <li><p>For non-Bayesian models, setting <code>iterations</code> to a non-<code>NULL</code> value
-triggers an additional call to <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code> (with <code>R = iterations</code>) to compute standard errors and confidence intervals based on
-the delta-method, bootstrapping, simulations, or conformal predictions. In
-this case, you must also specify the <code>method</code> argument, which can be one of
-<code>"delta"</code>, <code>"boot"</code>, <code>"fwb"</code>, <code>"rsample"</code>, or <code>"simulation"</code>. Optionally,
-you can also pass <code>conf_type</code> (via <code>...</code>) to specify the type of interval
-to construct, depending on <code>method</code>:</p><ul><li><p><code>"boot"</code>: <code>"perc"</code>, <code>"norm"</code>, <code>"basic"</code>, or <code>"bca"</code></p></li>
-<li><p><code>"fwb"</code>: <code>"perc"</code>, <code>"norm"</code>, <code>"wald"</code>, <code>"basic"</code>, <code>"bc"</code>, or <code>"bca"</code></p></li>
-<li><p><code>"rsample"</code>: <code>"perc"</code> or <code>"bca"</code></p></li>
-<li><p><code>"simulation"</code>: <code>"perc"</code> or <code>"wald"</code></p></li>
+triggers an additional call to <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code> (with
+<code>R = iterations</code>) to compute standard errors and confidence intervals based
+on bootstrapping or simulations. In this case, you can also specify the
+<code>method</code> argument, which can be one of <code>"boot"</code> (default), <code>"fwb"</code>,
+<code>"rsample"</code>, or <code>"simulation"</code>. Optionally, you can also pass <code>ci_method</code>
+(via <code>...</code>) to specify the type of interval to construct, depending on
+<code>method</code>:</p><ul><li><p><code>method = "boot"</code>: <code>"quantile"</code>, <code>"norm"</code>, <code>"basic"</code>, or
+<code>"bca"</code></p></li>
+<li><p><code>method = "fwb"</code>: <code>"quantile"</code>, <code>"norm"</code>, <code>"wald"</code>, <code>"basic"</code>,
+<code>"bc"</code>, or <code>"bca"</code></p></li>
+<li><p><code>method = "rsample"</code>: <code>"quantile"</code> or <code>"bca"</code></p></li>
+<li><p><code>method = "simulation"</code>: <code>"quantile"</code> or <code>"wald"</code></p></li>
 </ul></li>
 </ul><p>Defaults to <code>NULL</code> (for Bayesian models, all posterior draws are used; for
 non-Bayesian models, no bootstrapping is performed). Note that <code>ndraws</code>
 currently only has an effect for Bayesian models fit with <strong>brms</strong> or
-<strong>MCMCglmm</strong>.</p></dd>
+<strong>MCMCglmm</strong>. For non-Bayesian models, if argument <code>centrality</code> is specified,
+bootstrapped samples will be treated as posterior draws, which returns the
+same statistics as for Bayesian models (by default, <code>pd</code> and <code>ROPE</code>).</p></dd>
 
 </dl></div>
 

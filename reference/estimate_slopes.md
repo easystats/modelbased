@@ -488,10 +488,11 @@ you can alternatively obtain uncertainty intervals via
 by specifying both `iterations` (number of resamples or draws) and
 `method`. Supported strategies include **bootstrap** resampling
 (`"boot"`, `"fwb"`, `"rsample"`) and **simulation-based inference**
-(`"simulation"`). See the `iterations` argument description,
+(`"simulation"`), where the type of confidence interval to construct can
+be specified via `ci_method`. See the `iterations` argument description,
 [`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html),
-or the
-[marginaleffects-book](https://marginaleffects.com/chapters/uncertainty.html)
+or the [marginaleffects
+book](https://marginaleffects.com/chapters/uncertainty.html)
 (*Arel-Bundock 2026*) for details.
 
 ## References

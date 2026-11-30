@@ -511,26 +511,28 @@ get_marginaltrends(
     triggers an additional call to
     [`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html)
     (with `R = iterations`) to compute standard errors and confidence
-    intervals based on the delta-method, bootstrapping, simulations, or
-    conformal predictions. In this case, you must also specify the
-    `method` argument, which can be one of `"delta"`, `"boot"`, `"fwb"`,
-    `"rsample"`, or `"simulation"`. Optionally, you can also pass
-    `conf_type` (via `...`) to specify the type of interval to
-    construct, depending on `method`:
+    intervals based on bootstrapping or simulations. In this case, you
+    can also specify the `method` argument, which can be one of `"boot"`
+    (default), `"fwb"`, `"rsample"`, or `"simulation"`. Optionally, you
+    can also pass `ci_method` (via `...`) to specify the type of
+    interval to construct, depending on `method`:
 
-    - `"boot"`: `"perc"`, `"norm"`, `"basic"`, or `"bca"`
+    - `method = "boot"`: `"quantile"`, `"norm"`, `"basic"`, or `"bca"`
 
-    - `"fwb"`: `"perc"`, `"norm"`, `"wald"`, `"basic"`, `"bc"`, or
-      `"bca"`
+    - `method = "fwb"`: `"quantile"`, `"norm"`, `"wald"`, `"basic"`,
+      `"bc"`, or `"bca"`
 
-    - `"rsample"`: `"perc"` or `"bca"`
+    - `method = "rsample"`: `"quantile"` or `"bca"`
 
-    - `"simulation"`: `"perc"` or `"wald"`
+    - `method = "simulation"`: `"quantile"` or `"wald"`
 
   Defaults to `NULL` (for Bayesian models, all posterior draws are used;
   for non-Bayesian models, no bootstrapping is performed). Note that
   `ndraws` currently only has an effect for Bayesian models fit with
-  **brms** or **MCMCglmm**.
+  **brms** or **MCMCglmm**. For non-Bayesian models, if argument
+  `centrality` is specified, bootstrapped samples will be treated as
+  posterior draws, which returns the same statistics as for Bayesian
+  models (by default, `pd` and `ROPE`).
 
 ## Examples
 
