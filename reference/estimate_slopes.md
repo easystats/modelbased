@@ -495,6 +495,18 @@ or the [marginaleffects
 book](https://marginaleffects.com/chapters/uncertainty.html)
 (*Arel-Bundock 2026*) for details.
 
+By default, bootstrap or simulation draws only affect uncertainty
+estimates, while point estimates remain unchanged as returned by
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html).
+However, if `centrality` is specified, the draws are treated as
+posterior draws and the output is summarized using
+[`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html).
+In this case, additional indices such as the probability of direction
+(`"pd"`) or MAP-based *p*-values (`"p_map"`) can also be requested via
+the `test` argument (see
+[`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html)
+for details).
+
 ## References
 
 Montiel Olea, J. L., and Plagborg-Møller, M. (2019). Simultaneous
@@ -621,7 +633,7 @@ estimate_slopes(model,
 #> 
 #> Petal.Length | Species    | Slope |   SE |        95% CI | t(143.68) |      p
 #> -----------------------------------------------------------------------------
-#> 1.00         | setosa     |  0.30 | 0.32 | [-0.33, 0.93] |      0.93 |  0.351
+#> 1.00         | setosa     |  0.30 | 0.32 | [-0.33, 0.93] |      0.94 |  0.351
 #> 1.66         | setosa     |  0.22 | 0.24 | [-0.26, 0.70] |      0.90 |  0.370
 #> 3.62         | versicolor |  0.38 | 0.10 | [ 0.19, 0.56] |      3.94 | < .001
 #> 4.28         | versicolor |  0.38 | 0.10 | [ 0.19, 0.56] |      3.94 | < .001

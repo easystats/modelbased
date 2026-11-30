@@ -29,7 +29,7 @@ the specific considerations for mixed models.
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -806,6 +806,14 @@ type of confidence interval to construct can be specified via <code>ci_method</c
 See the <code>iterations</code> argument description, <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code>,
 or the <a href="https://marginaleffects.com/chapters/uncertainty.html" class="external-link">marginaleffects book</a>
 (<em>Arel-Bundock 2026</em>) for details.</p>
+<p>By default, bootstrap or simulation draws only affect uncertainty estimates,
+while point estimates remain unchanged as returned by
+<code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code>. However, if <code>centrality</code> is specified, the
+draws are treated as posterior draws and the output is summarized using
+<code><a href="https://easystats.github.io/bayestestR/reference/describe_posterior.html" class="external-link">bayestestR::describe_posterior()</a></code>. In this case, additional indices such
+as the probability of direction (<code>"pd"</code>) or MAP-based <em>p</em>-values (<code>"p_map"</code>)
+can also be requested via the <code>test</code> argument (see
+<code><a href="https://easystats.github.io/bayestestR/reference/describe_posterior.html" class="external-link">bayestestR::describe_posterior()</a></code> for details).</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

@@ -854,6 +854,18 @@ or the [marginaleffects
 book](https://marginaleffects.com/chapters/uncertainty.html)
 (*Arel-Bundock 2026*) for details.
 
+By default, bootstrap or simulation draws only affect uncertainty
+estimates, while point estimates remain unchanged as returned by
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html).
+However, if `centrality` is specified, the draws are treated as
+posterior draws and the output is summarized using
+[`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html).
+In this case, additional indices such as the probability of direction
+(`"pd"`) or MAP-based *p*-values (`"p_map"`) can also be requested via
+the `test` argument (see
+[`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html)
+for details).
+
 ## References
 
 - Mize, T., & Han, B. (2025). Inequality and Total Effect Summary

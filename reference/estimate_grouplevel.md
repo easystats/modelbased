@@ -200,6 +200,9 @@ predictors values vary across random factor levels.
 data(mtcars)
 model <- lme4::lmer(mpg ~ hp + (1 | carb), data = mtcars)
 random <- estimate_grouplevel(model)
+#> Consider setting `ci_method = "satterthwaite"` for better coverage and
+#>   type-1 error control.
+#>   This message will only show once per session.
 
 # Show group-specific effects
 random

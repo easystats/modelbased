@@ -453,6 +453,18 @@ or the [marginaleffects
 book](https://marginaleffects.com/chapters/uncertainty.html)
 (*Arel-Bundock 2026*) for details.
 
+By default, bootstrap or simulation draws only affect uncertainty
+estimates, while point estimates remain unchanged as returned by
+[`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html).
+However, if `centrality` is specified, the draws are treated as
+posterior draws and the output is summarized using
+[`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html).
+In this case, additional indices such as the probability of direction
+(`"pd"`) or MAP-based *p*-values (`"p_map"`) can also be requested via
+the `test` argument (see
+[`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html)
+for details).
+
 ## Predictions and contrasts at meaningful values (data grids)
 
 To define representative values for focal predictors (specified in `by`,
@@ -827,11 +839,11 @@ estimate_means(
 )
 #> Conditional Predictions
 #> 
-#> Species    | Coefficient |       95% CI
-#> ---------------------------------------
-#> setosa     |        1.43 | [1.37, 1.48]
-#> versicolor |        4.50 | [4.39, 4.64]
-#> virginica  |        5.61 | [5.47, 5.73]
+#> Species    | Predicted |       95% CI
+#> -------------------------------------
+#> setosa     |      1.43 | [1.37, 1.48]
+#> versicolor |      4.50 | [4.39, 4.64]
+#> virginica  |      5.61 | [5.47, 5.73]
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
@@ -848,16 +860,38 @@ estimate_means(
 )
 #> Conditional Predictions
 #> 
-#> Species    | Coefficient |       95% CI
-#> ---------------------------------------
-#> setosa     |        1.43 | [1.30, 1.56]
-#> versicolor |        4.50 | [4.36, 4.60]
-#> virginica  |        5.61 | [5.53, 5.70]
+#> Species    | Predicted |       95% CI
+#> -------------------------------------
+#> setosa     |      1.43 | [1.30, 1.56]
+#> versicolor |      4.50 | [4.36, 4.60]
+#> virginica  |      5.61 | [5.53, 5.70]
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
 #> Predictors held at: Sepal.Width (3.1)
 #> Confidence intervals are based on simulation-based inference (50 iterations).
+#> 
+
+# request "Bayesian indices" with `centrality`
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50,
+  centrality = "median",
+  test = c("pd", "p_map")
+)
+#> Conditional Predictions
+#> 
+#> Species    | Median |       95% CI |   pd | p (MAP)
+#> ---------------------------------------------------
+#> setosa     |   1.43 | [1.37, 1.49] | 100% |  < .001
+#> versicolor |   4.48 | [4.38, 4.58] | 100% |  < .001
+#> virginica  |   5.60 | [5.47, 5.73] | 100% |  < .001
+#> 
+#> Variable predicted: Petal.Length
+#> Predictors modulated: Species
+#> Predictors held at: Sepal.Width (3.1)
+#> Confidence intervals are based on bootstrap resampling (50 iterations).
 #> 
 
 # Methods that can be applied to it:

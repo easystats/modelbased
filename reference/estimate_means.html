@@ -31,7 +31,7 @@ the specific considerations for mixed models.
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -465,6 +465,14 @@ type of confidence interval to construct can be specified via <code>ci_method</c
 See the <code>iterations</code> argument description, <code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code>,
 or the <a href="https://marginaleffects.com/chapters/uncertainty.html" class="external-link">marginaleffects book</a>
 (<em>Arel-Bundock 2026</em>) for details.</p>
+<p>By default, bootstrap or simulation draws only affect uncertainty estimates,
+while point estimates remain unchanged as returned by
+<code><a href="https://rdrr.io/pkg/marginaleffects/man/inferences.html" class="external-link">marginaleffects::inferences()</a></code>. However, if <code>centrality</code> is specified, the
+draws are treated as posterior draws and the output is summarized using
+<code><a href="https://easystats.github.io/bayestestR/reference/describe_posterior.html" class="external-link">bayestestR::describe_posterior()</a></code>. In this case, additional indices such
+as the probability of direction (<code>"pd"</code>) or MAP-based <em>p</em>-values (<code>"p_map"</code>)
+can also be requested via the <code>test</code> argument (see
+<code><a href="https://easystats.github.io/bayestestR/reference/describe_posterior.html" class="external-link">bayestestR::describe_posterior()</a></code> for details).</p>
     </div>
     <div class="section level2">
     <h2 id="predictions-and-contrasts-at-meaningful-values-data-grids-">Predictions and contrasts at meaningful values (data grids)<a class="anchor" aria-label="anchor" href="#predictions-and-contrasts-at-meaningful-values-data-grids-"></a></h2>
@@ -811,11 +819,11 @@ marginaleffects. Andrew Heiss. <a href="https://doi.org/10.59350/xwnfm-x1827" cl
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">Conditional Predictions</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Species    | Coefficient |       95% CI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> setosa     |        1.43 | [1.37, 1.48]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> versicolor |        4.50 | [4.39, 4.64]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> virginica  |        5.61 | [5.47, 5.73]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Species    | Predicted |       95% CI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> setosa     |      1.43 | [1.37, 1.48]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> versicolor |      4.50 | [4.39, 4.64]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> virginica  |      5.61 | [5.47, 5.73]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Variable predicted: Petal.Length</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors modulated: Species</span></span>
@@ -832,16 +840,38 @@ marginaleffects. Andrew Heiss. <a href="https://doi.org/10.59350/xwnfm-x1827" cl
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">Conditional Predictions</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Species    | Coefficient |       95% CI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> setosa     |        1.43 | [1.30, 1.56]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> versicolor |        4.50 | [4.36, 4.60]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> virginica  |        5.61 | [5.53, 5.70]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Species    | Predicted |       95% CI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> setosa     |      1.43 | [1.30, 1.56]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> versicolor |      4.50 | [4.36, 4.60]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> virginica  |      5.61 | [5.53, 5.70]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Variable predicted: Petal.Length</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors modulated: Species</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors held at: Sepal.Width (3.1)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Confidence intervals are based on simulation-based inference (50 iterations).</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># request "Bayesian indices" with `centrality`</span></span></span>
+<span class="r-in"><span><span class="fu">estimate_means</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">model</span>,</span></span>
+<span class="r-in"><span>  by <span class="op">=</span> <span class="st">"Species"</span>,</span></span>
+<span class="r-in"><span>  iterations <span class="op">=</span> <span class="fl">50</span>,</span></span>
+<span class="r-in"><span>  centrality <span class="op">=</span> <span class="st">"median"</span>,</span></span>
+<span class="r-in"><span>  test <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pd"</span>, <span class="st">"p_map"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">Conditional Predictions</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Species    | Median |       95% CI |   pd | p (MAP)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> setosa     |   1.43 | [1.37, 1.49] | 100% |  &lt; .001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> versicolor |   4.48 | [4.38, 4.58] | 100% |  &lt; .001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> virginica  |   5.60 | [5.47, 5.73] | 100% |  &lt; .001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Variable predicted: Petal.Length</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors modulated: Species</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Predictors held at: Sepal.Width (3.1)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">Confidence intervals are based on bootstrap resampling (50 iterations).</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Methods that can be applied to it:</span></span></span>

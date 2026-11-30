@@ -79,13 +79,13 @@ pool_predictions(predictions)
 #> 
 #> age   |  Mean |   SE |         95% CI |     t |    df
 #> -----------------------------------------------------
-#> 20-39 | 30.35 | 1.33 | [27.44, 33.26] | 22.83 | 11.46
-#> 40-59 | 25.13 | 1.29 | [22.34, 27.92] | 19.42 | 13.18
-#> 60-99 | 23.72 | 1.61 | [20.04, 27.41] | 14.70 |  8.48
+#> 20-39 | 30.86 | 1.48 | [27.48, 34.24] | 20.79 |  8.64
+#> 40-59 | 24.92 | 1.71 | [20.67, 29.17] | 14.56 |  5.66
+#> 60-99 | 23.52 | 1.54 | [20.13, 26.91] | 15.25 | 11.12
 #> 
 #> Variable predicted: bmi
 #> Predictors modulated: age
-#> Predictors held at: chl (1.9e+02)
+#> Predictors held at: chl (2e+02)
 #> Predictors averaged over a balanced grid: hyp
 #> Standard errors and confidence intervals are based on the delta method.
 #> 
@@ -98,9 +98,9 @@ slopes <- lapply(1:5, function(i) {
 pool_slopes(slopes)
 #> Estimated Marginal Effects
 #> 
-#> Slope |   SE |       95% CI | t(7.54) |     p
-#> ---------------------------------------------
-#> 0.05  | 0.02 | [0.00, 0.10] |    2.33 | 0.050
+#> Slope |   SE |       95% CI | t(11.28) |     p
+#> ----------------------------------------------
+#> 0.06  | 0.02 | [0.01, 0.11] |     2.87 | 0.015
 #> 
 #> Marginal effects estimated for chl
 #> Type of slope was dY/dX

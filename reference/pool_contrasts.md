@@ -48,15 +48,15 @@ comparisons <- lapply(1:5, function(i) {
 pool_contrasts(comparisons)
 #> Conditional Contrasts
 #> 
-#> Level1 | Level2 | Difference |   SE |         95% CI |     t |   df |     p
-#> ---------------------------------------------------------------------------
-#> 40-59  | 20-39  |      -5.43 | 2.67 | [-12.82, 1.96] | -2.04 | 4.02 | 0.111
-#> 60-99  | 20-39  |      -7.95 | 3.00 | [-16.23, 0.33] | -2.65 | 4.06 | 0.056
-#> 60-99  | 40-59  |      -2.52 | 2.21 | [ -7.70, 2.66] | -1.14 | 7.39 | 0.290
+#> Level1 | Level2 | Difference |   SE |          95% CI |     t |    df |     p
+#> -----------------------------------------------------------------------------
+#> 40-59  | 20-39  |      -5.01 | 2.13 | [ -9.89, -0.14] | -2.35 |  8.48 | 0.045
+#> 60-99  | 20-39  |      -6.37 | 2.26 | [-11.48, -1.27] | -2.81 |  9.24 | 0.020
+#> 60-99  | 40-59  |      -1.36 | 1.79 | [ -5.12,  2.40] | -0.76 | 17.78 | 0.458
 #> 
 #> Variable predicted: bmi
 #> Predictors contrasted: age
-#> Predictors held at: chl (2e+02)
+#> Predictors held at: chl (1.9e+02)
 #> Predictors averaged over a balanced grid: hyp
 #> Standard errors and confidence intervals are based on the delta method.
 #> p-values are uncorrected.
