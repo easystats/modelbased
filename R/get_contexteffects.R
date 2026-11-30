@@ -36,7 +36,7 @@
   ))
 
   # reserved for "inferences()", i.e. when we have "iterations"
-  fun_args[c("method", "conf_type", "ci_method", "centrality")] <- NULL
+  fun_args[c("method", "conf_type", "ci_method", "centrality", "test")] <- NULL
 
   # for non-Gaussian models, we need to modify arguments "type" and "transform"
   if (!model_info$is_linear) {

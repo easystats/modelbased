@@ -153,7 +153,7 @@ get_marginaltrends <- function(
   }
 
   # reserved for "inferences()", i.e. when we have "iterations"
-  fun_args[c("method", "conf_type", "ci_method", "centrality")] <- NULL
+  fun_args[c("method", "conf_type", "ci_method", "centrality", "test")] <- NULL
 
   # Third step: compute marginal slopes ---------------------------------------
   # ---------------------------------------------------------------------------

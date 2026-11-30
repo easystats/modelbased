@@ -194,6 +194,15 @@ test_that("estimate_means, bootstrapped centrality", {
       "ROPE_Percentage"
     )
   )
+
+  means <- estimate_means(
+    model,
+    "Species",
+    iterations = 20,
+    centrality = "median",
+    test = c("p_map", "pd")
+  )
+  expect_named(means, c("Species", "p_MAP", "Median", "CI_low", "CI_high", "pd"))
 })
 
 

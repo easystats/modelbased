@@ -255,7 +255,7 @@ get_marginalmeans <- function(
   }
 
   # reserved for "inferences()", i.e. when we have "iterations"
-  fun_args[c("method", "conf_type", "ci_method", "centrality")] <- NULL
+  fun_args[c("method", "conf_type", "ci_method", "centrality", "test")] <- NULL
 
   # Fourth step: compute marginal means ---------------------------------------
   # ---------------------------------------------------------------------------
@@ -614,7 +614,7 @@ get_marginalmeans <- function(
   }
 
   # remove unused arguments
-  dots[c("df", "hypothesis", "ci_method", "centrality", "ndraws")] <- NULL
+  dots[c("df", "hypothesis", "ci_method", "centrality", "ndraws", "test")] <- NULL
 
   # validate correct "method" options
   dots$method <- insight::validate_argument(
