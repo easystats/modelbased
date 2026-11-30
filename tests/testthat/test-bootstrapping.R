@@ -76,6 +76,14 @@ test_that("estimate_means, bootstrapped, conf_type", {
     conf_type = "norm"
   )
   expect_equal(means$CI_low, c(3.04674, 2.47268, 2.23722), tolerance = 1e-3)
+
+  expect_error(estimate_means(
+    model,
+    "Species",
+    iterations = 20,
+    method = "boot",
+    conf_type = "noarm"
+  ))
 })
 
 

@@ -602,9 +602,14 @@ get_marginalmeans <- function(
     )
   }
 
+  # we just need this names for "validate_argument", to have a proper argument
+  # name in case of invalid options.
+  method <- dots$method
+  conf_type <- dots$conf_type
+
   # validate correct "method" options
   dots$method <- insight::validate_argument(
-    dots$method,
+    method,
     c(
       "delta",
       "boot",
@@ -621,7 +626,7 @@ get_marginalmeans <- function(
   # check if conf_type has correct option, if specified
   if (!is.null(dots$conf_type)) {
     dots$conf_type <- insight::validate_argument(
-      dots$conf_type,
+      conf_type,
       switch(
         dots$method,
         boot = c("perc", "norm", "basic", "bca"),
