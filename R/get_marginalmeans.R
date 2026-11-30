@@ -264,7 +264,7 @@ get_marginalmeans <- function(
   # just need to add "hypothesis" argument
   means <- .call_marginaleffects(fun_args, post_process, verbose)
 
-  # bayesian models: number of posterior draws to use, passed to `ndraws`
+  # non-bayesian models: calculate bootstraps based on `inference()`
   if (!is.null(iterations) && !model_info$is_bayesian) {
     means <- .marginaleffects_inferences(means, iterations, dots)
   }
@@ -593,7 +593,7 @@ get_marginalmeans <- function(
 #' @noRd
 .marginaleffects_inferences <- function(x, iterations, dots) {
   # remove unused arguments
-  dots["df"] <- NULL
+  dots[c("df", "hypothesis")] <- NULL
 
   # check if "method" was provided
   if (is.null(dots$method)) {

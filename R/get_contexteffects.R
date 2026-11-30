@@ -55,7 +55,7 @@
   }
 
   # bayesian models: number of posterior draws to use, passed to `ndraws`
-  if (!is.null(iterations)) {
+  if (!is.null(iterations) && model_info$is_bayesian) {
     fun_args$ndraws <- iterations
   }
 
@@ -81,6 +81,11 @@
 
   # process subsequential comparisons, if any
   out <- .post_process_comparisons(out, post_process = post_process, verbose = verbose)
+
+  # non-bayesian models: calculate bootstraps based on `inference()`
+  if (!is.null(iterations) && !model_info$is_bayesian) {
+    out <- .marginaleffects_inferences(out, iterations, dots)
+  }
 
   # for pairwise comparison of context effects, we want to fix labels
   if (identical(my_args$comparison, "context_pairwise")) {
