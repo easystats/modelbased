@@ -683,8 +683,9 @@ alternatively obtain uncertainty intervals via \code{marginaleffects::inferences
 by specifying both \code{iterations} (number of resamples or draws) and \code{method}.
 Supported strategies include \strong{bootstrap} resampling (\code{"boot"}, \code{"fwb"},
 \code{"rsample"}) and \strong{simulation-based inference} (\code{"simulation"}). See the
-\code{iterations} argument description and \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}} for
-details.
+\code{iterations} argument description, \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}}, or the
+\href{https://marginaleffects.com/chapters/uncertainty.html}{marginaleffects-book}
+(\emph{Arel-Bundock 2026}) for details.
 }
 
 \examples{

@@ -274,8 +274,9 @@
 #' by specifying both `iterations` (number of resamples or draws) and `method`.
 #' Supported strategies include **bootstrap** resampling (`"boot"`, `"fwb"`,
 #' `"rsample"`) and **simulation-based inference** (`"simulation"`). See the
-#' `iterations` argument description and [`marginaleffects::inferences()`] for
-#' details.
+#' `iterations` argument description, [`marginaleffects::inferences()`], or the
+#' [marginaleffects-book](https://marginaleffects.com/chapters/uncertainty.html)
+#' (*Arel-Bundock 2026*) for details.
 #'
 #' @section Predictions and contrasts at meaningful values (data grids):
 #'
@@ -406,6 +407,10 @@
 #' @return A data frame of estimated marginal means.
 #'
 #' @references
+#' Arel-Bundock, Vincent. 2026. Model to Meaning: How to Interpret Statistical
+#' Models with R and Python. A Chapman & Hall Book. Boca Raton London New York:
+#' CRC Press, Taylor & Francis Group.
+#'
 #' Chatton, A. and Rohrer, J.M. 2024. The Causal Cookbook: Recipes for
 #' Propensity Scores, G-Computation, and Doubly Robust Standardization. Advances
 #' in Methods and Practices in Psychological Science. 2024;7(1).

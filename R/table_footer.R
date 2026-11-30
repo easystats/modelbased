@@ -229,7 +229,6 @@
       table_footer,
       switch(
         inference_method,
-        delta = "\nStandard errors and confidence intervals are based on the delta method.",
         boot = ,
         fwb = ,
         rsample = paste0(
@@ -241,7 +240,8 @@
           "\nConfidence intervals are based on simulation-based inference (",
           iterations,
           " iterations)."
-        )
+        ),
+        "\nStandard errors and confidence intervals are based on the delta method."
       )
     )
   }
