@@ -56,7 +56,7 @@ test_that("estimate_means, bootstrapped", {
 
   set.seed(123)
   means <- estimate_means(model, "Species", iterations = 20, method = "boot")
-  expect_equal(means$Coefficient, c(4.31856, 2.5821, 2.55358), tolerance = 1e-3)
+  expect_equal(means$Predicted, c(4.31856, 2.5821, 2.55358), tolerance = 1e-3)
   expect_equal(means$CI_low, c(3.20721, 2.47502, 2.24528), tolerance = 1e-3)
 })
 
@@ -115,7 +115,7 @@ test_that("estimate_contrasts, bootstrapped", {
     method = "boot",
     estimate = "average"
   )
-  expect_equal(emm$Coefficient, c(-0.658, -0.454, 0.204), tolerance = 1e-3)
+  expect_equal(emm$Predicted, c(-0.658, -0.454, 0.204), tolerance = 1e-3)
   expect_equal(emm$CI_low, c(-0.77465, -0.53846, 0.11287), tolerance = 1e-3)
 
   set.seed(123)
@@ -125,7 +125,7 @@ test_that("estimate_contrasts, bootstrapped", {
     hypothesis = difference ~ pairwise
   )
   out <- marginaleffects::inferences(out, method = "boot", R = 20)
-  expect_equal(out$estimate, emm$Coefficient, tolerance = 1e-4)
+  expect_equal(out$estimate, emm$Predicted, tolerance = 1e-4)
   expect_equal(out$conf.low, emm$CI_low, tolerance = 1e-4)
 })
 
