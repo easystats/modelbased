@@ -3,7 +3,6 @@ skip_on_os("mac")
 skip_if_not_installed("glmmTMB")
 # skip_if_not(interactive())
 
-
 test_that("estimate_contrasts - Random Effects Levels, pairwise", {
   # sample data set
   data(efc, package = "modelbased")
@@ -31,26 +30,63 @@ test_that("estimate_contrasts - Random Effects Levels, pairwise", {
   estim <- estimate_relation(m_null, by = c("gender", "employed", "age"))
 
   # test errors
-  expect_error(estimate_contrasts(estim, "employed", comparison = ~reference), regex = "Invalid option for argument")
-  expect_error(estimate_contrasts(estim, by = "agea"), regex = "Following variables specified")
-  expect_error(estimate_contrasts(estim, contrast = "gndr", by = "age"), regex = "Following variables specified")
+  expect_error(
+    estimate_contrasts(estim, "employed", comparison = ~reference),
+    regex = "Invalid option for argument"
+  )
+  expect_error(
+    estimate_contrasts(estim, by = "agea"),
+    regex = "Following variables specified"
+  )
+  expect_error(
+    estimate_contrasts(estim, contrast = "gndr", by = "age"),
+    regex = "Following variables specified"
+  )
 
   # extract contrast from attribute
   out <- estimate_contrasts(estim)
   expect_identical(dim(out), c(66L, 8L))
 
   # test output
-  expect_snapshot(print(estimate_contrasts(estim, contrast = c("gender", "employed", "age")), zap_small = TRUE, table_width = Inf))
-  expect_snapshot(print(estimate_contrasts(estim, contrast = c("gender", "employed"), by = "age"), zap_small = TRUE, table_width = Inf))
-  expect_snapshot(print(estimate_contrasts(estim, contrast = "employed", by = c("age", "gender")), zap_small = TRUE, table_width = Inf))
+  expect_snapshot(
+    print(
+      estimate_contrasts(estim, contrast = c("gender", "employed", "age")),
+      zap_small = TRUE,
+      table_width = Inf
+    ),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(
+      estimate_contrasts(estim, contrast = c("gender", "employed"), by = "age"),
+      zap_small = TRUE,
+      table_width = Inf
+    ),
+    variant = snapshot_variant()
+  )
+  expect_snapshot(
+    print(
+      estimate_contrasts(estim, contrast = "employed", by = c("age", "gender")),
+      zap_small = TRUE,
+      table_width = Inf
+    ),
+    variant = snapshot_variant()
+  )
 
   out <- estimate_contrasts(estim, by = "age")
   expect_identical(dim(out), c(18L, 9L))
   expect_named(
     out,
     c(
-      "Level1", "Level2", "age", "Difference", "SE", "CI_low", "CI_high",
-      "Statistic", "p"
+      "Level1",
+      "Level2",
+      "age",
+      "Difference",
+      "SE",
+      "CI_low",
+      "CI_high",
+      "Statistic",
+      "p"
     )
   )
   out <- estimate_contrasts(estim, contrast = c("gender", "employed"))
@@ -58,8 +94,15 @@ test_that("estimate_contrasts - Random Effects Levels, pairwise", {
   expect_named(
     out,
     c(
-      "Level1", "Level2", "age", "Difference", "SE", "CI_low", "CI_high",
-      "Statistic", "p"
+      "Level1",
+      "Level2",
+      "age",
+      "Difference",
+      "SE",
+      "CI_low",
+      "CI_high",
+      "Statistic",
+      "p"
     )
   )
 
@@ -68,8 +111,16 @@ test_that("estimate_contrasts - Random Effects Levels, pairwise", {
   expect_named(
     out,
     c(
-      "Level1", "Level2", "age", "employed", "Difference", "SE", "CI_low",
-      "CI_high", "Statistic", "p"
+      "Level1",
+      "Level2",
+      "age",
+      "employed",
+      "Difference",
+      "SE",
+      "CI_low",
+      "CI_high",
+      "Statistic",
+      "p"
     )
   )
   out <- estimate_contrasts(estim, contrast = "gender")
@@ -77,8 +128,16 @@ test_that("estimate_contrasts - Random Effects Levels, pairwise", {
   expect_named(
     out,
     c(
-      "Level1", "Level2", "employed", "age", "Difference", "SE", "CI_low",
-      "CI_high", "Statistic", "p"
+      "Level1",
+      "Level2",
+      "employed",
+      "age",
+      "Difference",
+      "SE",
+      "CI_low",
+      "CI_high",
+      "Statistic",
+      "p"
     )
   )
 
@@ -87,9 +146,12 @@ test_that("estimate_contrasts - Random Effects Levels, pairwise", {
     estimate_contrasts(m_null, contrast = "employed", by = c("age", "gender")),
     regex = "Could not calculate"
   )
-  expect_silent(
-    estimate_contrasts(m_null, contrast = "employed", by = c("age", "gender"), verbose = FALSE)
-  )
+  expect_silent(estimate_contrasts(
+    m_null,
+    contrast = "employed",
+    by = c("age", "gender"),
+    verbose = FALSE
+  ))
 })
 
 
@@ -118,7 +180,18 @@ test_that("estimate_contrasts - Random Effects Levels, interaction", {
   # Quality of Life score ranges from 0 to 25
   m_null <- glmmTMB::glmmTMB(qol ~ 1 + (1 | gender:employed:age), data = dat)
   estim <- estimate_relation(m_null, by = c("age", "employed"))
-  expect_snapshot(print(estimate_contrasts(estim, contrast = c("age", "employed"), comparison = "interaction"), zap_small = TRUE, table_width = Inf))
+  expect_snapshot(
+    print(
+      estimate_contrasts(
+        estim,
+        contrast = c("age", "employed"),
+        comparison = "interaction"
+      ),
+      zap_small = TRUE,
+      table_width = Inf
+    ),
+    variant = snapshot_variant()
+  )
 })
 
 
@@ -139,7 +212,10 @@ test_that("estimate_contrasts - interaction", {
 
   expect_identical(dim(out), c(3L, 8L))
   expect_identical(out$c172code, c("1-2", "1-3", "2-3"))
-  expect_identical(out$c161sex, c("male and female", "male and female", "male and female"))
+  expect_identical(
+    out$c161sex,
+    c("male and female", "male and female", "male and female")
+  )
   expect_equal(out$Difference, c(-1.28159, 3.02394, 4.30553), tolerance = 1e-4)
 })
 
@@ -151,11 +227,7 @@ test_that("estimate_contrasts - glm", {
     var1 = as.factor(rbinom(100, 1, 0.1)),
     var2 = rnorm(100, 10, 7)
   )
-  m <- glm(
-    outcome ~ var1 + var2,
-    data = data,
-    family = binomial(link = "logit")
-  )
+  m <- glm(outcome ~ var1 + var2, data = data, family = binomial(link = "logit"))
   estim <- estimate_relation(m, by = "var1")
   out1 <- estimate_contrasts(estim, contrast = "var1")
   out2 <- estimate_contrasts(m, contrast = "var1")
@@ -178,10 +250,7 @@ test_that("estimate_contrasts - random effects, single by/contrast", {
   expect_identical(dim(out), c(3L, 8L))
   expect_named(
     out,
-    c(
-      "Level1", "Level2", "Difference", "SE", "CI_low", "CI_high",
-      "Statistic", "p"
-    )
+    c("Level1", "Level2", "Difference", "SE", "CI_low", "CI_high", "Statistic", "p")
   )
   expect_equal(out$SE, c(1.29442, 1.29442, 1.29442), tolerance = 1e-4)
   expect_silent(estimate_relation(model, by = "gear", verbose = FALSE))

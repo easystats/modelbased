@@ -226,7 +226,7 @@ test_that("estimate_contrast, counterfactual, snapshots, Level-columns", {
   )
 
   out <- estimate_contrasts(model, "treatment", estimate = "population", weights = "ipw")
-  expect_snapshot(print(out, table_width = Inf))
+  expect_snapshot(print(out, table_width = Inf), variant = snapshot_variant())
 
   out <- estimate_contrasts(
     model,
@@ -235,7 +235,7 @@ test_that("estimate_contrast, counterfactual, snapshots, Level-columns", {
     estimate = "population",
     weights = "ipw"
   )
-  expect_snapshot(print(out, table_width = Inf))
+  expect_snapshot(print(out, table_width = Inf), variant = snapshot_variant())
 
   out <- estimate_contrasts(
     model,

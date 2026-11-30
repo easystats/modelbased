@@ -28,7 +28,7 @@ test_that("table_footer", {
     estimate = "average",
     verbose = FALSE
   ))
-  expect_length(out, 11)
+  expect_length(out, 12)
 })
 
 
@@ -234,5 +234,5 @@ test_that("table_footer, don't random effects when formula", {
   )
 
   out <- estimate_means(model, "sex", estimate = "average", re.form = ~ (1 | species))
-  expect_true(is.na(capture.output(out)[11]))
+  expect_true(is.na(capture.output(out)[12]))
 })
