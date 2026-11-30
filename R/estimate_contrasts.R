@@ -121,32 +121,6 @@
 #' `"hedges.g"`, `"cohens.d.sigma"`, `"r"`, or `"akp.robust.d"`. See `effect.type`
 #' argument of [`bootES::bootES()`] for details. If not specified, defaults to
 #' `"cohens.d"`.
-#' @param iterations This argument has three distinct effects, depending on the
-#' context:
-#' - When `effectsize = "boot"`, it defines the number of bootstrap resamples
-#'   used to calculate the effect size (via [`bootES::bootES()`]), defaulting
-#'   to `200`.
-#' - For Bayesian models in `estimate_means()`, `estimate_slopes()`, or
-#'   `estimate_contrasts()` (with `backend = "marginaleffects"`), it is passed
-#'   to the `ndraws` argument of the underlying `marginaleffects` functions and
-#'   defines the number of posterior draws to sample.
-#' - For non-Bayesian models, setting `iterations` to a non-`NULL` value
-#'   triggers an additional call to `marginaleffects::inferences()` (with `R =
-#'   iterations`) to compute standard errors and confidence intervals based on
-#'   the delta-method, bootstrapping, simulations, or conformal predictions. In
-#'   this case, you must also specify the `method` argument, which can be one of
-#'   `"delta"`, `"boot"`, `"fwb"`, `"rsample"`, or `"simulation"`. Optionally,
-#'   you can also pass `conf_type` (via `...`) to specify the type of interval
-#'   to construct, depending on `method`:
-#'   - `"boot"`: `"perc"`, `"norm"`, `"basic"`, or `"bca"`
-#'   - `"fwb"`: `"perc"`, `"norm"`, `"wald"`, `"basic"`, `"bc"`, or `"bca"`
-#'   - `"rsample"`: `"perc"` or `"bca"`
-#'   - `"simulation"`: `"perc"` or `"wald"`
-#'
-#' Defaults to `NULL` (for Bayesian models, all posterior draws are used; for
-#' non-Bayesian models, no bootstrapping is performed). Note that `ndraws`
-#' currently only has an effect for Bayesian models fit with **brms** or
-#' **MCMCglmm**.
 #'
 #' @inheritParams estimate_means
 #'

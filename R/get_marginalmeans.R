@@ -255,7 +255,7 @@ get_marginalmeans <- function(
   }
 
   # reserved for "inferences()", i.e. when we have "iterations"
-  fun_args$method <- fun_args$conf_type <- NULL
+  fun_args[c("method", "conf_type", "ci_method", "centrality")] <- NULL
 
   # Fourth step: compute marginal means ---------------------------------------
   # ---------------------------------------------------------------------------
@@ -266,7 +266,12 @@ get_marginalmeans <- function(
 
   # non-bayesian models: calculate bootstraps based on `inference()`
   if (!is.null(iterations) && !model_info$is_bayesian) {
-    means <- .marginaleffects_inferences(means, iterations, dots)
+    # uncertainty estimation - this function updates "dots" (sets the default
+    # for dots$method, if necessary), and returns a new marginaleffects object
+    result <- .marginaleffects_inferences(means, iterations, dots)
+    # update objects
+    means <- result$estimated
+    dots <- result$dots
   }
 
   vcov_means <- .safe(stats::vcov(means))
@@ -592,20 +597,24 @@ get_marginalmeans <- function(
 #' @keywords internal
 #' @noRd
 .marginaleffects_inferences <- function(x, iterations, dots) {
-  # remove unused arguments
-  dots[c("df", "hypothesis")] <- NULL
-
-  # check if "method" was provided
+  # check if "method" was provided - if not, set default
   if (is.null(dots$method)) {
-    insight::format_error(
-      "If bootstrapping (via `iterations`) is requested, you must specify the `method` argument."
-    )
+    dots$method <- "boot"
   }
 
   # we just need this names for "validate_argument", to have a proper argument
   # name in case of invalid options.
   method <- dots$method
-  conf_type <- dots$conf_type
+  if (!is.null(dots$ci_method)) {
+    conf_type <- dots$ci_method
+  } else if (!is.null(dots$conf_type)) {
+    conf_type <- dots$conf_type
+  } else {
+    conf_type <- "perc"
+  }
+
+  # remove unused arguments
+  dots[c("df", "hypothesis", "ci_method", "centrality")] <- NULL
 
   # validate correct "method" options
   dots$method <- insight::validate_argument(
@@ -614,21 +623,25 @@ get_marginalmeans <- function(
   )
 
   # check if conf_type has correct option, if specified
-  if (!is.null(dots$conf_type)) {
-    dots$conf_type <- insight::validate_argument(
-      conf_type,
-      switch(
-        dots$method,
-        boot = c("perc", "norm", "basic", "bca"),
-        fwp = c("perc", "norm", "wald", "basic", "bc", "bca"),
-        rsample = c("perc", "bca"),
-        simulation = c("perc", "wald"),
-        NULL
-      )
+  # fmt: skip
+  dots$conf_type <- insight::validate_argument(
+    conf_type,
+    switch(
+      dots$method,
+      boot = c("quantile", "perc", "norm", "basic", "bca"),
+      fwp = c(
+        "quantile", "perc", "norm", "wald", "basic", "bc", "bca"
+      ),
+      rsample = c("quantile", "perc", "bca"),
+      simulation = c("quantile", "perc", "wald")
     )
-  }
+  )
+  dots$conf_type <- switch(dots$conf_type, quantile = "perc", dots$conf_type)
 
-  do.call(marginaleffects::inferences, c(list(x, R = iterations), dots))
+  list(
+    estimated = do.call(marginaleffects::inferences, c(list(x, R = iterations), dots)),
+    dots = dots
+  )
 }
 
 
