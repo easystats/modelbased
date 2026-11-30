@@ -264,6 +264,20 @@
 #' the effect of x averaged over all conditions, or instead within each
 #' condition (using [estimate_slopes()]).
 #'
+#' @section Uncertainty:
+#'
+#' For non-Bayesian models, standard errors and confidence intervals are
+#' computed analytically using the **delta method** by default (which can be
+#' combined with robust or clustered variance-covariance matrices via the
+#' `vcov` argument). When `backend = "marginaleffects"` (the default), you can
+#' alternatively obtain uncertainty intervals via `marginaleffects::inferences()`
+#' by specifying both `iterations` (number of resamples or draws) and `method`.
+#' Supported strategies include **bootstrap** resampling (`"boot"`, `"fwb"`,
+#' `"rsample"`) and **simulation-based inference** (`"simulation"`). See the
+#' `iterations` argument description, [`marginaleffects::inferences()`], or the
+#' [marginaleffects-book](https://marginaleffects.com/chapters/uncertainty.html)
+#' (*Arel-Bundock 2026*) for details.
+#'
 #' @section Predictions and contrasts at meaningful values (data grids):
 #'
 #' To define representative values for focal predictors (specified in `by`,
@@ -393,6 +407,10 @@
 #' @return A data frame of estimated marginal means.
 #'
 #' @references
+#' Arel-Bundock, Vincent. 2026. Model to Meaning: How to Interpret Statistical
+#' Models with R and Python. A Chapman & Hall Book. Boca Raton London New York:
+#' CRC Press, Taylor & Francis Group.
+#'
 #' Chatton, A. and Rohrer, J.M. 2024. The Causal Cookbook: Recipes for
 #' Propensity Scores, G-Computation, and Doubly Robust Standardization. Advances
 #' in Methods and Practices in Psychological Science. 2024;7(1).

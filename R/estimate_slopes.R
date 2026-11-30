@@ -52,6 +52,8 @@
 #'
 #' @inheritSection estimate_means Predictions and contrasts at meaningful values (data grids)
 #'
+#' @inheritSection estimate_means Uncertainty
+
 #' @return A data.frame of class `estimate_slopes`.
 #'
 #' @references

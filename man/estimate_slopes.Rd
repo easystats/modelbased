@@ -369,6 +369,22 @@ for some examples, and \code{\link[insight:get_datagrid]{insight::get_datagrid()
 create data grids for predictors of interest.
 }
 
+\section{Uncertainty}{
+
+
+For non-Bayesian models, standard errors and confidence intervals are
+computed analytically using the \strong{delta method} by default (which can be
+combined with robust or clustered variance-covariance matrices via the
+\code{vcov} argument). When \code{backend = "marginaleffects"} (the default), you can
+alternatively obtain uncertainty intervals via \code{marginaleffects::inferences()}
+by specifying both \code{iterations} (number of resamples or draws) and \code{method}.
+Supported strategies include \strong{bootstrap} resampling (\code{"boot"}, \code{"fwb"},
+\code{"rsample"}) and \strong{simulation-based inference} (\code{"simulation"}). See the
+\code{iterations} argument description, \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}}, or the
+\href{https://marginaleffects.com/chapters/uncertainty.html}{marginaleffects-book}
+(\emph{Arel-Bundock 2026}) for details.
+}
+
 \examples{
 \dontshow{if (all(insight::check_if_installed(c("marginaleffects", "emmeans", "effectsize", "mgcv", "ggplot2", "see"), quietly = TRUE))) withAutoprint(\{ # examplesIf}
 library(ggplot2)

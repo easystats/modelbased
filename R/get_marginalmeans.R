@@ -264,7 +264,7 @@ get_marginalmeans <- function(
   # just need to add "hypothesis" argument
   means <- .call_marginaleffects(fun_args, post_process, verbose)
 
-  # bayesian models: number of posterior draws to use, passed to `ndraws`
+  # non-bayesian models: calculate bootstraps based on `inference()`
   if (!is.null(iterations) && !model_info$is_bayesian) {
     means <- .marginaleffects_inferences(means, iterations, dots)
   }
@@ -344,6 +344,7 @@ get_marginalmeans <- function(
         joint_test = joint_test,
         omnibus_test = omnibus_test,
         null = dots$null,
+        inference_method = dots$method,
         vcov = vcov_means,
         equivalence = dots$equivalence
       )
@@ -563,32 +564,69 @@ get_marginalmeans <- function(
 }
 
 
-# bootstrapping for non-Bayesian ----------------------------------------------
-
+# apply bootstrapping or simulation-based inference (non-Bayesian models) -------
+#
+# When `iterations` is specified for a non-Bayesian model, this helper post-processes
+# a `{marginaleffects}` output object via `marginaleffects::inferences()` to
+# compute resampling-, simulation-, or conformal-based uncertainty intervals.
+#
+# Specifically, it:
+# 1. Strips arguments not accepted by `marginaleffects::inferences()` (such as `df`).
+# 2. Ensures that `method` was provided via `...` and validates it against all
+#    supported `marginaleffects::inferences()` methods (`"delta"`, `"boot"`,
+#    `"fwb"`, `"rsample"`, `"simulation"`, and conformal options).
+# 3. Forwards `x`, `R = iterations`, and any remaining `...` arguments (such as
+#    `conf_type` or `conf_level`) to `marginaleffects::inferences()`.
+#
+# Arguments:
+# - x: Output object returned by `marginaleffects::avg_predictions()`,
+#   `marginaleffects::avg_comparisons()`, or `marginaleffects::avg_slopes()`.
+# - iterations: Integer specifying the number of bootstrap resamples or
+#   simulation draws (passed as `R` to `marginaleffects::inferences()`).
+# - dots: Named list of additional arguments captured from `...` (must include
+#   `method`; may optionally include `conf_type`, etc.).
+#
+# Returns: A `marginaleffects` object with updated standard errors and
+#   confidence intervals.
+#
+#' @keywords internal
+#' @noRd
 .marginaleffects_inferences <- function(x, iterations, dots) {
   # remove unused arguments
-  dots["df"] <- NULL
+  dots[c("df", "hypothesis")] <- NULL
+
   # check if "method" was provided
   if (is.null(dots$method)) {
     insight::format_error(
       "If bootstrapping (via `iterations`) is requested, you must specify the `method` argument."
     )
   }
-  # validate input
+
+  # we just need this names for "validate_argument", to have a proper argument
+  # name in case of invalid options.
+  method <- dots$method
+  conf_type <- dots$conf_type
+
+  # validate correct "method" options
   dots$method <- insight::validate_argument(
-    dots$method,
-    c(
-      "delta",
-      "boot",
-      "fwb",
-      "rsample",
-      "simulation",
-      "conformal_split",
-      "conformal_cv+",
-      "conformal_quantile",
-      "conformal_full"
-    )
+    method,
+    c("delta", "boot", "fwb", "rsample", "simulation")
   )
+
+  # check if conf_type has correct option, if specified
+  if (!is.null(dots$conf_type)) {
+    dots$conf_type <- insight::validate_argument(
+      conf_type,
+      switch(
+        dots$method,
+        boot = c("perc", "norm", "basic", "bca"),
+        fwp = c("perc", "norm", "wald", "basic", "bc", "bca"),
+        rsample = c("perc", "bca"),
+        simulation = c("perc", "wald"),
+        NULL
+      )
+    )
+  }
 
   do.call(marginaleffects::inferences, c(list(x, R = iterations), dots))
 }
@@ -681,7 +719,7 @@ get_marginalmeans <- function(
     "preserve_range", "coef_name", "slope", "ci", "model_info", "contrast_filter", "null",
     "iterations", "keep_iterations", "joint_test", "omnibus_test", "vcov",
     "equivalence", "context_effects", "renamed_focal", "re_intercept", "re_form_na",
-    "re_form_formula"
+    "re_form_formula", "inference_method"
   )
 }
 

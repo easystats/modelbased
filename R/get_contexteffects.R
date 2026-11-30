@@ -30,12 +30,13 @@
 
   # prepare arguments
   dots <- .check_dots_data(list(...), verbose)
-  fun_args <- insight::compact_list(list(
-    model,
-    variables = my_args$contrast,
-    hypothesis = comparison,
-    by = my_args$by
+  fun_args <- insight::compact_list(c(
+    list(model, variables = my_args$contrast, hypothesis = comparison, by = my_args$by),
+    dots
   ))
+
+  # reserved for "inferences()", i.e. when we have "iterations"
+  fun_args$method <- fun_args$conf_type <- NULL
 
   # for non-Gaussian models, we need to modify arguments "type" and "transform"
   if (!model_info$is_linear) {
@@ -55,11 +56,11 @@
   }
 
   # bayesian models: number of posterior draws to use, passed to `ndraws`
-  if (!is.null(iterations)) {
+  if (!is.null(iterations) && model_info$is_bayesian) {
     fun_args$ndraws <- iterations
   }
 
-  out <- do.call(marginaleffects::avg_comparisons, c(fun_args, dots))
+  out <- do.call(marginaleffects::avg_comparisons, fun_args)
 
   # pairwise comparison of context effects?
   if (identical(my_args$comparison, "context_pairwise")) {
@@ -81,6 +82,11 @@
 
   # process subsequential comparisons, if any
   out <- .post_process_comparisons(out, post_process = post_process, verbose = verbose)
+
+  # non-bayesian models: calculate bootstraps based on `inference()`
+  if (!is.null(iterations) && !model_info$is_bayesian) {
+    out <- .marginaleffects_inferences(out, iterations, dots)
+  }
 
   # for pairwise comparison of context effects, we want to fix labels
   if (identical(my_args$comparison, "context_pairwise")) {
