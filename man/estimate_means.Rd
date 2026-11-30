@@ -11,6 +11,7 @@ estimate_means(
   ci = 0.95,
   estimate = NULL,
   transform = NULL,
+  iterations = NULL,
   keep_iterations = FALSE,
   backend = NULL,
   verbose = TRUE,
@@ -157,6 +158,39 @@ posterior distribution, before computing summaries. Can also be \code{TRUE}, in
 which case \code{insight::get_transformation()} is called to determine the
 appropriate transformation-function. Note that no standard errors are returned
 when transformations are applied.}
+
+\item{iterations}{This argument has three distinct effects, depending on the
+context:
+\itemize{
+\item When \code{effectsize = "boot"}, it defines the number of bootstrap resamples
+used to calculate the effect size (via \code{\link[bootES:bootES]{bootES::bootES()}}), defaulting
+to \code{200}.
+\item For Bayesian models in \code{estimate_means()}, \code{estimate_slopes()}, or
+\code{estimate_contrasts()} (with \code{backend = "marginaleffects"}), it is passed
+to the \code{ndraws} argument of the underlying \code{marginaleffects} functions and
+defines the number of posterior draws to sample.
+\item For non-Bayesian models, setting \code{iterations} to a non-\code{NULL} value
+triggers an additional call to \code{marginaleffects::inferences()} (with
+\code{R = iterations}) to compute standard errors and confidence intervals based
+on bootstrapping or simulations. In this case, you can also specify the
+\code{method} argument, which can be one of \code{"boot"} (default), \code{"fwb"},
+\code{"rsample"}, or \code{"simulation"}. Optionally, you can also pass \code{ci_method}
+(via \code{...}) to specify the type of interval to construct, depending on
+\code{method}:
+\itemize{
+\item \code{method = "boot"}: \code{"quantile"}, \code{"norm"}, \code{"basic"}, or
+\code{"bca"}
+\item \code{method = "fwb"}: \code{"quantile"}, \code{"norm"}, \code{"wald"}, \code{"basic"},
+\code{"bc"}, or \code{"bca"}
+\item \code{method = "rsample"}: \code{"quantile"} or \code{"bca"}
+\item \code{method = "simulation"}: \code{"quantile"} or \code{"wald"}
+}
+}
+
+Defaults to \code{NULL} (for Bayesian models, all posterior draws are used; for
+non-Bayesian models, no bootstrapping is performed). Note that \code{ndraws}
+currently only has an effect for Bayesian models fit with \strong{brms} or
+\strong{MCMCglmm}.}
 
 \item{keep_iterations}{If \code{TRUE}, will keep all iterations (draws) of
 bootstrapped or Bayesian models. They will be added as additional columns
@@ -305,9 +339,10 @@ combined with robust or clustered variance-covariance matrices via the
 alternatively obtain uncertainty intervals via \code{marginaleffects::inferences()}
 by specifying both \code{iterations} (number of resamples or draws) and \code{method}.
 Supported strategies include \strong{bootstrap} resampling (\code{"boot"}, \code{"fwb"},
-\code{"rsample"}) and \strong{simulation-based inference} (\code{"simulation"}). See the
-\code{iterations} argument description, \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}}, or the
-\href{https://marginaleffects.com/chapters/uncertainty.html}{marginaleffects-book}
+\code{"rsample"}) and \strong{simulation-based inference} (\code{"simulation"}), where the
+type of confidence interval to construct can be specified via \code{ci_method}.
+See the \code{iterations} argument description, \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}},
+or the \href{https://marginaleffects.com/chapters/uncertainty.html}{marginaleffects book}
 (\emph{Arel-Bundock 2026}) for details.
 }
 
@@ -491,6 +526,21 @@ estimate_means(
 # equivalence test: the null-hypothesis is that the estimate is outside
 # the equivalence bounds [-4.5, 4.5]
 estimate_means(model, by = "Species", equivalence = c(-4.5, 4.5))
+
+# bootstrapping confidence intervals, requires argument `iterations`
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50
+)
+
+# or use the faster simulation method
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50,
+  method = "simulation"
+)
 
 # Methods that can be applied to it:
 means <- estimate_means(model, by = c("Species", "Sepal.Width = 0"))

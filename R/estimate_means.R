@@ -158,6 +158,34 @@
 #' which case `insight::get_transformation()` is called to determine the
 #' appropriate transformation-function. Note that no standard errors are returned
 #' when transformations are applied.
+#' @param iterations This argument has three distinct effects, depending on the
+#' context:
+#' - When `effectsize = "boot"`, it defines the number of bootstrap resamples
+#'   used to calculate the effect size (via [`bootES::bootES()`]), defaulting
+#'   to `200`.
+#' - For Bayesian models in `estimate_means()`, `estimate_slopes()`, or
+#'   `estimate_contrasts()` (with `backend = "marginaleffects"`), it is passed
+#'   to the `ndraws` argument of the underlying `marginaleffects` functions and
+#'   defines the number of posterior draws to sample.
+#' - For non-Bayesian models, setting `iterations` to a non-`NULL` value
+#'   triggers an additional call to `marginaleffects::inferences()` (with
+#'   `R = iterations`) to compute standard errors and confidence intervals based
+#'   on bootstrapping or simulations. In this case, you can also specify the
+#'   `method` argument, which can be one of `"boot"` (default), `"fwb"`,
+#'   `"rsample"`, or `"simulation"`. Optionally, you can also pass `ci_method`
+#'   (via `...`) to specify the type of interval to construct, depending on
+#'   `method`:
+#'   - `method = "boot"`: `"quantile"`, `"norm"`, `"basic"`, or
+#'     `"bca"`
+#'   - `method = "fwb"`: `"quantile"`, `"norm"`, `"wald"`, `"basic"`,
+#'     `"bc"`, or `"bca"`
+#'   - `method = "rsample"`: `"quantile"` or `"bca"`
+#'   - `method = "simulation"`: `"quantile"` or `"wald"`
+#'
+#' Defaults to `NULL` (for Bayesian models, all posterior draws are used; for
+#' non-Bayesian models, no bootstrapping is performed). Note that `ndraws`
+#' currently only has an effect for Bayesian models fit with **brms** or
+#' **MCMCglmm**.
 #' @param keep_iterations If `TRUE`, will keep all iterations (draws) of
 #' bootstrapped or Bayesian models. They will be added as additional columns
 #' named `iter_1`, `iter_2`, and so on. If `keep_iterations` is a positive
@@ -273,9 +301,10 @@
 #' alternatively obtain uncertainty intervals via `marginaleffects::inferences()`
 #' by specifying both `iterations` (number of resamples or draws) and `method`.
 #' Supported strategies include **bootstrap** resampling (`"boot"`, `"fwb"`,
-#' `"rsample"`) and **simulation-based inference** (`"simulation"`). See the
-#' `iterations` argument description, [`marginaleffects::inferences()`], or the
-#' [marginaleffects-book](https://marginaleffects.com/chapters/uncertainty.html)
+#' `"rsample"`) and **simulation-based inference** (`"simulation"`), where the
+#' type of confidence interval to construct can be specified via `ci_method`.
+#' See the `iterations` argument description, [`marginaleffects::inferences()`],
+#' or the [marginaleffects book](https://marginaleffects.com/chapters/uncertainty.html)
 #' (*Arel-Bundock 2026*) for details.
 #'
 #' @section Predictions and contrasts at meaningful values (data grids):
@@ -463,6 +492,21 @@
 #' # the equivalence bounds [-4.5, 4.5]
 #' estimate_means(model, by = "Species", equivalence = c(-4.5, 4.5))
 #'
+#' # bootstrapping confidence intervals, requires argument `iterations`
+#' estimate_means(
+#'   model,
+#'   by = "Species",
+#'   iterations = 50
+#' )
+#'
+#' # or use the faster simulation method
+#' estimate_means(
+#'   model,
+#'   by = "Species",
+#'   iterations = 50,
+#'   method = "simulation"
+#' )
+#'
 #' # Methods that can be applied to it:
 #' means <- estimate_means(model, by = c("Species", "Sepal.Width = 0"))
 #'
@@ -503,6 +547,7 @@ estimate_means <- function(
   ci = 0.95,
   estimate = NULL,
   transform = NULL,
+  iterations = NULL,
   keep_iterations = FALSE,
   backend = NULL,
   verbose = TRUE,
@@ -543,6 +588,7 @@ estimate_means <- function(
       ci = ci,
       estimate = estimate,
       transform = transform,
+      iterations = iterations,
       keep_iterations = keep_iterations,
       verbose = verbose,
       ...

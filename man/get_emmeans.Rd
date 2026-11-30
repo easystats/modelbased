@@ -398,17 +398,20 @@ to \code{200}.
 to the \code{ndraws} argument of the underlying \code{marginaleffects} functions and
 defines the number of posterior draws to sample.
 \item For non-Bayesian models, setting \code{iterations} to a non-\code{NULL} value
-triggers an additional call to \code{marginaleffects::inferences()} (with \code{R = iterations}) to compute standard errors and confidence intervals based on
-the delta-method, bootstrapping, simulations, or conformal predictions. In
-this case, you must also specify the \code{method} argument, which can be one of
-\code{"delta"}, \code{"boot"}, \code{"fwb"}, \code{"rsample"}, or \code{"simulation"}. Optionally,
-you can also pass \code{conf_type} (via \code{...}) to specify the type of interval
-to construct, depending on \code{method}:
+triggers an additional call to \code{marginaleffects::inferences()} (with
+\code{R = iterations}) to compute standard errors and confidence intervals based
+on bootstrapping or simulations. In this case, you can also specify the
+\code{method} argument, which can be one of \code{"boot"} (default), \code{"fwb"},
+\code{"rsample"}, or \code{"simulation"}. Optionally, you can also pass \code{ci_method}
+(via \code{...}) to specify the type of interval to construct, depending on
+\code{method}:
 \itemize{
-\item \code{"boot"}: \code{"perc"}, \code{"norm"}, \code{"basic"}, or \code{"bca"}
-\item \code{"fwb"}: \code{"perc"}, \code{"norm"}, \code{"wald"}, \code{"basic"}, \code{"bc"}, or \code{"bca"}
-\item \code{"rsample"}: \code{"perc"} or \code{"bca"}
-\item \code{"simulation"}: \code{"perc"} or \code{"wald"}
+\item \code{method = "boot"}: \code{"quantile"}, \code{"norm"}, \code{"basic"}, or
+\code{"bca"}
+\item \code{method = "fwb"}: \code{"quantile"}, \code{"norm"}, \code{"wald"}, \code{"basic"},
+\code{"bc"}, or \code{"bca"}
+\item \code{method = "rsample"}: \code{"quantile"} or \code{"bca"}
+\item \code{method = "simulation"}: \code{"quantile"} or \code{"wald"}
 }
 }
 

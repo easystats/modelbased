@@ -153,7 +153,7 @@ get_marginaltrends <- function(
   }
 
   # reserved for "inferences()", i.e. when we have "iterations"
-  fun_args$method <- fun_args$conf_type <- NULL
+  fun_args[c("method", "conf_type", "ci_method", "centrality")] <- NULL
 
   # Third step: compute marginal slopes ---------------------------------------
   # ---------------------------------------------------------------------------
@@ -163,7 +163,12 @@ get_marginaltrends <- function(
 
   # non-bayesian models: calculate bootstraps based on `inference()`
   if (!is.null(iterations) && !model_info$is_bayesian) {
-    estimated <- .marginaleffects_inferences(estimated, iterations, dots)
+    # uncertainty estimation - this function updates "dots" (sets the default
+    # for dots$method, if necessary), and returns a new marginaleffects object
+    result <- .marginaleffects_inferences(estimated, iterations, dots)
+    # update objects
+    estimated <- result$estimated
+    dots <- result$dots
   }
 
   vcov_slopes <- .safe(stats::vcov(estimated))
@@ -219,6 +224,7 @@ get_marginaltrends <- function(
         transform = !is.null(transform),
         iterations = iterations,
         keep_iterations = keep_iterations,
+        inference_method = dots$method,
         vcov = vcov_slopes,
         equivalence = dots$equivalence
       )

@@ -844,12 +844,31 @@ equivalence_columns <- c(
   # coefficient column is named, because we replace that column name with an
   # appropriate name of the predictions (e.g. "Difference", "Probability" or
   # "Mean")
-  params <- .safe(suppressWarnings(parameters::model_parameters(
-    x,
-    ci = ci,
-    diagnostic = NULL,
-    verbose = FALSE,
-    ...
+
+  # we have to check dots and check if we have bootstrap draws for non-Bayesian
+  # models - in this case, we want to modify the dots, so tidy output does not
+  # use the Bayesian machinery.
+  dots <- list(...)
+  if (!info$is_bayesian) {
+    # check if user requested bootstrap or simulated draws for non-Bayesian models
+    # modelbased sets default-values, when these arguments are not passed via
+    # `...`. In this case, `...` do not contain the arguments "method" and
+    # "iterations", which means that "parameters::model_parameters" considers
+    # these models as "Bayesian" marginaleffects object, using the
+    # Bayes-tidy-style. We don't want this for non-Bayesian models and have to
+    # explicitly set these arguments
+    iterations <- attr(x, "iterations", exact = TRUE)
+    inference_method <- attr(x, "inference_method", exact = TRUE)
+    # set arguments explicitly
+    if (!is.null(iterations) && !is.null(inference_method)) {
+      dots$method <- inference_method
+      dots$iterations <- iterations
+    }
+  }
+
+  params <- .safe(suppressWarnings(do.call(
+    parameters::model_parameters,
+    c(list(x, ci = ci, diagnostic = NULL, verbose = FALSE), dots)
   )))
 
   # sanity check - if we have joint tests for categorical predictors, we
