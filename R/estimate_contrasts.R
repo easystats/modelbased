@@ -132,12 +132,13 @@
 #'   defines the number of posterior draws to sample.
 #' - For non-Bayesian models, setting `iterations` to a non-`NULL` value
 #'   triggers an additional call to `marginaleffects::inferences()` (with `R =
-#'   iterations`) to compute bootstrapped estimates. In this case, you must also
-#'   specify the `method` argument, which can be one of `"delta"`, `"boot"`,
-#'   `"fwb"`, `"rsample"`, `"simulation"`, `"conformal_split"`,
-#'   `"conformal_cv+"`, `"conformal_quantile"`, or `"conformal_full"`.
-#'   Optionally, you can also pass `conf_type` (via `...`) to specify the type
-#'   of interval to construct, depending on `method`:
+#'   iterations`) to compute standard errors and confidence intervals based on
+#'   the delta-method, bootstrapping, simulations, or conformal predictions. In
+#'   this case, you must also specify the `method` argument, which can be one of
+#'   `"delta"`, `"boot"`, `"fwb"`, `"rsample"`, `"simulation"`,
+#'   `"conformal_split"`, `"conformal_cv+"`, `"conformal_quantile"`, or
+#'   `"conformal_full"`. Optionally, you can also pass `conf_type` (via `...`)
+#'   to specify the type of interval to construct, depending on `method`:
 #'   - `"boot"`: `"perc"`, `"norm"`, `"basic"`, or `"bca"`
 #'   - `"fwb"`: `"perc"`, `"norm"`, `"wald"`, `"basic"`, `"bc"`, or `"bca"`
 #'   - `"rsample"`: `"perc"` or `"bca"`

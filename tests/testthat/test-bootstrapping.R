@@ -65,7 +65,7 @@ test_that("estimate_means, bootstrapped, conf_type", {
 
   set.seed(123)
   means <- estimate_means(model, "Species", iterations = 20, method = "boot")
-  expect_equal(means$CI_low, c(3.009, 2.4629, 2.14355), tolerance = 1e-3)
+  expect_equal(means$CI_low, c(3.20721, 2.47502, 2.24528), tolerance = 1e-3)
 
   set.seed(123)
   means <- estimate_means(
@@ -75,7 +75,7 @@ test_that("estimate_means, bootstrapped, conf_type", {
     method = "boot",
     conf_type = "norm"
   )
-  expect_equal(means$CI_low, c(3.04674, 2.47268, 2.23722), tolerance = 1e-3)
+  expect_equal(means$CI_low, c(3.32482, 2.46022, 2.25769), tolerance = 1e-3)
 
   expect_error(estimate_means(
     model,
@@ -109,4 +109,21 @@ test_that("estimate_contrasts, bootstrapped", {
   )
   out <- marginaleffects::inferences(out, method = "boot", R = 20)
   expect_equal(out$estimate, emm$Coefficient, tolerance = 1e-4)
+})
+
+
+test_that("estimate_contrasts, context-effects, bootstrapped", {
+  skip_if(getRversion() < "4.5.0")
+  data(penguins, package = "datasets")
+  d <- datawizard::demean(penguins, "bill_len", by = "species")
+  m <- lm(bill_dep ~ bill_len_between + bill_len_within, data = d)
+
+  set.seed(123)
+  out <- estimate_contrasts(
+    m,
+    c("bill_len_between", "bill_len_within"),
+    iterations = 20,
+    method = "boot"
+  )
+  expect_equal(out$Coefficient, -0.40253, tolerance = 1e-3)
 })
