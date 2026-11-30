@@ -52,7 +52,7 @@
 #'
 #' @inheritSection estimate_means Predictions and contrasts at meaningful values (data grids)
 #'
-#' @inheritSection estimate_means Uncertainty
+#' @inheritSection estimate_means Uncertainty estimation (standard errors and confidence intervals)
 
 #' @return A data.frame of class `estimate_slopes`.
 #'

@@ -133,7 +133,7 @@
 #'
 #' @inheritSection estimate_means Predictions on different scales
 #'
-#' @inheritSection estimate_means Uncertainty
+#' @inheritSection estimate_means Uncertainty estimation (standard errors and confidence intervals)
 
 #' @section Comparison options:
 #'
