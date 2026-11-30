@@ -614,7 +614,7 @@ get_marginalmeans <- function(
   }
 
   # remove unused arguments
-  dots[c("df", "hypothesis", "ci_method", "centrality")] <- NULL
+  dots[c("df", "hypothesis", "ci_method", "centrality", "ndraws")] <- NULL
 
   # validate correct "method" options
   dots$method <- insight::validate_argument(

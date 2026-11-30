@@ -467,3 +467,48 @@ test_that("estimate_contrast, slopes, inequality pairwise", {
     c("Parameter", "grp", "Difference", "SE", "CI_low", "CI_high", "t", "df", "p")
   )
 })
+
+
+test_that("estimate_contrast, marginal effects inequalities, bootstrapped", {
+  data(penguins, package = "datasets")
+  penguins$long_bill <- factor(
+    datawizard::categorize(penguins$bill_len),
+    labels = c("short", "long")
+  )
+
+  m <- glm(long_bill ~ species + island + bill_dep, data = penguins, family = "binomial")
+
+  set.seed(123)
+  out <- estimate_contrasts(
+    m,
+    "species",
+    comparison = "inequality",
+    estimate = "average",
+    iterations = 20
+  )
+  expect_equal(out$CI_low, 0.61619, tolerance = 1e-4)
+
+  set.seed(123)
+  out <- estimate_contrasts(
+    m,
+    "species",
+    comparison = "inequality",
+    estimate = "average",
+    iterations = 20,
+    centrality = "median"
+  )
+  expect_named(
+    out,
+    c(
+      "Parameter",
+      "ROPE_CI",
+      "Median",
+      "CI_low",
+      "CI_high",
+      "pd",
+      "ROPE_low",
+      "ROPE_high",
+      "ROPE_Percentage"
+    )
+  )
+})

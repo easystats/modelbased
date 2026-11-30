@@ -9,6 +9,7 @@
   ci,
   estimate = NULL,
   post_process = NULL,
+  model_info = NULL,
   iterations = NULL,
   verbose = TRUE,
   ...
@@ -82,9 +83,11 @@
       variables = my_args$contrast,
       by = my_args$by,
       newdata = datagrid,
-      hypothesis = formulas$f1,
-      ndraws = iterations
+      hypothesis = formulas$f1
     ))
+    if (model_info$is_bayesian) {
+      slopes_args$ndraws <- iterations
+    }
     out <- do.call(marginaleffects::avg_slopes, slopes_args)
     out <- marginaleffects::hypotheses(out, hypothesis = formulas$f2)
     # save some labels for printing
@@ -119,9 +122,11 @@
         model = model,
         variables = c(my_args$contrast, my_args$by),
         newdata = datagrid,
-        hypothesis = formulas$f1,
-        ndraws = iterations
+        hypothesis = formulas$f1
       ))
+      if (model_info$is_bayesian) {
+        predictions_args$ndraws <- iterations
+      }
       out <- do.call(marginaleffects::avg_predictions, predictions_args)
       out <- marginaleffects::hypotheses(out, hypothesis = formulas$f2)
     } else {
@@ -142,18 +147,24 @@
       }
       # for this special case, we need "avg_comparisons()", else we cannot specify
       # the "variables" argument as named list
-      comparisons_args <- insight::compact_list(list(
-        model = model,
-        variables = as.list(stats::setNames(
-          rep_len("pairwise", length(my_args$contrast)),
-          my_args$contrast
-        )),
-        by = my_args$by,
-        newdata = datagrid,
-        hypothesis = formulas$f2,
-        ndraws = iterations
+      comparisons_args <- insight::compact_list(c(
+        list(
+          model = model,
+          variables = as.list(stats::setNames(
+            rep_len("pairwise", length(my_args$contrast)),
+            my_args$contrast
+          )),
+          by = my_args$by,
+          newdata = datagrid,
+          hypothesis = formulas$f2
+        ),
+        dots
       ))
-      out <- do.call(marginaleffects::avg_comparisons, c(comparisons_args, list(...)))
+      comparisons_args[c("method", "conf_type", "ci_method", "centrality")] <- NULL
+      if (model_info$is_bayesian) {
+        comparisons_args$ndraws <- iterations
+      }
+      out <- do.call(marginaleffects::avg_comparisons, comparisons_args)
     }
   }
 
@@ -172,8 +183,22 @@
   # process subsequential comparisons, if any
   out <- .post_process_comparisons(out, post_process = post_process, verbose = verbose)
 
+  # non-bayesian models: calculate bootstraps based on `inference()`
+  if (!is.null(iterations) && !model_info$is_bayesian) {
+    # uncertainty estimation - this function updates "dots" (sets the default
+    # for dots$method, if necessary), and returns a new marginaleffects object
+    result <- .marginaleffects_inferences(out, iterations, dots)
+    # update objects
+    out <- result$estimated
+    dots <- result$dots
+  }
+
+  # add some attributes
   attr(out, "hypothesis_by") <- group
+  attr(out, "inference_method") <- dots$method
+  attr(out, "iterations") <- iterations
   class(out) <- unique(c("marginaleffects_means", class(out)))
+
   format(out, model, ci, hypothesis = comparison, ...)
 }
 

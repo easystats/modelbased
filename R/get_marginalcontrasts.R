@@ -90,6 +90,7 @@ get_marginalcontrasts <- function(
       ci,
       estimate,
       post_process = post_process,
+      model_info = model_info,
       iterations = iterations,
       verbose = verbose,
       ...
