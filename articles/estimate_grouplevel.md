@@ -58,8 +58,7 @@ The descriptive visualisation indeed seems to suggest that people are
 slower in the **accuracy** condition as compared to the **speed**
 condition. And there could also be a slight effect of **frequency**.
 
-Let’s verify that using the [**modelisation
-approach**](https://easystats.github.io/modelbased/articles/modelisation_approach.html).
+Let’s verify that.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`lme4`](https://github.com/lme4/lme4/)`)`\
@@ -433,7 +432,7 @@ intercept and random effect of condition for the participants.
     > Parameter         | Log-Odds |   SE |         95% CI |      z |      p
     > ----------------------------------------------------------------------
     > (Intercept)       |    -2.91 | 0.19 | [-3.28, -2.53] | -15.09 | < .001
-    > condition [speed] |     1.32 | 0.15 | [ 1.02,  1.61] |   8.66 | < .001
+    > condition [speed] |     1.32 | 0.15 | [ 1.02,  1.61] |   8.67 | < .001
 
 The parameters suggest that in general, participants indeed make more
 errors in the speed condition as compared to the accuracy condition. We
