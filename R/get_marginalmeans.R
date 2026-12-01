@@ -126,34 +126,15 @@ get_marginalmeans <- function(
   # handle variables/by/newdata
   # ---------------------------
 
-  # counterfactual predictions - we need the "variables" argument
-  if (estimate == "population") {
-    # sanity check
-    if (is.null(datagrid)) {
-      insight::format_error(
-        "Could not create data grid based on variables selected in `by`. Please check if all `by` variables are present in the data set."
-      )
-    }
-    fun_args$variables <- lapply(datagrid, unique)[datagrid_info$at_specs$varname]
-  } else {
-    # all other "marginalizations"
-    # we don't want a datagrid for "average" option
-    if (is.null(dots$newdata) && estimate != "average") {
-      # we allow individual "newdata" options, so do not
-      # # overwrite if explicitly set
-      fun_args$newdata <- datagrid
-    }
-    if (!is.null(model_offset) && estimate == "average") {
-      # handling offsets for estimate = "average" is different,
-      # we need to add the specific offset-value to the "variables"
-      # argument
-      fun_args$variables <- as.list(stats::setNames(
-        model_offset,
-        insight::find_offset(model)
-      ))
-    }
-    fun_args$by <- datagrid_info$at_specs$varname
-  }
+  fun_args <- .setup_marginalmeans_grid_args(
+    fun_args,
+    model,
+    estimate,
+    datagrid,
+    datagrid_info,
+    dots,
+    model_offset
+  )
 
   # handle brms auxiliary
   # ---------------------------
@@ -464,7 +445,7 @@ get_marginalmeans <- function(
         post_process[[i]]
       )
     }
-    # check if extractinb parameters worked
+    # Keep marginaleffects' labels if reconstruction did not yield one per row.
     if (length(temp_params) == nrow(out)) {
       out$hypothesis <- temp_params
     }
