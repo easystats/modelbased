@@ -128,7 +128,7 @@ non-focal predictors. Throughout this vignette, we default to
 of our observed sample. Crucially, this assumes that our sample
 adequately represents the underlying target population.
 
-However, if your estimand requires formal causal inference and
+However, if your estimand requires formal causal inference and/or
 transferring results to other contexts, switching to
 `estimate = "population"` allows you to evaluate true counterfactual
 scenarios (see also the [vignette on marginalization

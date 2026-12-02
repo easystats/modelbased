@@ -12,7 +12,7 @@ estimate_relation(data = &quot;grid&quot;, predict = &quot;expectation&quot;, ..
 estimate_link(data = &quot;grid&quot;, predict = &quot;link&quot;, ...)
 
 
-While they are all based on model-based predictions (using
+While they are all based on model-based (conditional) predictions (using
 insight::get_predicted()), they differ in terms of the type of
 predictions they make by default. For instance, estimate_prediction() and
 estimate_expectation() return predictions for the original data used to fit
@@ -39,7 +39,7 @@ estimate_relation(data = &quot;grid&quot;, predict = &quot;expectation&quot;, ..
 estimate_link(data = &quot;grid&quot;, predict = &quot;link&quot;, ...)
 
 
-While they are all based on model-based predictions (using
+While they are all based on model-based (conditional) predictions (using
 insight::get_predicted()), they differ in terms of the type of
 predictions they make by default. For instance, estimate_prediction() and
 estimate_expectation() return predictions for the original data used to fit
@@ -165,7 +165,7 @@ their default arguments (in particular, <code>data</code> and <code>predict</cod
 <li><p><code>estimate_expectation(data = NULL, predict = "expectation", ...)</code></p></li>
 <li><p><code>estimate_relation(data = "grid", predict = "expectation", ...)</code></p></li>
 <li><p><code>estimate_link(data = "grid", predict = "link", ...)</code></p></li>
-</ul><p>While they are all based on model-based predictions (using
+</ul><p>While they are all based on model-based (conditional) predictions (using
 <code><a href="https://easystats.github.io/insight/reference/get_predicted.html" class="external-link">insight::get_predicted()</a></code>), they differ in terms of the <strong>type</strong> of
 predictions they make by default. For instance, <code>estimate_prediction()</code> and
 <code>estimate_expectation()</code> return predictions for the original data used to fit
@@ -333,6 +333,10 @@ response scales.</p>
 <code><a href="https://easystats.github.io/insight/reference/get_datagrid.html" class="external-link">insight::get_datagrid()</a></code> (when <code>data = "grid"</code>) and from
 <code><a href="https://easystats.github.io/insight/reference/get_predicted.html" class="external-link">insight::get_predicted()</a></code> (the function used internally to compute
 predictions).</p>
+<p>Note that this family of <code>estimate_*</code> functions is returning <em>conditional</em>
+predictions, meaning they are conditional on the values of the predictors
+specified in <code>data</code> or <code>by</code>. To obtain <em>marginal</em> predictions, see
+<code><a href="estimate_means.html">estimate_means()</a></code>.</p>
 <p>For plotting, check the examples in <code><a href="https://easystats.github.io/datawizard/reference/visualisation_recipe.html" class="external-link">visualisation_recipe()</a></code>. Also check out
 the <a href="https://easystats.github.io/modelbased/articles/">Vignettes</a> and <a href="https://easystats.github.io/modelbased/index.html#features">README examples</a> for
 various examples, tutorials and usecases.</p>

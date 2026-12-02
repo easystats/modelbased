@@ -17,7 +17,7 @@ differ in their default arguments (in particular, `data` and `predict`):
 
 - `estimate_link(data = "grid", predict = "link", ...)`
 
-While they are all based on model-based predictions (using
+While they are all based on model-based (conditional) predictions (using
 [`insight::get_predicted()`](https://easystats.github.io/insight/reference/get_predicted.html)),
 they differ in terms of the **type** of predictions they make by
 default. For instance, `estimate_prediction()` and
@@ -209,6 +209,12 @@ Additional control parameters can be used to control results from
 (when `data = "grid"`) and from
 [`insight::get_predicted()`](https://easystats.github.io/insight/reference/get_predicted.html)
 (the function used internally to compute predictions).
+
+Note that this family of `estimate_*` functions is returning
+*conditional* predictions, meaning they are conditional on the values of
+the predictors specified in `data` or `by`. To obtain *marginal*
+predictions, see
+[`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md).
 
 For plotting, check the examples in
 [`visualisation_recipe()`](https://easystats.github.io/datawizard/reference/visualisation_recipe.html).
