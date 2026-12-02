@@ -15,7 +15,7 @@
 #' - `estimate_relation(data = "grid", predict = "expectation", ...)`
 #' - `estimate_link(data = "grid", predict = "link", ...)`
 #'
-#' While they are all based on model-based predictions (using
+#' While they are all based on model-based (conditional) predictions (using
 #' [insight::get_predicted()]), they differ in terms of the **type** of
 #' predictions they make by default. For instance, `estimate_prediction()` and
 #' `estimate_expectation()` return predictions for the original data used to fit
@@ -155,6 +155,11 @@
 #' [insight::get_datagrid()] (when `data = "grid"`) and from
 #' [insight::get_predicted()] (the function used internally to compute
 #' predictions).
+#'
+#' Note that this family of `estimate_*` functions is returning *conditional*
+#' predictions, meaning they are conditional on the values of the predictors
+#' specified in `data` or `by`. To obtain *marginal* predictions, see
+#' [`estimate_means()`].
 #'
 #' For plotting, check the examples in [visualisation_recipe()]. Also check out
 #' the [Vignettes](https://easystats.github.io/modelbased/articles/) and [README

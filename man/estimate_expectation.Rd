@@ -137,7 +137,7 @@ their default arguments (in particular, \code{data} and \code{predict}):
 \item \code{estimate_link(data = "grid", predict = "link", ...)}
 }
 
-While they are all based on model-based predictions (using
+While they are all based on model-based (conditional) predictions (using
 \code{\link[insight:get_predicted]{insight::get_predicted()}}), they differ in terms of the \strong{type} of
 predictions they make by default. For instance, \code{estimate_prediction()} and
 \code{estimate_expectation()} return predictions for the original data used to fit
@@ -167,6 +167,11 @@ Additional control parameters can be used to control results from
 \code{\link[insight:get_datagrid]{insight::get_datagrid()}} (when \code{data = "grid"}) and from
 \code{\link[insight:get_predicted]{insight::get_predicted()}} (the function used internally to compute
 predictions).
+
+Note that this family of \verb{estimate_*} functions is returning \emph{conditional}
+predictions, meaning they are conditional on the values of the predictors
+specified in \code{data} or \code{by}. To obtain \emph{marginal} predictions, see
+\code{\link[=estimate_means]{estimate_means()}}.
 
 For plotting, check the examples in \code{\link[=visualisation_recipe]{visualisation_recipe()}}. Also check out
 the \href{https://easystats.github.io/modelbased/articles/}{Vignettes} and \href{https://easystats.github.io/modelbased/index.html#features}{README examples} for
