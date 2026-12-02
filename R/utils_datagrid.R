@@ -1,3 +1,74 @@
+# configure grid, `by`, and `variables` arguments for `marginaleffects` --------
+#
+# Translates the requested marginalization strategy (`estimate`) and the
+# pre-built `datagrid` into the corresponding `variables`, `newdata`, and `by`
+# arguments expected by `marginaleffects::avg_predictions()`:
+#
+# 1. Counterfactual / population predictions (`estimate == "population"`):
+#    Passes unique focal predictor values from `datagrid` to
+#    `fun_args$variables` (triggering G-computation / dataset cloning across
+#    all focal combinations) and throws an error if `datagrid` is `NULL`.
+# 2. Grid-based conditional predictions (`estimate` is `"specific"` or
+#    `"typical"`): Sets `fun_args$newdata <- datagrid` (unless the user supplied
+#    a custom `newdata` via `...`) and groups results via `fun_args$by`.
+# 3. Empirical sample averages (`estimate == "average"`): Leaves
+#    `fun_args$newdata` unset so predictions are evaluated on the original model
+#    data and grouped via `fun_args$by`. If an explicit `offset` was provided,
+#    it is passed via `fun_args$variables` so the offset is held constant at
+#    that value across the empirical data.
+#
+# Arguments:
+# - fun_args: Named list of arguments being assembled for
+#   `marginaleffects::avg_predictions()`.
+# - model: The fitted model object (used to look up offset variable names).
+# - estimate: Validated marginalization string (`"specific"`, `"typical"`,
+#   `"average"`, or `"population"`).
+# - datagrid: Data frame returned by `.get_datagrid_means()`, or `NULL` when
+#   `by = NULL`.
+# - datagrid_info: Attributes list from `datagrid` (providing
+#   `at_specs$varname`).
+# - dots: Remaining user arguments from `...` (checked for `newdata`).
+# - model_offset: Optional user-specified offset value extracted from `...`.
+#
+# Returns: The updated `fun_args` list.
+#
+#' @keywords internal
+#' @noRd
+.setup_marginalmeans_grid_args <- function(
+  fun_args,
+  model,
+  estimate,
+  datagrid,
+  datagrid_info,
+  dots,
+  model_offset
+) {
+  # Population estimates vary grid values over the observed data; the other
+  # modes use a prediction grid or average over the data directly.
+  if (estimate == "population") {
+    if (is.null(datagrid)) {
+      insight::format_error(
+        "Could not create data grid based on variables selected in `by`. Please check if all `by` variables are present in the data set."
+      )
+    }
+    fun_args$variables <- lapply(datagrid, unique)[datagrid_info$at_specs$varname]
+  } else {
+    if (is.null(dots$newdata) && estimate != "average") {
+      fun_args$newdata <- datagrid
+    }
+    if (!is.null(model_offset) && estimate == "average") {
+      # For data-based averages, the offset is varied through variables.
+      fun_args$variables <- as.list(stats::setNames(
+        model_offset,
+        insight::find_offset(model)
+      ))
+    }
+    fun_args$by <- datagrid_info$at_specs$varname
+  }
+  fun_args
+}
+
+
 # create data grid for marginal means ----------------------------------------
 #
 # This helper function prepares and creates the data grid (or "reference grid")
@@ -76,14 +147,15 @@
   } else if (call_offset && estimate != "population") {
     # else, we take the mean-value of the offset from the data
     model_data <- insight::get_data(model)
-    datagrid[[model_offset]] <- mean(model_data[[model_offset]], na.rmn = TRUE)
+    datagrid[[model_offset]] <- mean(model_data[[model_offset]], na.rm = TRUE)
   }
 
   # check if we have a "newdata" argument, where offset is already specified
   # if so, we use that data and don't need to do anything else. However, if
   # a) model has an offset, b) newdata is provided, and c) model-offset is
-  # not yet included in the newdata, or explicitly specied in the offset-argument,
-  # we add/overwrite that value. "datagrid" is already handled above
+  # missing from newdata or explicitly specified in the offset argument.
+  # An explicit offset overrides newdata; otherwise an existing column wins
+  # over the mean fallback. "datagrid" is already handled above.
   if (
     !is.null(model_offset) &&
       !is.null(dots$newdata) &&
@@ -95,7 +167,7 @@
     } else {
       # take mean from model data
       model_data <- insight::get_data(model)
-      offset_val <- mean(model_data[[model_offset]], na.rmn = TRUE)
+      offset_val <- mean(model_data[[model_offset]], na.rm = TRUE)
     }
     # add offset-term to newdata
     dots$newdata[[model_offset]] <- offset_val

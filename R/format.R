@@ -31,18 +31,8 @@ format.estimate_contrasts <- function(
     # to the footer
     table_footer <- attributes(x)$table_footer
     if (!is.null(table_footer)) {
-      # (Predictors controlled.*?): This is the first capturing group.
-      # - `Predictors controlled`: Matches the literal string "Predictors controlled".
-      # - `.*?`: Matches any character (.) zero or more times (*), but as few
-      #    times as possible (?). This is important to avoid matching across
-      #    multiple lines. This is a non-greedy quantifier.
-      # `(\n|$)`: This is the second capturing group.
-      # - \n: Matches a newline character.
-      # - $: Matches the end of the string.
-      # - |: Acts as an "OR" operator. So, this part matches either a newline
-      #   or the end of the string. This is necessary to capture the last match
-      #   if it's at the very end of the string and not followed by a newline.
-      # (powered by Gemini)
+      # Remove the footer line with controlled predictors, including at the
+      # end of the string when there is no trailing newline.
       pattern <- "(Predictors controlled.*?)(\n|$)"
       table_footer[1] <- gsub(pattern, "", table_footer[1])
       # add back modified footer
@@ -84,11 +74,7 @@ format.estimate_contrasts <- function(
   # remove all-NA columns
   x <- datawizard::remove_empty_columns(x)
 
-  # remove df column if it's only "Inf" (new since version ‘0.25.1.8’)
-  all_inf_values <- vapply(x, function(i) all(is.infinite(i)), logical(1))
-  if (any(all_inf_values)) {
-    x[all_inf_values] <- NULL
-  }
+  x <- .remove_all_infinite_columns(x)
 
   # add back adjusted_for variables when we have custom column layouts
   if (!is.null(select)) {
@@ -119,6 +105,15 @@ format.estimate_predicted <- format.estimate_contrasts
 
 #' @export
 format.estimate_grouplevel <- format.estimate_contrasts
+
+
+.remove_all_infinite_columns <- function(x) {
+  all_inf_values <- vapply(x, function(i) all(is.infinite(i)), logical(1))
+  if (any(all_inf_values)) {
+    x[all_inf_values] <- NULL
+  }
+  x
+}
 
 
 #' @export
@@ -399,102 +394,8 @@ format.marginaleffects_contrasts <- function(
     if (one_level_slopes) {
       new_colnames <- c("Response1", "Response2")
     } else if (length(contrast) > 1) {
-      # levels may contain the separator char. to be 100% certain we extract
-      # levels correctly, we now replace levels with a special "token", and later
-      # replace those tokens with the original levels again
-
-      # extract all comparison levels, separately for numerics and factors/character
-      # we have to do this for numeric values and factors&character separately,
-      # because we need different regular expressions when "escaping" the "levels"
-      # of our focal predictors. we do this escaping because we want each
-      # contrasted level-combination in an own column.
-      all_levels <- all_num_levels <- NULL
-      # find numeric focal terms
-      numeric_focals <- vapply(dgrid[contrast], is.numeric, logical(1))
-      # extract levels of non-numerics
-      if (!all(numeric_focals)) {
-        all_levels <- unlist(
-          lapply(dgrid[contrast[!numeric_focals]], function(i) as.character(unique(i))),
-          use.names = FALSE
-        )
-      }
-      # extract levels of non-numerics
-      if (any(numeric_focals)) {
-        all_num_levels <- unlist(
-          lapply(dgrid[contrast[numeric_focals]], function(i) as.character(unique(i))),
-          use.names = FALSE
-        )
-      }
-      # create replacement vector
-      replace_levels <- replace_num_levels <- NULL
-      # this looks strange, but we need to make sure we have unique tokens that
-      # do not contain any letters or numbers, or similar characters that may
-      # appear as a single level in the data. thus, we use a sequence of "~"
-      # characters, which are unlikely to appear in the data
-      for (i in seq_along(all_levels)) {
-        replace_levels <- c(
-          replace_levels,
-          paste0("#", paste(rep_len("~", i), collapse = ""), "#")
-        )
-      }
-      for (i in seq_along(all_num_levels)) {
-        replace_num_levels <- c(
-          replace_num_levels,
-          paste0("#", paste(rep_len("@", i), collapse = ""), "#")
-        )
-      }
-
-      # replace all comparison levels with tokens
-      params[] <- lapply(params, function(comparison_pair) {
-        for (j in seq_along(all_num_levels)) {
-          comparison_pair <- sub(
-            all_num_levels[j],
-            replace_num_levels[j],
-            comparison_pair
-          )
-        }
-        for (j in seq_along(all_levels)) {
-          comparison_pair <- sub(
-            paste0("\\<", all_levels[j], "\\>"),
-            replace_levels[j],
-            comparison_pair
-          )
-        }
-        # remove multiple spaces
-        gsub("[[:space:]]{2,}", " ", comparison_pair)
-      })
-
-      # we now have a data frame with each comparison-pairs as single column.
-      # next, we need to separate the levels from the different variables at the
-      # separator char, "," for old marginaleffects, "_" for new marginaleffects
-      params <- datawizard::data_separate(
-        params,
-        separator = "[_, ]",
-        guess_columns = "max",
-        verbose = FALSE
-      )
+      params <- .split_marginaleffects_contrast_terms(params, dgrid, contrast)
       new_colnames <- paste0(rep.int(contrast, 2), rep(1:2, each = length(contrast)))
-
-      # finally, replace all tokens with original comparison levels again
-      params[] <- lapply(params, function(comparison_pair) {
-        for (j in seq_along(all_levels)) {
-          comparison_pair <- sub(
-            replace_levels[j],
-            all_levels[j],
-            comparison_pair,
-            fixed = TRUE
-          )
-        }
-        for (j in seq_along(all_num_levels)) {
-          comparison_pair <- sub(
-            replace_num_levels[j],
-            all_num_levels[j],
-            comparison_pair,
-            fixed = TRUE
-          )
-        }
-        comparison_pair
-      })
     } else {
       new_colnames <- paste0(contrast, 1:2)
     }
@@ -610,6 +511,104 @@ format.marginaleffects_contrasts <- function(
   }
 
   x
+}
+
+
+# Split multi-predictor labels without treating separators inside levels as delimiters.
+.split_marginaleffects_contrast_terms <- function(params, dgrid, contrast) {
+  # levels may contain the separator char. to be 100% certain we extract
+  # levels correctly, we now replace levels with a special "token", and later
+  # replace those tokens with the original levels again
+
+  # extract all comparison levels, separately for numerics and factors/character
+  # we have to do this for numeric values and factors&character separately,
+  # because we need different regular expressions when "escaping" the "levels"
+  # of our focal predictors. we do this escaping because we want each
+  # contrasted level-combination in an own column.
+  all_levels <- all_num_levels <- NULL
+  # find numeric focal terms
+  numeric_focals <- vapply(dgrid[contrast], is.numeric, logical(1))
+  # extract levels of non-numerics
+  if (!all(numeric_focals)) {
+    all_levels <- unlist(
+      lapply(dgrid[contrast[!numeric_focals]], function(i) as.character(unique(i))),
+      use.names = FALSE
+    )
+  }
+  # extract levels of numerics
+  if (any(numeric_focals)) {
+    all_num_levels <- unlist(
+      lapply(dgrid[contrast[numeric_focals]], function(i) as.character(unique(i))),
+      use.names = FALSE
+    )
+  }
+
+  # create replacement vector
+  replace_levels <- replace_num_levels <- NULL
+  # this looks strange, but we need to make sure we have unique tokens that
+  # do not contain any letters or numbers, or similar characters that may
+  # appear as a single level in the data. thus, we use a sequence of "~"
+  # characters, which are unlikely to appear in the data
+  for (i in seq_along(all_levels)) {
+    replace_levels <- c(
+      replace_levels,
+      paste0("#", paste(rep_len("~", i), collapse = ""), "#")
+    )
+  }
+  for (i in seq_along(all_num_levels)) {
+    replace_num_levels <- c(
+      replace_num_levels,
+      paste0("#", paste(rep_len("@", i), collapse = ""), "#")
+    )
+  }
+
+  # replace all comparison levels with tokens
+  params[] <- lapply(params, function(comparison_pair) {
+    for (j in seq_along(all_num_levels)) {
+      comparison_pair <- sub(all_num_levels[j], replace_num_levels[j], comparison_pair)
+    }
+    for (j in seq_along(all_levels)) {
+      comparison_pair <- sub(
+        paste0("\\<", all_levels[j], "\\>"),
+        replace_levels[j],
+        comparison_pair
+      )
+    }
+    gsub("[[:space:]]{2,}", " ", comparison_pair)
+  })
+
+  # we now have a data frame with each comparison-pairs as single column.
+  # next, we need to separate the levels from the different variables at the
+  # separator char, "," for old marginaleffects, "_" for new marginaleffects
+  params <- datawizard::data_separate(
+    params,
+    separator = "[_, ]",
+    guess_columns = "max",
+    verbose = FALSE
+  )
+
+  # finally, replace all tokens with original comparison levels again
+  params[] <- lapply(params, function(comparison_pair) {
+    for (j in seq_along(all_levels)) {
+      comparison_pair <- sub(
+        replace_levels[j],
+        all_levels[j],
+        comparison_pair,
+        fixed = TRUE
+      )
+    }
+    for (j in seq_along(all_num_levels)) {
+      comparison_pair <- sub(
+        replace_num_levels[j],
+        all_num_levels[j],
+        comparison_pair,
+        fixed = TRUE
+      )
+    }
+    comparison_pair
+  })
+
+  params
 }
 
 
@@ -945,11 +944,7 @@ equivalence_columns <- c(
   # remove redundant columns
   params <- datawizard::data_remove(params, remove_columns, verbose = FALSE) # nolint
 
-  # remove df column if it's only "Inf" (new since version ‘0.25.1.8’)
-  all_inf_values <- vapply(params, function(i) all(is.infinite(i)), logical(1))
-  if (any(all_inf_values)) {
-    params[all_inf_values] <- NULL
-  }
+  params <- .remove_all_infinite_columns(params)
 
   # Rename for Categorical family
   if (

@@ -41,6 +41,9 @@
   other values of the moderator, and some were `NA` when the output had more
   than 10 rows.
 
+* Fixed issue, where calculating an average offset-value for `estimate = "average"`
+  could return `NA` when the offset term had missing values.
+
 # modelbased 0.19.0
 
 ## Breaking Changes

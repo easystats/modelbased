@@ -164,6 +164,34 @@ test_that("offset checks work", {
 })
 
 
+test_that("offset fallbacks ignore missing model-data values", {
+  dat <- data.frame(y = c(1, 2, 3, 4), x = c(0, 0, 1, 1), exposure = c(1, 2, 3, 4))
+  model <- glm(y ~ x, offset = exposure, data = dat, family = poisson())
+  original_get_data <- insight::get_data
+  local_mocked_bindings(
+    get_data = function(...) {
+      model_data <- original_get_data(...)
+      if ("exposure" %in% names(model_data)) {
+        model_data$exposure[1] <- NA_real_
+      }
+      model_data
+    },
+    .package = "insight"
+  )
+
+  out <- .get_datagrid_means(model, "x", "typical", list(newdata = dat["x"]))
+  expect_equal(out$datagrid$exposure, rep(3, nrow(out$datagrid)))
+  expect_equal(out$dots$newdata$exposure, rep(3, nrow(dat)))
+
+  out <- .get_datagrid_means(model, "x", "typical", list(newdata = dat))
+  expect_identical(out$dots$newdata$exposure, dat$exposure)
+
+  out <- .get_datagrid_means(model, "x", "typical", list(newdata = dat, offset = 5))
+  expect_equal(out$datagrid$exposure, rep(5, nrow(out$datagrid)))
+  expect_equal(out$dots$newdata$exposure, rep(5, nrow(dat)))
+})
+
+
 test_that("offset, estimate_relation", {
   skip_if_not_installed("MASS")
   set.seed(1)
