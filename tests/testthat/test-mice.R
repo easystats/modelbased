@@ -118,7 +118,11 @@ test_that("pool_predictions uses the model df for objects without a df column", 
 
   predictions <- lapply(models, estimate_relation, by = "age")
   out <- pool_predictions(predictions)
-  expect_equal(out$CI_low, rubin_reference(predictions, "Predicted")$CI_low, tolerance = 1e-6)
+  expect_equal(
+    out$CI_low,
+    rubin_reference(predictions, "Predicted")$CI_low,
+    tolerance = 1e-6
+  )
 
   predictions <- lapply(models, estimate_means, by = "age", backend = "emmeans")
   out <- pool_predictions(predictions)
