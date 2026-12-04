@@ -219,7 +219,7 @@ package.</p>
 <span><span class="va">my_predictions</span></span>
 <span><span class="co">#&gt; Conditional Predictions</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; episode |           Mean (CI)</span></span>
+<span><span class="co">#&gt; episode |       Mean (95% CI)</span></span>
 <span><span class="co">#&gt; -----------------------------</span></span>
 <span><span class="co">#&gt; 1       | -0.16 (-0.39, 0.07)</span></span>
 <span><span class="co">#&gt; 2       |  0.20 (-0.04, 0.43)</span></span>
@@ -252,7 +252,7 @@ comparisons.</p>
 <span><span class="fu"><a href="../reference/estimate_contrasts.html">estimate_contrasts</a></span><span class="op">(</span><span class="va">model1</span>, <span class="st">"episode"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Level1 | Level2 |     Difference (CI) |     p</span></span>
+<span><span class="co">#&gt; Level1 | Level2 | Difference (95% CI) |     p</span></span>
 <span><span class="co">#&gt; ---------------------------------------------</span></span>
 <span><span class="co">#&gt; 2      | 1      |  0.36 ( 0.03, 0.68) | 0.031</span></span>
 <span><span class="co">#&gt; 3      | 1      |  0.10 (-0.22, 0.42) | 0.538</span></span>
@@ -278,9 +278,9 @@ the output:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_contrasts.html">estimate_contrasts</a></span><span class="op">(</span><span class="va">model1</span>, contrast <span class="op">=</span> <span class="st">"episode=c(1,2)"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Level1 | Level2 |   Difference (CI) |     p</span></span>
-<span><span class="co">#&gt; -------------------------------------------</span></span>
-<span><span class="co">#&gt; 2      | 1      | 0.36 (0.03, 0.68) | 0.031</span></span>
+<span><span class="co">#&gt; Level1 | Level2 | Difference (95% CI) |     p</span></span>
+<span><span class="co">#&gt; ---------------------------------------------</span></span>
+<span><span class="co">#&gt; 2      | 1      |   0.36 (0.03, 0.68) | 0.031</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: outcome</span></span>
 <span><span class="co">#&gt; Predictors contrasted: episode=c(1,2)</span></span>
@@ -315,7 +315,7 @@ combinations of the involved interaction term.</p>
 <span><span class="va">my_predictions</span></span>
 <span><span class="co">#&gt; Conditional Predictions</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; episode | grp       |            Mean (CI)</span></span>
+<span><span class="co">#&gt; episode | grp       |        Mean (95% CI)</span></span>
 <span><span class="co">#&gt; ------------------------------------------</span></span>
 <span><span class="co">#&gt; 1       | control   |  0.03 (-0.27,  0.33)</span></span>
 <span><span class="co">#&gt; 2       | control   |  0.23 (-0.08,  0.54)</span></span>
@@ -350,7 +350,7 @@ interaction.</p>
 <span><span class="fu"><a href="../reference/estimate_contrasts.html">estimate_contrasts</a></span><span class="op">(</span><span class="va">model2</span>, contrast <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"episode"</span>, <span class="st">"grp"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Level1       | Level2       |     Difference (CI) |     p</span></span>
+<span><span class="co">#&gt; Level1       | Level2       | Difference (95% CI) |     p</span></span>
 <span><span class="co">#&gt; ---------------------------------------------------------</span></span>
 <span><span class="co">#&gt; 1, treatment | 1, control   | -0.42 (-0.88, 0.04) | 0.074</span></span>
 <span><span class="co">#&gt; 2, control   | 1, control   |  0.20 (-0.23, 0.63) | 0.350</span></span>
@@ -393,7 +393,7 @@ argument.</p></li>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model2</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"episode"</span>, <span class="st">"grp"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Predictions</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; episode | grp       |            Mean (CI)</span></span>
+<span><span class="co">#&gt; episode | grp       |        Mean (95% CI)</span></span>
 <span><span class="co">#&gt; ------------------------------------------</span></span>
 <span><span class="co">#&gt; 1       | control   |  0.03 (-0.27,  0.33)</span></span>
 <span><span class="co">#&gt; 2       | control   |  0.23 (-0.08,  0.54)</span></span>
@@ -419,9 +419,9 @@ switched). We can now calculate the desired comparison directly:</p>
 <span><span class="fu"><a href="../reference/estimate_contrasts.html">estimate_contrasts</a></span><span class="op">(</span><span class="va">model2</span>, contrast <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"episode"</span>, <span class="st">"grp"</span><span class="op">)</span>, comparison <span class="op">=</span> <span class="st">"b2 = b5"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Parameter |    Difference (CI) |     p</span></span>
-<span><span class="co">#&gt; --------------------------------------</span></span>
-<span><span class="co">#&gt; b2=b5     | 0.06 (-0.41, 0.52) | 0.816</span></span>
+<span><span class="co">#&gt; Parameter | Difference (95% CI) |     p</span></span>
+<span><span class="co">#&gt; ---------------------------------------</span></span>
+<span><span class="co">#&gt; b2=b5     |  0.06 (-0.41, 0.52) | 0.816</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: outcome</span></span>
 <span><span class="co">#&gt; Predictors contrasted: episode, grp</span></span>
@@ -443,7 +443,7 @@ syntax:</p>
 <span><span class="fu"><a href="../reference/estimate_contrasts.html">estimate_contrasts</a></span><span class="op">(</span><span class="va">model2</span>, contrast <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"episode=2"</span>, <span class="st">"grp"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Level1    | Level2  |     Difference (CI) |     p</span></span>
+<span><span class="co">#&gt; Level1    | Level2  | Difference (95% CI) |     p</span></span>
 <span><span class="co">#&gt; -------------------------------------------------</span></span>
 <span><span class="co">#&gt; treatment | control | -0.06 (-0.52, 0.41) | 0.816</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -480,7 +480,7 @@ and four (c.f. above table of predicted values), thus we
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_contrasts.html">estimate_contrasts</a></span><span class="op">(</span><span class="va">model2</span>, contrast <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"episode"</span>, <span class="st">"grp"</span><span class="op">)</span>, comparison <span class="op">=</span> <span class="st">"b4 = b3"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Parameter |     Difference (CI) |     p</span></span>
+<span><span class="co">#&gt; Parameter | Difference (95% CI) |     p</span></span>
 <span><span class="co">#&gt; ---------------------------------------</span></span>
 <span><span class="co">#&gt; b4=b3     | -0.35 (-0.82, 0.13) | 0.150</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -499,7 +499,7 @@ argument:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model2</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"episode=c(1,3)"</span>, <span class="st">"grp"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Predictions</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; episode | grp       |            Mean (CI)</span></span>
+<span><span class="co">#&gt; episode | grp       |        Mean (95% CI)</span></span>
 <span><span class="co">#&gt; ------------------------------------------</span></span>
 <span><span class="co">#&gt; 1       | control   |  0.03 (-0.27,  0.33)</span></span>
 <span><span class="co">#&gt; 3       | control   | -0.04 (-0.36,  0.28)</span></span>
@@ -521,7 +521,7 @@ desired comparison this way:</p>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Parameter |     Difference (CI) |     p</span></span>
+<span><span class="co">#&gt; Parameter | Difference (95% CI) |     p</span></span>
 <span><span class="co">#&gt; ---------------------------------------</span></span>
 <span><span class="co">#&gt; b3=b2     | -0.35 (-0.82, 0.13) | 0.150</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -550,7 +550,7 @@ levels in the other group?</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model2</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"episode"</span>, <span class="st">"grp"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Predictions</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; episode | grp       |            Mean (CI)</span></span>
+<span><span class="co">#&gt; episode | grp       |        Mean (95% CI)</span></span>
 <span><span class="co">#&gt; ------------------------------------------</span></span>
 <span><span class="co">#&gt; 1       | control   |  0.03 (-0.27,  0.33)</span></span>
 <span><span class="co">#&gt; 2       | control   |  0.23 (-0.08,  0.54)</span></span>
@@ -578,9 +578,9 @@ is that these two differences are equal:
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Parameter   |    Difference (CI) |     p</span></span>
-<span><span class="co">#&gt; ----------------------------------------</span></span>
-<span><span class="co">#&gt; b1-b2=b4-b5 | 0.36 (-0.29, 1.02) | 0.277</span></span>
+<span><span class="co">#&gt; Parameter   | Difference (95% CI) |     p</span></span>
+<span><span class="co">#&gt; -----------------------------------------</span></span>
+<span><span class="co">#&gt; b1-b2=b4-b5 |  0.36 (-0.29, 1.02) | 0.277</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: outcome</span></span>
 <span><span class="co">#&gt; Predictors contrasted: episode, grp</span></span>
@@ -635,7 +635,7 @@ comparison of interest located in row 8.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result</span>, table_width <span class="op">=</span> <span class="cn">Inf</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Parameter                                           |      Difference (CI) |     p</span></span>
+<span><span class="co">#&gt; Parameter                                           |  Difference (95% CI) |     p</span></span>
 <span><span class="co">#&gt; ----------------------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; 2 control - 1 control - 1 treatment - 1 control     |  0.62 ( 0.16,  1.08) | 0.008</span></span>
 <span><span class="co">#&gt; 2 treatment - 1 control - 1 treatment - 1 control   |  0.57 ( 0.07,  1.06) | 0.025</span></span>

@@ -261,7 +261,7 @@ can use <code><a href="../reference/estimate_means.html">estimate_means()</a></c
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">mod</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"time=c(199,200)"</span>, <span class="st">"event"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Predictions</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; time | event      |                  Mean (CI)</span></span>
+<span><span class="co">#&gt; time | event      |              Mean (95% CI)</span></span>
 <span><span class="co">#&gt; ----------------------------------------------</span></span>
 <span><span class="co">#&gt; 199  | Pre-Event  | 3016.42 (2989.26, 3043.59)</span></span>
 <span><span class="co">#&gt; 200  | Pre-Event  | 3031.70 (3004.33, 3059.07)</span></span>
@@ -280,7 +280,7 @@ specifically at <code>time = 200</code>.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_contrasts.html">estimate_contrasts</a></span><span class="op">(</span><span class="va">mod</span>, contrast <span class="op">=</span> <span class="st">"event"</span>, by <span class="op">=</span> <span class="st">"time=200"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Level1     | Level2    | time |           Difference (CI) |      p</span></span>
+<span><span class="co">#&gt; Level1     | Level2    | time |       Difference (95% CI) |      p</span></span>
 <span><span class="co">#&gt; ------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; Post-Event | Pre-Event |  200 | 1023.83 (982.94, 1064.73) | &lt;0.001</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -304,7 +304,7 @@ slope of <code>time</code> for the pre-intervention period
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_slopes.html">estimate_slopes</a></span><span class="op">(</span><span class="va">mod</span>, trend <span class="op">=</span> <span class="st">"time"</span>, by <span class="op">=</span> <span class="st">"event"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Estimated Marginal Effects</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; event      |           Slope (CI) |      p</span></span>
+<span><span class="co">#&gt; event      |       Slope (95% CI) |      p</span></span>
 <span><span class="co">#&gt; ------------------------------------------</span></span>
 <span><span class="co">#&gt; Pre-Event  | 15.28 (15.04, 15.51) | &lt;0.001</span></span>
 <span><span class="co">#&gt; Post-Event | 19.82 (19.50, 20.13) | &lt;0.001</span></span>
@@ -320,9 +320,9 @@ statistically significant? We can again use
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_contrasts.html">estimate_contrasts</a></span><span class="op">(</span><span class="va">mod</span>, contrast <span class="op">=</span> <span class="st">"time"</span>, by <span class="op">=</span> <span class="st">"event"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Conditional Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Level1     | Level2    |   Difference (CI) |      p</span></span>
-<span><span class="co">#&gt; ---------------------------------------------------</span></span>
-<span><span class="co">#&gt; Post-Event | Pre-Event | 4.54 (4.14, 4.94) | &lt;0.001</span></span>
+<span><span class="co">#&gt; Level1     | Level2    | Difference (95% CI) |      p</span></span>
+<span><span class="co">#&gt; -----------------------------------------------------</span></span>
+<span><span class="co">#&gt; Post-Event | Pre-Event |   4.54 (4.14, 4.94) | &lt;0.001</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variable predicted: outcome</span></span>
 <span><span class="co">#&gt; Predictors contrasted: time</span></span>

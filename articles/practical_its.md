@@ -116,7 +116,7 @@ the factual (`event = Post-Event`) and counterfactual
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``mod``, by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"time=c(199,200)"``, ``"event"``)``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> time | event      |                  Mean (CI)`\
+`#> time | event      |              Mean (95% CI)`\
 `#> ----------------------------------------------`\
 `#> 199  | Pre-Event  | 3016.42 (2989.26, 3043.59)`\
 `#> 200  | Pre-Event  | 3031.70 (3004.33, 3059.07)`\
@@ -137,7 +137,7 @@ We ask for the difference between `event = Post-Event` and
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``mod``, contrast ``=`` ``"event"``, by ``=`` ``"time=200"``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1     | Level2    | time |           Difference (CI) |      p`\
+`#> Level1     | Level2    | time |       Difference (95% CI) |      p`\
 `#> ------------------------------------------------------------------`\
 `#> Post-Event | Pre-Event |  200 | 1023.83 (982.94, 1064.73) | <0.001`\
 `#> `\
@@ -163,7 +163,7 @@ to compute the slope of `time` for the pre-intervention period
 [`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(``mod``, trend ``=`` ``"time"``, by ``=`` ``"event"``)`\
 `#> Estimated Marginal Effects`\
 `#> `\
-`#> event      |           Slope (CI) |      p`\
+`#> event      |       Slope (95% CI) |      p`\
 `#> ------------------------------------------`\
 `#> Pre-Event  | 15.28 (15.04, 15.51) | <0.001`\
 `#> Post-Event | 19.82 (19.50, 20.13) | <0.001`\
@@ -181,9 +181,9 @@ this time contrasting the slopes of `time` across the levels of `event`.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``mod``, contrast ``=`` ``"time"``, by ``=`` ``"event"``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1     | Level2    |   Difference (CI) |      p`\
-`#> ---------------------------------------------------`\
-`#> Post-Event | Pre-Event | 4.54 (4.14, 4.94) | <0.001`\
+`#> Level1     | Level2    | Difference (95% CI) |      p`\
+`#> -----------------------------------------------------`\
+`#> Post-Event | Pre-Event |   4.54 (4.14, 4.94) | <0.001`\
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: time`\

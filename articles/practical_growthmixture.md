@@ -229,7 +229,7 @@ models, as it computes the means for each class separately.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``brms_mixture_2``, by ``=`` ``"education"``, predict ``=`` ``"link"``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> education |          Median (CI) | pd   | Class`\
+`#> education |      Median (95% CI) | pd   | Class`\
 `#> -----------------------------------------------`\
 `#> low       | 57.06 (38.01, 59.73) | 100% |     1`\
 `#> low       | 73.48 (70.12, 78.09) | 100% |     2`\
@@ -266,7 +266,7 @@ inequality.
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |         Median (CI) |     pd`\
+`#> Level1 | Level2 |     Median (95% CI) |     pd`\
 `#> ----------------------------------------------`\
 `#> mid    | low    |  7.26 (4.85, 10.05) |   100%`\
 `#> high   | low    | 12.73 (9.31, 14.99) |   100%`\
@@ -289,7 +289,7 @@ More interestingly, we can set `predict = "link"` to get contrasts both
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |           Median (CI) |     pd`\
+`#> Level1 | Level2 |       Median (95% CI) |     pd`\
 `#> ------------------------------------------------`\
 `#> 1 mid  | 1 low  | 11.53 (  3.15, 23.66) | 98.75%`\
 `#> 1 high | 1 low  | 15.02 (  0.73, 23.60) | 98.00%`\
@@ -337,7 +337,7 @@ versus `hospital`.
 `)`\
 `#> Marginal Inequality Analysis`\
 `#> `\
-`#> Parameter |        Median (CI) |   pd`\
+`#> Parameter |    Median (95% CI) |   pd`\
 `#> -------------------------------------`\
 `#> education | 8.46 (4.85, 11.42) | 100%`\
 `#> hospital  | 1.40 (0.11,  8.87) | 100%`\

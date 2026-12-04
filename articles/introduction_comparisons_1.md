@@ -82,7 +82,7 @@ Let us look at the adjusted predictions.
 `my_predictions`\
 `#> Conditional Predictions`\
 `#> `\
-`#> episode |           Mean (CI)`\
+`#> episode |       Mean (95% CI)`\
 `#> -----------------------------`\
 `#> 1       | -0.16 (-0.39, 0.07)`\
 `#> 2       |  0.20 (-0.04, 0.43)`\
@@ -119,7 +119,7 @@ comparisons.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``model1``, ``"episode"``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1 | Level2 |     Difference (CI) |     p`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
 `#> ---------------------------------------------`\
 `#> 2      | 1      |  0.36 ( 0.03, 0.68) | 0.031`\
 `#> 3      | 1      |  0.10 (-0.22, 0.42) | 0.538`\
@@ -146,9 +146,9 @@ directly, to simplify the output:
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``model1``, contrast ``=`` ``"episode=c(1,2)"``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1 | Level2 |   Difference (CI) |     p`\
-`#> -------------------------------------------`\
-`#> 2      | 1      | 0.36 (0.03, 0.68) | 0.031`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
+`#> ---------------------------------------------`\
+`#> 2      | 1      |   0.36 (0.03, 0.68) | 0.031`\
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode=c(1,2)`\
@@ -183,7 +183,7 @@ of the involved interaction term.
 `my_predictions`\
 `#> Conditional Predictions`\
 `#> `\
-`#> episode | grp       |            Mean (CI)`\
+`#> episode | grp       |        Mean (95% CI)`\
 `#> ------------------------------------------`\
 `#> 1       | control   |  0.03 (-0.27,  0.33)`\
 `#> 2       | control   |  0.23 (-0.08,  0.54)`\
@@ -218,7 +218,7 @@ are our two variables used for the interaction.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``model2``, contrast ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"episode"``, ``"grp"``)``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1       | Level2       |     Difference (CI) |     p`\
+`#> Level1       | Level2       | Difference (95% CI) |     p`\
 `#> ---------------------------------------------------------`\
 `#> 1, treatment | 1, control   | -0.42 (-0.88, 0.04) | 0.074`\
 `#> 2, control   | 1, control   |  0.20 (-0.23, 0.63) | 0.350`\
@@ -262,7 +262,7 @@ specific comparison, we have two options to simplify the output:
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model2``, by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"episode"``, ``"grp"``)``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> episode | grp       |            Mean (CI)`\
+`#> episode | grp       |        Mean (95% CI)`\
 `#> ------------------------------------------`\
 `#> 1       | control   |  0.03 (-0.27,  0.33)`\
 `#> 2       | control   |  0.23 (-0.08,  0.54)`\
@@ -289,9 +289,9 @@ calculate the desired comparison directly:
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``model2``, contrast ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"episode"``, ``"grp"``)``, comparison ``=`` ``"b2 = b5"``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Parameter |    Difference (CI) |     p`\
-`#> --------------------------------------`\
-`#> b2=b5     | 0.06 (-0.41, 0.52) | 0.816`\
+`#> Parameter | Difference (95% CI) |     p`\
+`#> ---------------------------------------`\
+`#> b2=b5     |  0.06 (-0.41, 0.52) | 0.816`\
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode, grp`\
@@ -312,7 +312,7 @@ also simplify the output using an alternative syntax:
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``model2``, contrast ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"episode=2"``, ``"grp"``)``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1    | Level2  |     Difference (CI) |     p`\
+`#> Level1    | Level2  | Difference (95% CI) |     p`\
 `#> -------------------------------------------------`\
 `#> treatment | control | -0.06 (-0.52, 0.41) | 0.816`\
 `#> `\
@@ -348,7 +348,7 @@ predicted values), thus we `comparison` whether `"b4 = b3"`.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``model2``, contrast ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"episode"``, ``"grp"``)``, comparison ``=`` ``"b4 = b3"``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Parameter |     Difference (CI) |     p`\
+`#> Parameter | Difference (95% CI) |     p`\
 `#> ---------------------------------------`\
 `#> b4=b3     | -0.35 (-0.82, 0.13) | 0.150`\
 `#> `\
@@ -369,7 +369,7 @@ in the `by` or `contrast` argument:
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model2``, by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"episode=c(1,3)"``, ``"grp"``)``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> episode | grp       |            Mean (CI)`\
+`#> episode | grp       |        Mean (95% CI)`\
 `#> ------------------------------------------`\
 `#> 1       | control   |  0.03 (-0.27,  0.33)`\
 `#> 3       | control   | -0.04 (-0.36,  0.28)`\
@@ -392,7 +392,7 @@ thus we also can obtain the desired comparison this way:
 `)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Parameter |     Difference (CI) |     p`\
+`#> Parameter | Difference (95% CI) |     p`\
 `#> ---------------------------------------`\
 `#> b3=b2     | -0.35 (-0.82, 0.13) | 0.150`\
 `#> `\
@@ -420,7 +420,7 @@ As a reminder, we look at the table of predictions again:
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model2``, `[`c`](https://rdrr.io/r/base/c.html)`(``"episode"``, ``"grp"``)``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> episode | grp       |            Mean (CI)`\
+`#> episode | grp       |        Mean (95% CI)`\
 `#> ------------------------------------------`\
 `#> 1       | control   |  0.03 (-0.27,  0.33)`\
 `#> 2       | control   |  0.23 (-0.08,  0.54)`\
@@ -448,9 +448,9 @@ differences are equal: `comparison = "(b1 - b2) = (b4 - b5)"`.
 `)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Parameter   |    Difference (CI) |     p`\
-`#> ----------------------------------------`\
-`#> b1-b2=b4-b5 | 0.36 (-0.29, 1.02) | 0.277`\
+`#> Parameter   | Difference (95% CI) |     p`\
+`#> -----------------------------------------`\
+`#> b1-b2=b4-b5 |  0.36 (-0.29, 1.02) | 0.277`\
 `#> `\
 `#> Variable predicted: outcome`\
 `#> Predictors contrasted: episode, grp`\
@@ -504,7 +504,7 @@ interest located in row 8.
 [`print`](https://rdrr.io/r/base/print.html)`(``result``, table_width ``=`` ``Inf``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Parameter                                           |      Difference (CI) |     p`\
+`#> Parameter                                           |  Difference (95% CI) |     p`\
 `#> ----------------------------------------------------------------------------------`\
 `#> 2 control - 1 control - 1 treatment - 1 control     |  0.62 ( 0.16,  1.08) | 0.008`\
 `#> 2 treatment - 1 control - 1 treatment - 1 control   |  0.57 ( 0.07,  1.06) | 0.025`\

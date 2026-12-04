@@ -82,7 +82,7 @@ all marginalization methods.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"Days"``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> Days |               Mean (CI)`\
+`#> Days |           Mean (95% CI)`\
 `#> ------------------------------`\
 `#> 0    | 251.41 (237.94, 264.87)`\
 `#> 1    | 261.87 (248.48, 275.27)`\
@@ -105,7 +105,7 @@ all marginalization methods.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"Days"``, re.form ``=`` ``NA``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> Days |               Mean (CI)`\
+`#> Days |           Mean (95% CI)`\
 `#> ------------------------------`\
 `#> 0    | 251.41 (237.94, 264.87)`\
 `#> 1    | 261.87 (248.48, 275.27)`\
@@ -127,7 +127,7 @@ all marginalization methods.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"Days"``, estimate ``=`` ``"average"``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> Days |               Mean (CI)`\
+`#> Days |           Mean (95% CI)`\
 `#> ------------------------------`\
 `#> 0    | 251.41 (237.94, 264.87)`\
 `#> 1    | 261.87 (248.48, 275.27)`\
@@ -170,7 +170,7 @@ models.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"sex"``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> sex    |            Mean (CI)`\
+`#> sex    |        Mean (95% CI)`\
 `#> -----------------------------`\
 `#> female | 43.34 (37.28, 49.39)`\
 `#> male   | 46.81 (40.75, 52.86)`\
@@ -185,7 +185,7 @@ models.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"sex"``, estimate ``=`` ``"average"``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> sex    |            Mean (CI)`\
+`#> sex    |        Mean (95% CI)`\
 `#> -----------------------------`\
 `#> female | 42.10 (36.04, 48.15)`\
 `#> male   | 45.85 (39.80, 51.91)`\
@@ -200,7 +200,7 @@ models.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"sex"``, estimate ``=`` ``"average"``, re.form ``=`` ``NA``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> sex    |            Mean (CI)`\
+`#> sex    |        Mean (95% CI)`\
 `#> -----------------------------`\
 `#> female | 43.22 (37.17, 49.28)`\
 `#> male   | 46.92 (40.87, 52.98)`\
@@ -272,7 +272,7 @@ for `camper = 1`) compared to conditional predictions (using
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"camper"``, verbose ``=`` ``FALSE``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> camper |          Mean (CI)`\
+`#> camper |      Mean (95% CI)`\
 `#> ---------------------------`\
 `#> 0      | 1.26 (-0.28, 2.79)`\
 `#> 1      | 3.21 (-0.68, 7.10)`\
@@ -288,7 +288,7 @@ for `camper = 1`) compared to conditional predictions (using
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"camper"``, re.form ``=`` ``NA``, verbose ``=`` ``FALSE``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> camper |          Mean (CI)`\
+`#> camper |      Mean (95% CI)`\
 `#> ---------------------------`\
 `#> 0      | 0.66 (-0.14, 1.46)`\
 `#> 1      | 1.68 (-0.36, 3.71)`\
@@ -313,7 +313,7 @@ previous output.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"camper"``, estimate ``=`` ``"average"``, verbose ``=`` ``FALSE``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> camper |           Mean (CI)`\
+`#> camper |       Mean (95% CI)`\
 `#> ----------------------------`\
 `#> 0      | 1.52 (-0.33,  3.38)`\
 `#> 1      | 4.54 (-0.95, 10.03)`\
@@ -329,7 +329,7 @@ previous output.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"camper"``, estimate ``=`` ``"average"``, re.form ``=`` ``NA``, verbose ``=`` ``FALSE``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> camper |          Mean (CI)`\
+`#> camper |      Mean (95% CI)`\
 `#> ---------------------------`\
 `#> 0      | 1.20 (-0.26, 2.66)`\
 `#> 1      | 3.19 (-0.67, 7.04)`\

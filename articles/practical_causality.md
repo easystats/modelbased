@@ -216,9 +216,9 @@ results are equivalent to a simpler approach.
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |   Difference (CI) |     p`\
-`#> -------------------------------------------`\
-`#> 1      | 0      | 5.58 (1.80, 9.35) | 0.004`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
+`#> ---------------------------------------------`\
+`#> 1      | 0      |   5.58 (1.80, 9.35) | 0.004`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: treatment`\
@@ -281,9 +281,9 @@ treatment effect cannot be isolated. If we want to know the ATE of
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |   Difference (CI) |     p`\
-`#> -------------------------------------------`\
-`#> 1      | 0      | 5.60 (1.84, 9.37) | 0.004`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
+`#> ---------------------------------------------`\
+`#> 1      | 0      |   5.60 (1.84, 9.37) | 0.004`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: treatment`\
@@ -312,7 +312,7 @@ and the `by` argument. As we can see, results are fairly similar.
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 | time |      Difference (CI) |      p`\
+`#> Level1 | Level2 | time |  Difference (95% CI) |      p`\
 `#> ------------------------------------------------------`\
 `#> 1      | 0      | 1    | -0.53 (-4.71,  3.64) |  0.802`\
 `#> 1      | 0      | 2    |  4.06 (-0.12,  8.24) |  0.057`\
@@ -343,7 +343,7 @@ to check this!
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Parameter   |      Difference (CI) |     p`\
+`#> Parameter   |  Difference (95% CI) |     p`\
 `#> ------------------------------------------`\
 `#> b3-b1=b4-b2 | -4.59 (-7.74, -1.45) | 0.004`\
 `#> `\
@@ -388,9 +388,9 @@ estimated difference of 5.64.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m4``, ``"treatment"``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1 | Level2 |    Difference (CI) |     p`\
-`#> --------------------------------------------`\
-`#> 1      | 0      | 5.99 (1.93, 10.04) | 0.004`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
+`#> ---------------------------------------------`\
+`#> 1      | 0      |  5.99 (1.93, 10.04) | 0.004`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: treatment`\
@@ -404,9 +404,9 @@ estimated difference of 5.64.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m4``, ``"treatment"``, estimate ``=`` ``"population"``, weights ``=`` ``"ipw"``)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |   Difference (CI) |     p`\
-`#> -------------------------------------------`\
-`#> 1      | 0      | 5.64 (1.86, 9.42) | 0.003`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
+`#> ---------------------------------------------`\
+`#> 1      | 0      |   5.64 (1.86, 9.42) | 0.003`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: treatment`\
@@ -443,9 +443,9 @@ already receive it.
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |   Difference (CI) |     p`\
-`#> -------------------------------------------`\
-`#> 1      | 0      | 5.62 (1.84, 9.39) | 0.004`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
+`#> ---------------------------------------------`\
+`#> 1      | 0      |   5.62 (1.84, 9.39) | 0.004`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: treatment`\
@@ -464,9 +464,9 @@ already receive it.
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |   Difference (CI) |     p`\
-`#> -------------------------------------------`\
-`#> 1      | 0      | 5.67 (1.89, 9.45) | 0.003`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
+`#> ---------------------------------------------`\
+`#> 1      | 0      |   5.67 (1.89, 9.45) | 0.003`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: treatment`\
@@ -549,9 +549,9 @@ function. Package *glmmTMB* supports robust standard errors via the
 `)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |   Difference (CI) |     p`\
-`#> -------------------------------------------`\
-`#> 1      | 0      | 5.64 (1.76, 9.52) | 0.004`\
+`#> Level1 | Level2 | Difference (95% CI) |     p`\
+`#> ---------------------------------------------`\
+`#> 1      | 0      |   5.64 (1.76, 9.52) | 0.004`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: treatment`\
@@ -578,9 +578,9 @@ alternative.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m5``, ``"treatment"``, estimate ``=`` ``"population"``, weights ``=`` ``"ipw"``)`\
 `#> Marginal Contrasts`\
 `#> `\
-`#> Level1 | Level2 |       Median (CI) |     pd`\
+`#> Level1 | Level2 |   Median (95% CI) |     pd`\
 `#> --------------------------------------------`\
-`#> 1      | 0      | 5.67 (1.81, 9.47) | 99.92%`\
+`#> 1      | 0      | 5.53 (1.58, 9.54) | 99.50%`\
 `#> `\
 `#> Variable predicted: QoL, ipw`\
 `#> Predictors contrasted: treatment`\

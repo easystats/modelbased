@@ -40,7 +40,7 @@ later. Let’s also print the regression coefficients.
 \
 `mp`` ``<-`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``m``)`\
 `mp`\
-`#> Parameter           |        Coefficient (CI)`\
+`#> Parameter           |    Coefficient (95% CI)`\
 `#> ---------------------------------------------`\
 `#> (Intercept)         | 186.68 (185.56, 187.80)`\
 `#> sex [male]          |   6.85 (  5.62,   8.08)`\
@@ -57,7 +57,7 @@ are set to their reference level. Thus, a prediction is made for a very
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"sex"``, estimate ``=`` ``"specific"``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> sex    |               Mean (CI)`\
+`#> sex    |           Mean (95% CI)`\
 `#> --------------------------------`\
 `#> female | 186.68 (185.56, 187.80)`\
 `#> male   | 193.53 (192.41, 194.65)`\
@@ -71,7 +71,7 @@ are set to their reference level. Thus, a prediction is made for a very
 [`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``m``, by ``=`` ``"sex"``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> sex    |          Predicted (CI)`\
+`#> sex    |      Predicted (95% CI)`\
 `#> --------------------------------`\
 `#> female | 186.68 (185.56, 187.80)`\
 `#> male   | 193.53 (192.41, 194.65)`\
@@ -174,7 +174,7 @@ actual empirical data.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"sex"``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> sex    |               Mean (CI)`\
+`#> sex    |           Mean (95% CI)`\
 `#> --------------------------------`\
 `#> female | 197.60 (196.70, 198.50)`\
 `#> male   | 204.45 (203.56, 205.34)`\
@@ -213,7 +213,7 @@ their exact empirical distribution.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"sex"``, estimate ``=`` ``"average"``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> sex    |               Mean (CI)`\
+`#> sex    |           Mean (95% CI)`\
 `#> --------------------------------`\
 `#> female | 197.36 (196.49, 198.24)`\
 `#> male   | 204.51 (203.64, 205.38)`\
@@ -264,7 +264,7 @@ randomization).
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"sex"``, estimate ``=`` ``"counterfactual"``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> sex    |               Mean (CI)`\
+`#> sex    |           Mean (95% CI)`\
 `#> --------------------------------`\
 `#> female | 197.51 (196.63, 198.39)`\
 `#> male   | 204.36 (203.49, 205.23)`\
@@ -385,7 +385,7 @@ precise comparison.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"sex"``, estimate ``=`` ``"specific"``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> sex    |               Mean (CI)`\
+`#> sex    |           Mean (95% CI)`\
 `#> --------------------------------`\
 `#> female | 186.68 (185.56, 187.80)`\
 `#> male   | 193.53 (192.41, 194.65)`\
@@ -398,7 +398,7 @@ precise comparison.
 `# marginaleffects: The 'newdata = "mean"' argument replicates this`\
 `# "theoretical" observation behavior.`\
 `marginaleffects``::`[`avg_predictions`](https://rdrr.io/pkg/marginaleffects/man/predictions.html)`(``m``, by ``=`` ``"sex"``, newdata ``=`` ``"mean"``)`` ``|>`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``)`\
-`#> Predicted (CI)          |    sex`\
+`#> Predicted (95% CI)      |    sex`\
 `#> --------------------------------`\
 `#> 186.68 (185.56, 187.79) | female`\
 `#> 193.53 (192.41, 194.64) |   male`
@@ -411,7 +411,7 @@ precise comparison.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"sex"``, estimate ``=`` ``"typical"``)`\
 `#> Conditional Predictions`\
 `#> `\
-`#> sex    |               Mean (CI)`\
+`#> sex    |           Mean (95% CI)`\
 `#> --------------------------------`\
 `#> female | 197.60 (196.70, 198.50)`\
 `#> male   | 204.45 (203.56, 205.34)`\
@@ -424,7 +424,7 @@ precise comparison.
 `# marginaleffects: 'newdata = "grid"' creates a similar balanced`\
 `# data grid.`\
 `marginaleffects``::`[`avg_predictions`](https://rdrr.io/pkg/marginaleffects/man/predictions.html)`(``m``, by ``=`` ``"sex"``, newdata ``=`` ``"grid"``)`` ``|>`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``)`\
-`#> Predicted (CI)          |    sex`\
+`#> Predicted (95% CI)      |    sex`\
 `#> --------------------------------`\
 `#> 197.60 (196.70, 198.50) | female`\
 `#> 204.45 (203.56, 205.34) |   male`\
@@ -432,7 +432,7 @@ precise comparison.
 `# emmeans: Equal weighting across a reference grid is the default`\
 `# behavior in emmeans.`\
 `emmeans``::`[`emmeans`](https://rvlenth.github.io/emmeans/reference/emmeans.html)`(``m``, ``"sex"``)`` ``|>`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``)`\
-`#> Marginal Means (CI)     |    sex`\
+`#> Marginal Means (95% CI) |    sex`\
 `#> --------------------------------`\
 `#> 197.60 (196.70, 198.50) | female`\
 `#> 204.45 (203.56, 205.34) |   male`
@@ -445,7 +445,7 @@ precise comparison.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"sex"``, estimate ``=`` ``"average"``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> sex    |               Mean (CI)`\
+`#> sex    |           Mean (95% CI)`\
 `#> --------------------------------`\
 `#> female | 197.36 (196.49, 198.24)`\
 `#> male   | 204.51 (203.64, 205.38)`\
@@ -458,7 +458,7 @@ precise comparison.
 `# marginaleffects: Using 'by' without modifying 'newdata' averages`\
 `# predictions over the original empirical dataset.`\
 `marginaleffects``::`[`avg_predictions`](https://rdrr.io/pkg/marginaleffects/man/predictions.html)`(``m``, by ``=`` ``"sex"``)`` ``|>`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``)`\
-`#> Predicted (CI)          |    sex`\
+`#> Predicted (95% CI)      |    sex`\
 `#> --------------------------------`\
 `#> 197.36 (196.49, 198.24) | female`\
 `#> 204.51 (203.64, 205.37) |   male`\
@@ -466,7 +466,7 @@ precise comparison.
 `# emmeans: 'weights = "cell"' weights the reference grid based on`\
 `# actual cell frequencies in the data.`\
 `emmeans``::`[`emmeans`](https://rvlenth.github.io/emmeans/reference/emmeans.html)`(``m``, ``"sex"``, weights ``=`` ``"cell"``)`` ``|>`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``)`\
-`#> Marginal Means (CI)     |    sex`\
+`#> Marginal Means (95% CI) |    sex`\
 `#> --------------------------------`\
 `#> 197.36 (196.49, 198.24) | female`\
 `#> 204.51 (203.64, 205.38) |   male`
@@ -479,7 +479,7 @@ precise comparison.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"sex"``, estimate ``=`` ``"population"``)`\
 `#> Marginal Predictions`\
 `#> `\
-`#> sex    |               Mean (CI)`\
+`#> sex    |           Mean (95% CI)`\
 `#> --------------------------------`\
 `#> female | 197.51 (196.63, 198.39)`\
 `#> male   | 204.36 (203.49, 205.23)`\
@@ -492,7 +492,7 @@ precise comparison.
 `# marginaleffects: Using the 'variables' argument automatically`\
 `# triggers this counterfactual approach.`\
 `marginaleffects``::`[`avg_predictions`](https://rdrr.io/pkg/marginaleffects/man/predictions.html)`(``m``, variables ``=`` ``"sex"``)`` ``|>`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``)`\
-`#> Predicted (CI)          |    sex`\
+`#> Predicted (95% CI)      |    sex`\
 `#> --------------------------------`\
 `#> 197.51 (196.64, 198.38) | female`\
 `#> 204.36 (203.50, 205.23) |   male`\
@@ -500,7 +500,7 @@ precise comparison.
 `# emmeans: 'weights = "proportional"' weights the means`\
 `# proportionally to the marginal frequencies of the sample.`\
 `emmeans``::`[`emmeans`](https://rvlenth.github.io/emmeans/reference/emmeans.html)`(``m``, ``"sex"``, weights ``=`` ``"proportional"``)`` ``|>`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``)`\
-`#> Marginal Means (CI)     |    sex`\
+`#> Marginal Means (95% CI) |    sex`\
 `#> --------------------------------`\
 `#> 197.51 (196.63, 198.39) | female`\
 `#> 204.36 (203.49, 205.23) |   male`

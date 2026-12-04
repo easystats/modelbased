@@ -140,7 +140,7 @@
                         <h4 data-toc-skip class="author">The easystats
 team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-04</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/easystats/modelbased/blob/main/vignettes/practical_growthmixture.Rmd" class="external-link"><code>vignettes/practical_growthmixture.Rmd</code></a></small>
       <div class="d-none name"><code>practical_growthmixture.Rmd</code></div>
@@ -405,7 +405,7 @@ as it computes the means for each class separately.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">brms_mixture_2</span>, by <span class="op">=</span> <span class="st">"education"</span>, predict <span class="op">=</span> <span class="st">"link"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Marginal Predictions</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; education |          Median (CI) | pd   | Class</span></span>
+<span><span class="co">#&gt; education |      Median (95% CI) | pd   | Class</span></span>
 <span><span class="co">#&gt; -----------------------------------------------</span></span>
 <span><span class="co">#&gt; low       | 57.06 (38.01, 59.73) | 100% |     1</span></span>
 <span><span class="co">#&gt; low       | 73.48 (70.12, 78.09) | 100% |     2</span></span>
@@ -440,7 +440,7 @@ classes, giving a general sense of inequality.</p>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Marginal Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Level1 | Level2 |         Median (CI) |     pd</span></span>
+<span><span class="co">#&gt; Level1 | Level2 |     Median (95% CI) |     pd</span></span>
 <span><span class="co">#&gt; ----------------------------------------------</span></span>
 <span><span class="co">#&gt; mid    | low    |  7.26 (4.85, 10.05) |   100%</span></span>
 <span><span class="co">#&gt; high   | low    | 12.73 (9.31, 14.99) |   100%</span></span>
@@ -462,7 +462,7 @@ provides a very detailed picture.</p>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Marginal Contrasts</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Level1 | Level2 |           Median (CI) |     pd</span></span>
+<span><span class="co">#&gt; Level1 | Level2 |       Median (95% CI) |     pd</span></span>
 <span><span class="co">#&gt; ------------------------------------------------</span></span>
 <span><span class="co">#&gt; 1 mid  | 1 low  | 11.53 (  3.15, 23.66) | 98.75%</span></span>
 <span><span class="co">#&gt; 1 high | 1 low  | 15.02 (  0.73, 23.60) | 98.00%</span></span>
@@ -509,7 +509,7 @@ that variable. Let’s compare the inequality associated with
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Marginal Inequality Analysis</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Parameter |        Median (CI) |   pd</span></span>
+<span><span class="co">#&gt; Parameter |    Median (95% CI) |   pd</span></span>
 <span><span class="co">#&gt; -------------------------------------</span></span>
 <span><span class="co">#&gt; education | 8.46 (4.85, 11.42) | 100%</span></span>
 <span><span class="co">#&gt; hospital  | 1.40 (0.11,  8.87) | 100%</span></span>

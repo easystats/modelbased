@@ -127,7 +127,7 @@ the three time points.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m``, contrast ``=`` ``"education"``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1 | Level2 |     Difference (CI) |      p`\
+`#> Level1 | Level2 | Difference (95% CI) |      p`\
 `#> ----------------------------------------------`\
 `#> mid    | low    |  8.82 (4.58, 13.06) | <0.001`\
 `#> high   | low    | 14.46 (9.65, 19.27) | <0.001`\
@@ -155,9 +155,9 @@ values of all pairwise differences.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m``, contrast ``=`` ``"education"``, comparison ``=`` ``"inequality"``)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Parameter | Mean Difference (CI) |      p`\
-`#> -----------------------------------------`\
-`#> education |   9.64 (6.44, 12.84) | <0.001`\
+`#> Parameter | Mean Difference (95% CI) |      p`\
+`#> ---------------------------------------------`\
+`#> education |       9.64 (6.44, 12.84) | <0.001`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -189,9 +189,9 @@ initial `comparison` is completed.
 `)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Parameter |    Difference (CI) |      p`\
-`#> ---------------------------------------`\
-`#> custom    | 9.64 (6.44, 12.84) | <0.001`\
+`#> Parameter | Difference (95% CI) |      p`\
+`#> ----------------------------------------`\
+`#> custom    |  9.64 (6.44, 12.84) | <0.001`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -238,7 +238,7 @@ statistically significant.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m``, contrast ``=`` ``"education"``, comparison ``=`` ``ratio`` ``~`` ``pairwise``)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Level1 | Level2 |        Ratio (CI) |      p`\
+`#> Level1 | Level2 |    Ratio (95% CI) |      p`\
 `#> --------------------------------------------`\
 `#> mid    | low    | 1.13 (1.06, 1.21) | <0.001`\
 `#> high   | low    | 1.22 (1.14, 1.30) | <0.001`\
@@ -260,9 +260,9 @@ we set `comparison = "inequality_ratio"`.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m``, contrast ``=`` ``"education"``, comparison ``=`` ``"inequality_ratio"``)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Parameter |   Mean Ratio (CI) |      p`\
-`#> --------------------------------------`\
-`#> custom    | 1.14 (1.09, 1.20) | <0.001`\
+`#> Parameter | Mean Ratio (95% CI) |      p`\
+`#> ----------------------------------------`\
+`#> custom    |   1.14 (1.09, 1.20) | <0.001`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -289,7 +289,7 @@ average of all pairs of ratios.
 `)`\
 `#> Conditional Contrasts`\
 `#> `\
-`#> Parameter |        Ratio (CI) |      p`\
+`#> Parameter |    Ratio (95% CI) |      p`\
 `#> --------------------------------------`\
 `#> custom    | 1.14 (1.09, 1.20) | <0.001`\
 `#> `\
@@ -336,9 +336,9 @@ confirm this by calculating the absolute inequality for each group.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m1``, contrast ``=`` ``"education"``, comparison ``=`` ``"inequality"``)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Parameter | Mean Difference (CI) |      p`\
-`#> -----------------------------------------`\
-`#> education |  11.05 (6.72, 15.38) | <0.001`\
+`#> Parameter | Mean Difference (95% CI) |      p`\
+`#> ---------------------------------------------`\
+`#> education |      11.05 (6.72, 15.38) | <0.001`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -349,9 +349,9 @@ confirm this by calculating the absolute inequality for each group.
 [`estimate_contrasts`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)`(``m2``, contrast ``=`` ``"education"``, comparison ``=`` ``"inequality"``)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Parameter | Mean Difference (CI) |     p`\
-`#> ----------------------------------------`\
-`#> education |   7.27 (2.66, 11.89) | 0.002`\
+`#> Parameter | Mean Difference (95% CI) |     p`\
+`#> --------------------------------------------`\
+`#> education |       7.27 (2.66, 11.89) | 0.002`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -381,10 +381,10 @@ directly:
 `)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Mean Difference (CI) |      p |     grp`\
-`#> ---------------------------------------`\
-`#> 11.05 (6.75, 15.34)  | <0.001 | Group 1`\
-`#> 7.27 (2.62, 11.93)   |  0.002 | Group 2`\
+`#> Mean Difference (95% CI) |      p |     grp`\
+`#> -------------------------------------------`\
+`#> 11.05 (6.75, 15.34)      | <0.001 | Group 1`\
+`#> 7.27 (2.62, 11.93)       |  0.002 | Group 2`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -409,9 +409,9 @@ function:
 `)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Parameter         | Mean Difference (CI) |     p`\
-`#> ------------------------------------------------`\
-`#> Group 1 - Group 2 |  3.77 (-2.56, 10.11) | 0.243`\
+`#> Parameter         | Mean Difference (95% CI) |     p`\
+`#> ----------------------------------------------------`\
+`#> Group 1 - Group 2 |      3.77 (-2.56, 10.11) | 0.243`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -435,10 +435,10 @@ The same can be done for relative inequality:
 `)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Mean Ratio (CI)   |      p |     grp`\
-`#> ------------------------------------`\
-`#> 1.16 (1.09, 1.23) | <0.001 | Group 1`\
-`#> 1.11 (1.03, 1.19) | <0.001 | Group 2`\
+`#> Mean Ratio (95% CI) |      p |     grp`\
+`#> --------------------------------------`\
+`#> 1.16 (1.09, 1.23)   | <0.001 | Group 1`\
+`#> 1.11 (1.03, 1.19)   | <0.001 | Group 2`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -454,9 +454,9 @@ The same can be done for relative inequality:
 `)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Parameter         | Mean Ratio Difference (CI) |     p`\
-`#> ------------------------------------------------------`\
-`#> Group 1 - Group 2 |         0.05 (-0.05, 0.16) | 0.334`\
+`#> Parameter         | Mean Ratio Difference (95% CI) |     p`\
+`#> ----------------------------------------------------------`\
+`#> Group 1 - Group 2 |             0.05 (-0.05, 0.16) | 0.334`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: education`\
@@ -482,11 +482,11 @@ shown in the two plots above.
 [`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(``m1``, trend ``=`` ``"time"``, by ``=`` ``"education"``)`\
 `#> Estimated Marginal Effects`\
 `#> `\
-`#> education |            Slope (CI) |      p`\
-`#> ------------------------------------------`\
-`#> low       | -6.71 (-12.99, -0.44) |  0.036`\
-`#> mid       |  0.40 ( -3.29,  4.09) |  0.831`\
-`#> high      |  0.00 ( -4.95,  4.95) | > .999`\
+`#> education |           Slope (95% CI) |      p`\
+`#> ---------------------------------------------`\
+`#> low       |    -6.71 (-12.99, -0.44) |  0.036`\
+`#> mid       |     0.40 ( -3.29,  4.09) |  0.831`\
+`#> high      | 7.11e-11 ( -4.95,  4.95) | > .999`\
 `#> `\
 `#> Marginal effects estimated for time`\
 `#> Type of slope was dY/dX`\
@@ -496,7 +496,7 @@ shown in the two plots above.
 [`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(``m2``, trend ``=`` ``"time"``, by ``=`` ``"education"``)`\
 `#> Estimated Marginal Effects`\
 `#> `\
-`#> education |          Slope (CI) |     p`\
+`#> education |      Slope (95% CI) |     p`\
 `#> ---------------------------------------`\
 `#> low       | 3.24 (-2.93,  9.42) | 0.302`\
 `#> mid       | 1.72 (-1.95,  5.38) | 0.358`\
@@ -509,14 +509,14 @@ shown in the two plots above.
 [`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(``m``, trend ``=`` ``"time"``, by ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"education"``, ``"grp"``)``)`\
 `#> Estimated Marginal Effects`\
 `#> `\
-`#> education | grp     |               Slope (CI) |      p`\
-`#> -------------------------------------------------------`\
-`#> low       | Group 1 |    -6.71 (-12.93, -0.50) |  0.034`\
-`#> mid       | Group 1 |     0.40 ( -3.26,  4.06) |  0.830`\
-`#> high      | Group 1 | 7.11e-11 ( -4.90,  4.90) | > .999`\
-`#> low       | Group 2 |     3.24 ( -2.97,  9.46) |  0.306`\
-`#> mid       | Group 2 |     1.72 ( -1.98,  5.41) |  0.362`\
-`#> high      | Group 2 |     6.04 (  0.15, 11.94) |  0.045`\
+`#> education | grp     |        Slope (95% CI) |      p`\
+`#> ----------------------------------------------------`\
+`#> low       | Group 1 | -6.71 (-12.93, -0.50) |  0.034`\
+`#> mid       | Group 1 |  0.40 ( -3.26,  4.06) |  0.830`\
+`#> high      | Group 1 |  0.00 ( -4.90,  4.90) | > .999`\
+`#> low       | Group 2 |  3.24 ( -2.97,  9.46) |  0.306`\
+`#> mid       | Group 2 |  1.72 ( -1.98,  5.41) |  0.362`\
+`#> high      | Group 2 |  6.04 (  0.15, 11.94) |  0.045`\
 `#> `\
 `#> Marginal effects estimated for time`\
 `#> Type of slope was dY/dX`
@@ -538,10 +538,10 @@ in inequality directly.
 `)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Parameter          | Mean Difference (CI) |     p`\
-`#> -------------------------------------------------`\
-`#> education: Group 1 |   4.74 (-0.05, 9.54) | 0.053`\
-`#> education: Group 2 |   2.88 (-1.74, 7.51) | 0.222`\
+`#> Parameter          | Mean Difference (95% CI) |     p`\
+`#> -----------------------------------------------------`\
+`#> education: Group 1 |       4.74 (-0.05, 9.54) | 0.053`\
+`#> education: Group 2 |       2.88 (-1.74, 7.51) | 0.222`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: time`\
@@ -578,9 +578,9 @@ perform a pairwise comparison of the slopes across groups:
 `)`\
 `#> Conditional Inequality Analysis`\
 `#> `\
-`#> Parameter         | Mean Difference (CI) |     p`\
-`#> ------------------------------------------------`\
-`#> Group 1 - Group 2 |   1.86 (-4.81, 8.52) | 0.585`\
+`#> Parameter         | Mean Difference (95% CI) |     p`\
+`#> ----------------------------------------------------`\
+`#> Group 1 - Group 2 |       1.86 (-4.81, 8.52) | 0.585`\
 `#> `\
 `#> Variable predicted: QoL`\
 `#> Predictors contrasted: time`\
