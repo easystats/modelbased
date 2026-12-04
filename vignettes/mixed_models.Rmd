@@ -188,7 +188,7 @@ Furthermore, the default approach of calculating predictions for a balanced data
 Use the default `backend = "marginaleffects"` with `estimate = "average"` or `estimate = "population"` when the target is an average over observed covariates and grouping levels. Choose `estimate = "average"` for predictions within the observed groups of the focal predictor. Choose `estimate = "population"` to average predictions after assigning each focal predictor level to all rows.
 
 ::: custom_note
-One exception for using `estimate = "average"` can be when continuous focal predictors are involved, see the [vignette on marginalization methods](https://easystats.github.io/modelbased/articles/technical_marginalization.html). Especially for **visualizations**, *conditional* predictions or `estimate = "population"` typically yield smoother curves for continuous focal predictors, whereas *marginal* predictions with `estimate = "average"` may introduce noisy visual artifacts.
+For plots over a continuous focal predictor, `estimate = "average"` can give an irregular curve because it averages a different set of observed rows at each predictor value. The `estimate = "typical"` option uses a balanced grid, and `estimate = "population"` reuses the same observed rows at each predictor value. Both options can yield smoother curves. See the [vignette on marginalization methods](https://easystats.github.io/modelbased/articles/technical_marginalization.html).
 :::
 
 ```{r echo=FALSE}
