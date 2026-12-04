@@ -123,4 +123,5 @@ Config/Needs/check: stan-dev/cmdstanr
 Config/Needs/website: easystats/easystatstemplate
 LazyData: true
 Config/roxygen2/version: 8.1.1
-Remotes: easystats/parameters
+Remotes: easystats/insight,
+    easystats/parameters
