@@ -5,9 +5,9 @@
     Output
       Marginal Contrasts
       
-      Level1 | Level2  | Difference |   SE |       95% CI |    z |     p
-      ------------------------------------------------------------------
-      tx     | control |       5.65 | 1.95 | [1.84, 9.47] | 2.91 | 0.004
+      Level1 | Level2  | Difference |   SE |        95% CI |    z |      p
+      --------------------------------------------------------------------
+      tx     | control |       9.23 | 1.90 | [5.50, 12.96] | 4.85 | < .001
       
       Variable predicted: QoL
       Predictors contrasted: treatment
@@ -23,11 +23,11 @@
     Output
       Marginal Contrasts
       
-      Level1 | Level2  | time | Difference |   SE |         95% CI |     z |      p
-      -----------------------------------------------------------------------------
-      tx     | control | pre  |      -1.40 | 2.26 | [-5.82,  3.03] | -0.62 |  0.535
-      tx     | control | post |       3.32 | 2.26 | [-1.10,  7.75] |  1.47 |  0.141
-      tx     | control | end  |      15.00 | 2.26 | [10.57, 19.42] |  6.64 | < .001
+      Level1 | Level2  | time | Difference |   SE |         95% CI |    z |      p
+      ----------------------------------------------------------------------------
+      tx     | control | pre  |       3.77 | 2.18 | [-0.50,  8.05] | 1.73 |  0.084
+      tx     | control | post |       8.82 | 2.18 | [ 4.56, 13.09] | 4.05 | < .001
+      tx     | control | end  |      15.12 | 2.18 | [10.85, 19.39] | 6.94 | < .001
       
       Variable predicted: QoL
       Predictors contrasted: treatment
@@ -43,14 +43,14 @@
     Output
       Marginal Contrasts
       
-      Level1 | Level2 | treatment | Difference |   SE |         95% CI |     z |      p
-      ---------------------------------------------------------------------------------
-      post   | pre    | control   |       1.85 | 1.22 | [-0.53,  4.23] |  1.52 |  0.128
-      end    | pre    | control   |       0.86 | 1.21 | [-1.51,  3.24] |  0.71 |  0.477
-      end    | post   | control   |      -0.99 | 1.22 | [-3.37,  1.39] | -0.81 |  0.417
-      post   | pre    | tx        |       6.57 | 1.57 | [ 3.50,  9.65] |  4.19 | < .001
-      end    | pre    | tx        |      17.26 | 1.57 | [14.18, 20.34] | 10.99 | < .001
-      end    | post   | tx        |      10.69 | 1.57 | [ 7.62, 13.76] |  6.82 | < .001
+      Level1 | Level2 | treatment | Difference |   SE |         95% CI |    z |      p
+      --------------------------------------------------------------------------------
+      post   | pre    | control   |       1.35 | 1.16 | [-0.93,  3.63] | 1.16 |  0.245
+      end    | pre    | control   |       2.37 | 1.16 | [ 0.09,  4.65] | 2.04 |  0.042
+      end    | post   | control   |       1.02 | 1.16 | [-1.26,  3.29] | 0.88 |  0.381
+      post   | pre    | tx        |       6.40 | 1.42 | [ 3.61,  9.19] | 4.49 | < .001
+      end    | pre    | tx        |      13.71 | 1.43 | [10.92, 16.51] | 9.61 | < .001
+      end    | post   | tx        |       7.31 | 1.43 | [ 4.52, 10.11] | 5.13 | < .001
       
       Variable predicted: QoL
       Predictors contrasted: time
