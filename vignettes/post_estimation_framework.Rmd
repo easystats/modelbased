@@ -670,4 +670,13 @@ The complete analytical workflow, the *modelisation approach*, thus requires two
 
 Ultimately, this workflow ensures that we do not stop at a confusing regression table, but instead translate our statistical models into clear, substantive quantities that directly answer our research questions [@arel-bundock_model_2026].
 
+---
+
+```{r, echo=FALSE, out.width = "680px", fig.align="center"}
+knitr::include_graphics("../man/figures/modelisation_cheat_sheet.jpg")
+```
+
+---
+
+
 # References
