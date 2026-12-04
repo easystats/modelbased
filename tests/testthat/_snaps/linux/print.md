@@ -412,84 +412,84 @@
 
     Code
       print(estimate_means(fit, c("c161sex", "c172code", "e16sex", "nur_pst",
-        "negc7d"), backend = "marginaleffects"), table_width = Inf)
+        "negc7d"), backend = "marginaleffects"), table_width = Inf, digits = 3)
     Output
       Conditional Predictions
       
-      c161sex | c172code                        | e16sex | nur_pst         | negc7d |  Mean |   SE |          95% CI | t(370)
-      -----------------------------------------------------------------------------------------------------------------------
-      Male    | low level of education          | male   | Care Level 1    | 0      |  8.00 | 2.28 | [  3.51, 12.49] |   3.51
-      Female  | low level of education          | male   | Care Level 1    | 0      | 10.00 | 1.02 | [  7.99, 12.01] |   9.80
-      Male    | intermediate level of education | male   | Care Level 1    | 0      |  8.00 | 2.28 | [  3.51, 12.49] |   3.51
-      Female  | intermediate level of education | male   | Care Level 1    | 0      |  9.13 | 0.59 | [  7.97, 10.29] |  15.50
-      Male    | high level of education         | male   | Care Level 1    | 0      |  9.00 | 2.28 | [  4.51, 13.49] |   3.94
-      Female  | high level of education         | male   | Care Level 1    | 0      | 10.00 | 2.28 | [  5.51, 14.49] |   4.38
-      Male    | low level of education          | female | Care Level 1    | 0      | 11.00 | 2.28 | [  6.51, 15.49] |   4.82
-      Female  | low level of education          | female | Care Level 1    | 0      |  8.89 | 0.76 | [  7.39, 10.38] |  11.69
-      Male    | intermediate level of education | female | Care Level 1    | 0      |  9.21 | 0.61 | [  8.02, 10.41] |  15.11
-      Female  | intermediate level of education | female | Care Level 1    | 0      |  9.47 | 0.40 | [  8.68, 10.26] |  23.48
-      Male    | high level of education         | female | Care Level 1    | 0      |  9.00 | 1.32 | [  6.41, 11.59] |   6.83
-      Female  | high level of education         | female | Care Level 1    | 0      |  8.71 | 0.86 | [  7.02, 10.41] |  10.11
-      Male    | low level of education          | male   | Care Level 2    | 0      |  9.00 | 2.28 | [  4.51, 13.49] |   3.94
-      Female  | low level of education          | male   | Care Level 2    | 0      |  9.50 | 0.93 | [  7.67, 11.33] |  10.20
-      Male    | intermediate level of education | male   | Care Level 2    | 0      |  8.75 | 1.14 | [  6.51, 10.99] |   7.67
-      Female  | intermediate level of education | male   | Care Level 2    | 0      |  9.30 | 0.72 | [  7.88, 10.72] |  12.89
-      Male    | high level of education         | male   | Care Level 2    | 0      | 10.00 | 2.28 | [  5.51, 14.49] |   4.38
-      Female  | high level of education         | male   | Care Level 2    | 0      |  9.00 | 1.14 | [  6.76, 11.24] |   7.89
-      Male    | low level of education          | female | Care Level 2    | 0      | 10.50 | 1.61 | [  7.33, 13.67] |   6.51
-      Female  | low level of education          | female | Care Level 2    | 0      |  9.17 | 0.93 | [  7.34, 11.00] |   9.84
-      Male    | intermediate level of education | female | Care Level 2    | 0      |  8.50 | 0.66 | [  7.20,  9.80] |  12.91
-      Female  | intermediate level of education | female | Care Level 2    | 0      |  9.30 | 0.42 | [  8.48, 10.12] |  22.33
-      Male    | high level of education         | female | Care Level 2    | 0      |  9.43 | 0.86 | [  7.73, 11.12] |  10.93
-      Female  | high level of education         | female | Care Level 2    | 0      |  8.00 | 1.61 | [  4.83, 11.17] |   4.96
-      Male    | low level of education          | male   | Care Level 3/3+ | 0      |  3.67 | 6.95 | [-10.00, 17.35] |   0.53
-      Female  | low level of education          | male   | Care Level 3/3+ | 0      |  9.67 | 1.32 | [  7.08, 12.26] |   7.34
-      Male    | intermediate level of education | male   | Care Level 3/3+ | 0      |  9.75 | 1.14 | [  7.51, 11.99] |   8.55
-      Female  | intermediate level of education | male   | Care Level 3/3+ | 0      |  9.50 | 1.14 | [  7.26, 11.74] |   8.33
-      Male    | high level of education         | male   | Care Level 3/3+ | 0      |  8.00 | 2.28 | [  3.51, 12.49] |   3.51
-      Female  | high level of education         | male   | Care Level 3/3+ | 0      | 11.00 | 2.28 | [  6.51, 15.49] |   4.82
-      Male    | low level of education          | female | Care Level 3/3+ | 0      |  8.50 | 1.61 | [  5.33, 11.67] |   5.27
-      Female  | low level of education          | female | Care Level 3/3+ | 0      |  8.67 | 1.32 | [  6.08, 11.26] |   6.58
-      Male    | intermediate level of education | female | Care Level 3/3+ | 0      |  9.13 | 0.81 | [  7.54, 10.71] |  11.31
-      Female  | intermediate level of education | female | Care Level 3/3+ | 0      |  9.78 | 0.76 | [  8.28, 11.27] |  12.86
-      Male    | high level of education         | female | Care Level 3/3+ | 0      |  9.00 | 2.28 | [  4.51, 13.49] |   3.94
-      Female  | high level of education         | female | Care Level 3/3+ | 0      |  9.00 | 1.32 | [  6.41, 11.59] |   6.83
-      Male    | low level of education          | male   | Care Level 1    | 1      | 12.00 | 2.28 | [  7.51, 16.49] |   5.26
-      Female  | low level of education          | male   | Care Level 1    | 1      | 16.43 | 0.86 | [ 14.73, 18.12] |  19.05
-      Male    | intermediate level of education | male   | Care Level 1    | 1      | 14.00 | 1.61 | [ 10.83, 17.17] |   8.68
-      Female  | intermediate level of education | male   | Care Level 1    | 1      | 13.57 | 0.86 | [ 11.88, 15.27] |  15.74
-      Male    | high level of education         | male   | Care Level 1    | 1      | 16.00 | 1.32 | [ 13.41, 18.59] |  12.15
-      Female  | high level of education         | male   | Care Level 1    | 1      | 27.92 | 5.08 | [ 17.93, 37.91] |   5.50
-      Male    | low level of education          | female | Care Level 1    | 1      | 17.00 | 1.32 | [ 14.41, 19.59] |  12.91
-      Female  | low level of education          | female | Care Level 1    | 1      | 15.00 | 0.86 | [ 13.30, 16.70] |  17.40
-      Male    | intermediate level of education | female | Care Level 1    | 1      | 12.80 | 1.02 | [ 10.79, 14.81] |  12.55
-      Female  | intermediate level of education | female | Care Level 1    | 1      | 13.77 | 0.49 | [ 12.82, 14.73] |  28.32
-      Male    | high level of education         | female | Care Level 1    | 1      | 14.33 | 1.32 | [ 11.74, 16.92] |  10.88
-      Female  | high level of education         | female | Care Level 1    | 1      | 14.82 | 0.69 | [ 13.47, 16.17] |  21.54
-      Male    | low level of education          | male   | Care Level 2    | 1      | 13.00 | 2.28 | [  8.51, 17.49] |   5.70
-      Female  | low level of education          | male   | Care Level 2    | 1      | 14.57 | 0.86 | [ 12.88, 16.27] |  16.90
-      Male    | intermediate level of education | male   | Care Level 2    | 1      | 17.75 | 1.14 | [ 15.51, 19.99] |  15.56
-      Female  | intermediate level of education | male   | Care Level 2    | 1      | 14.95 | 0.52 | [ 13.92, 15.98] |  28.56
-      Male    | high level of education         | male   | Care Level 2    | 1      |  3.80 | 8.72 | [-13.34, 20.94] |   0.44
-      Female  | high level of education         | male   | Care Level 2    | 1      | 15.80 | 1.02 | [ 13.79, 17.81] |  15.49
-      Male    | low level of education          | female | Care Level 2    | 1      | 17.00 | 1.61 | [ 13.83, 20.17] |  10.54
-      Female  | low level of education          | female | Care Level 2    | 1      | 13.17 | 0.93 | [ 11.34, 15.00] |  14.14
-      Male    | intermediate level of education | female | Care Level 2    | 1      | 16.50 | 0.93 | [ 14.67, 18.33] |  17.72
-      Female  | intermediate level of education | female | Care Level 2    | 1      | 14.61 | 0.48 | [ 13.67, 15.54] |  30.71
-      Male    | high level of education         | female | Care Level 2    | 1      | 15.33 | 1.32 | [ 12.74, 17.92] |  11.64
-      Female  | high level of education         | female | Care Level 2    | 1      | 15.50 | 0.61 | [ 14.30, 16.70] |  25.42
-      Male    | low level of education          | male   | Care Level 3/3+ | 1      |  1.78 | 7.99 | [-13.93, 17.48] |   0.22
-      Female  | low level of education          | male   | Care Level 3/3+ | 1      | 13.00 | 0.81 | [ 11.41, 14.59] |  16.12
-      Male    | intermediate level of education | male   | Care Level 3/3+ | 1      | 18.67 | 1.32 | [ 16.08, 21.26] |  14.17
-      Female  | intermediate level of education | male   | Care Level 3/3+ | 1      | 18.06 | 0.54 | [ 17.00, 19.11] |  33.58
-      Male    | high level of education         | male   | Care Level 3/3+ | 1      |  4.60 | 7.00 | [ -9.17, 18.38] |   0.66
-      Female  | high level of education         | male   | Care Level 3/3+ | 1      | 19.00 | 1.61 | [ 15.83, 22.17] |  11.78
-      Male    | low level of education          | female | Care Level 3/3+ | 1      | 19.00 | 2.28 | [ 14.51, 23.49] |   8.33
-      Female  | low level of education          | female | Care Level 3/3+ | 1      | 19.75 | 1.14 | [ 17.51, 21.99] |  17.31
-      Male    | intermediate level of education | female | Care Level 3/3+ | 1      | 15.40 | 1.02 | [ 13.39, 17.41] |  15.09
-      Female  | intermediate level of education | female | Care Level 3/3+ | 1      | 15.64 | 0.61 | [ 14.44, 16.84] |  25.65
-      Male    | high level of education         | female | Care Level 3/3+ | 1      | 14.33 | 1.32 | [ 11.74, 16.92] |  10.88
-      Female  | high level of education         | female | Care Level 3/3+ | 1      | 13.25 | 1.14 | [ 11.01, 15.49] |  11.62
+      c161sex | c172code                        | e16sex | nur_pst         | negc7d |   Mean |    SE |            95% CI | t(370)
+      ---------------------------------------------------------------------------------------------------------------------------
+      Male    | low level of education          | male   | Care Level 1    | 0      |  8.000 | 2.281 | [  3.514, 12.486] |  3.507
+      Female  | low level of education          | male   | Care Level 1    | 0      | 10.000 | 1.020 | [  7.994, 12.006] |  9.801
+      Male    | intermediate level of education | male   | Care Level 1    | 0      |  8.000 | 2.281 | [  3.514, 12.486] |  3.507
+      Female  | intermediate level of education | male   | Care Level 1    | 0      |  9.133 | 0.589 | [  7.975, 10.292] | 15.505
+      Male    | high level of education         | male   | Care Level 1    | 0      |  9.000 | 2.281 | [  4.514, 13.486] |  3.945
+      Female  | high level of education         | male   | Care Level 1    | 0      | 10.000 | 2.281 | [  5.514, 14.486] |  4.383
+      Male    | low level of education          | female | Care Level 1    | 0      | 11.000 | 2.281 | [  6.514, 15.486] |  4.821
+      Female  | low level of education          | female | Care Level 1    | 0      |  8.889 | 0.760 | [  7.393, 10.384] | 11.688
+      Male    | intermediate level of education | female | Care Level 1    | 0      |  9.214 | 0.610 | [  8.015, 10.413] | 15.112
+      Female  | intermediate level of education | female | Care Level 1    | 0      |  9.469 | 0.403 | [  8.676, 10.262] | 23.478
+      Male    | high level of education         | female | Care Level 1    | 0      |  9.000 | 1.317 | [  6.410, 11.590] |  6.833
+      Female  | high level of education         | female | Care Level 1    | 0      |  8.714 | 0.862 | [  7.019, 10.410] | 10.106
+      Male    | low level of education          | male   | Care Level 2    | 0      |  9.000 | 2.281 | [  4.514, 13.486] |  3.945
+      Female  | low level of education          | male   | Care Level 2    | 0      |  9.500 | 0.931 | [  7.668, 11.332] | 10.200
+      Male    | intermediate level of education | male   | Care Level 2    | 0      |  8.750 | 1.141 | [  6.507, 10.993] |  7.671
+      Female  | intermediate level of education | male   | Care Level 2    | 0      |  9.300 | 0.721 | [  7.881, 10.719] | 12.891
+      Male    | high level of education         | male   | Care Level 2    | 0      | 10.000 | 2.281 | [  5.514, 14.486] |  4.383
+      Female  | high level of education         | male   | Care Level 2    | 0      |  9.000 | 1.141 | [  6.757, 11.243] |  7.890
+      Male    | low level of education          | female | Care Level 2    | 0      | 10.500 | 1.613 | [  7.328, 13.672] |  6.509
+      Female  | low level of education          | female | Care Level 2    | 0      |  9.167 | 0.931 | [  7.335, 10.998] |  9.842
+      Male    | intermediate level of education | female | Care Level 2    | 0      |  8.500 | 0.659 | [  7.205,  9.795] | 12.906
+      Female  | intermediate level of education | female | Care Level 2    | 0      |  9.300 | 0.417 | [  8.481, 10.119] | 22.327
+      Male    | high level of education         | female | Care Level 2    | 0      |  9.429 | 0.862 | [  7.733, 11.124] | 10.934
+      Female  | high level of education         | female | Care Level 2    | 0      |  8.000 | 1.613 | [  4.828, 11.172] |  4.959
+      Male    | low level of education          | male   | Care Level 3/3+ | 0      |  3.675 | 6.953 | [ -9.997, 17.346] |  0.529
+      Female  | low level of education          | male   | Care Level 3/3+ | 0      |  9.667 | 1.317 | [  7.077, 12.257] |  7.339
+      Male    | intermediate level of education | male   | Care Level 3/3+ | 0      |  9.750 | 1.141 | [  7.507, 11.993] |  8.547
+      Female  | intermediate level of education | male   | Care Level 3/3+ | 0      |  9.500 | 1.141 | [  7.257, 11.743] |  8.328
+      Male    | high level of education         | male   | Care Level 3/3+ | 0      |  8.000 | 2.281 | [  3.514, 12.486] |  3.507
+      Female  | high level of education         | male   | Care Level 3/3+ | 0      | 11.000 | 2.281 | [  6.514, 15.486] |  4.821
+      Male    | low level of education          | female | Care Level 3/3+ | 0      |  8.500 | 1.613 | [  5.328, 11.672] |  5.269
+      Female  | low level of education          | female | Care Level 3/3+ | 0      |  8.667 | 1.317 | [  6.077, 11.257] |  6.580
+      Male    | intermediate level of education | female | Care Level 3/3+ | 0      |  9.125 | 0.807 | [  7.539, 10.711] | 11.313
+      Female  | intermediate level of education | female | Care Level 3/3+ | 0      |  9.778 | 0.760 | [  8.282, 11.273] | 12.857
+      Male    | high level of education         | female | Care Level 3/3+ | 0      |  9.000 | 2.281 | [  4.514, 13.486] |  3.945
+      Female  | high level of education         | female | Care Level 3/3+ | 0      |  9.000 | 1.317 | [  6.410, 11.590] |  6.833
+      Male    | low level of education          | male   | Care Level 1    | 1      | 12.000 | 2.281 | [  7.514, 16.486] |  5.260
+      Female  | low level of education          | male   | Care Level 1    | 1      | 16.429 | 0.862 | [ 14.733, 18.124] | 19.052
+      Male    | intermediate level of education | male   | Care Level 1    | 1      | 14.000 | 1.613 | [ 10.828, 17.172] |  8.678
+      Female  | intermediate level of education | male   | Care Level 1    | 1      | 13.571 | 0.862 | [ 11.876, 15.267] | 15.738
+      Male    | high level of education         | male   | Care Level 1    | 1      | 16.000 | 1.317 | [ 13.410, 18.590] | 12.147
+      Female  | high level of education         | male   | Care Level 1    | 1      | 27.921 | 5.079 | [ 17.934, 37.908] |  5.498
+      Male    | low level of education          | female | Care Level 1    | 1      | 17.000 | 1.317 | [ 14.410, 19.590] | 12.906
+      Female  | low level of education          | female | Care Level 1    | 1      | 15.000 | 0.862 | [ 13.304, 16.696] | 17.395
+      Male    | intermediate level of education | female | Care Level 1    | 1      | 12.800 | 1.020 | [ 10.794, 14.806] | 12.545
+      Female  | intermediate level of education | female | Care Level 1    | 1      | 13.773 | 0.486 | [ 12.816, 14.729] | 28.315
+      Male    | high level of education         | female | Care Level 1    | 1      | 14.333 | 1.317 | [ 11.743, 16.923] | 10.882
+      Female  | high level of education         | female | Care Level 1    | 1      | 14.818 | 0.688 | [ 13.466, 16.171] | 21.542
+      Male    | low level of education          | male   | Care Level 2    | 1      | 13.000 | 2.281 | [  8.514, 17.486] |  5.698
+      Female  | low level of education          | male   | Care Level 2    | 1      | 14.571 | 0.862 | [ 12.876, 16.267] | 16.898
+      Male    | intermediate level of education | male   | Care Level 2    | 1      | 17.750 | 1.141 | [ 15.507, 19.993] | 15.560
+      Female  | intermediate level of education | male   | Care Level 2    | 1      | 14.947 | 0.523 | [ 13.918, 15.977] | 28.558
+      Male    | high level of education         | male   | Care Level 2    | 1      |  3.800 | 8.717 | [-13.341, 20.941] |  0.436
+      Female  | high level of education         | male   | Care Level 2    | 1      | 15.800 | 1.020 | [ 13.794, 17.806] | 15.486
+      Male    | low level of education          | female | Care Level 2    | 1      | 17.000 | 1.613 | [ 13.828, 20.172] | 10.538
+      Female  | low level of education          | female | Care Level 2    | 1      | 13.167 | 0.931 | [ 11.335, 14.998] | 14.136
+      Male    | intermediate level of education | female | Care Level 2    | 1      | 16.500 | 0.931 | [ 14.668, 18.332] | 17.715
+      Female  | intermediate level of education | female | Care Level 2    | 1      | 14.609 | 0.476 | [ 13.673, 15.544] | 30.709
+      Male    | high level of education         | female | Care Level 2    | 1      | 15.333 | 1.317 | [ 12.743, 17.923] | 11.641
+      Female  | high level of education         | female | Care Level 2    | 1      | 15.500 | 0.610 | [ 14.301, 16.699] | 25.420
+      Male    | low level of education          | male   | Care Level 3/3+ | 1      |  1.778 | 7.988 | [-13.929, 17.485] |  0.223
+      Female  | low level of education          | male   | Care Level 3/3+ | 1      | 13.000 | 0.807 | [ 11.414, 14.586] | 16.117
+      Male    | intermediate level of education | male   | Care Level 3/3+ | 1      | 18.667 | 1.317 | [ 16.077, 21.257] | 14.171
+      Female  | intermediate level of education | male   | Care Level 3/3+ | 1      | 18.056 | 0.538 | [ 16.998, 19.113] | 33.576
+      Male    | high level of education         | male   | Care Level 3/3+ | 1      |  4.604 | 7.004 | [ -9.170, 18.377] |  0.657
+      Female  | high level of education         | male   | Care Level 3/3+ | 1      | 19.000 | 1.613 | [ 15.828, 22.172] | 11.778
+      Male    | low level of education          | female | Care Level 3/3+ | 1      | 19.000 | 2.281 | [ 14.514, 23.486] |  8.328
+      Female  | low level of education          | female | Care Level 3/3+ | 1      | 19.750 | 1.141 | [ 17.507, 21.993] | 17.314
+      Male    | intermediate level of education | female | Care Level 3/3+ | 1      | 15.400 | 1.020 | [ 13.394, 17.406] | 15.094
+      Female  | intermediate level of education | female | Care Level 3/3+ | 1      | 15.643 | 0.610 | [ 14.444, 16.842] | 25.655
+      Male    | high level of education         | female | Care Level 3/3+ | 1      | 14.333 | 1.317 | [ 11.743, 16.923] | 10.882
+      Female  | high level of education         | female | Care Level 3/3+ | 1      | 13.250 | 1.141 | [ 11.007, 15.493] | 11.615
       
       Variable predicted: neg_c_7
       Predictors modulated: c161sex, c172code, e16sex, nur_pst, negc7d
@@ -499,84 +499,85 @@
 
     Code
       print(estimate_means(fit, c("c161sex", "c172code", "e16sex", "nur_pst",
-        "negc7d"), backend = "marginaleffects"), full_labels = FALSE, table_width = Inf)
+        "negc7d"), backend = "marginaleffects"), full_labels = FALSE, table_width = Inf,
+      digits = 3)
     Output
       Conditional Predictions
       
-      c161sex | c172code                        | e16sex | nur_pst         | negc7d |  Mean |   SE |          95% CI | t(370)
-      -----------------------------------------------------------------------------------------------------------------------
-      Male    | low level of education          | male   | Care Level 1    | 0      |  8.00 | 2.28 | [  3.51, 12.49] |   3.51
-      Female  |                                 |        |                 |        | 10.00 | 1.02 | [  7.99, 12.01] |   9.80
-      Male    | intermediate level of education |        |                 |        |  8.00 | 2.28 | [  3.51, 12.49] |   3.51
-      Female  |                                 |        |                 |        |  9.13 | 0.59 | [  7.97, 10.29] |  15.50
-      Male    | high level of education         |        |                 |        |  9.00 | 2.28 | [  4.51, 13.49] |   3.94
-      Female  |                                 |        |                 |        | 10.00 | 2.28 | [  5.51, 14.49] |   4.38
-      Male    | low level of education          | female |                 |        | 11.00 | 2.28 | [  6.51, 15.49] |   4.82
-      Female  |                                 |        |                 |        |  8.89 | 0.76 | [  7.39, 10.38] |  11.69
-      Male    | intermediate level of education |        |                 |        |  9.21 | 0.61 | [  8.02, 10.41] |  15.11
-      Female  |                                 |        |                 |        |  9.47 | 0.40 | [  8.68, 10.26] |  23.48
-      Male    | high level of education         |        |                 |        |  9.00 | 1.32 | [  6.41, 11.59] |   6.83
-      Female  |                                 |        |                 |        |  8.71 | 0.86 | [  7.02, 10.41] |  10.11
-      Male    | low level of education          | male   | Care Level 2    |        |  9.00 | 2.28 | [  4.51, 13.49] |   3.94
-      Female  |                                 |        |                 |        |  9.50 | 0.93 | [  7.67, 11.33] |  10.20
-      Male    | intermediate level of education |        |                 |        |  8.75 | 1.14 | [  6.51, 10.99] |   7.67
-      Female  |                                 |        |                 |        |  9.30 | 0.72 | [  7.88, 10.72] |  12.89
-      Male    | high level of education         |        |                 |        | 10.00 | 2.28 | [  5.51, 14.49] |   4.38
-      Female  |                                 |        |                 |        |  9.00 | 1.14 | [  6.76, 11.24] |   7.89
-      Male    | low level of education          | female |                 |        | 10.50 | 1.61 | [  7.33, 13.67] |   6.51
-      Female  |                                 |        |                 |        |  9.17 | 0.93 | [  7.34, 11.00] |   9.84
-      Male    | intermediate level of education |        |                 |        |  8.50 | 0.66 | [  7.20,  9.80] |  12.91
-      Female  |                                 |        |                 |        |  9.30 | 0.42 | [  8.48, 10.12] |  22.33
-      Male    | high level of education         |        |                 |        |  9.43 | 0.86 | [  7.73, 11.12] |  10.93
-      Female  |                                 |        |                 |        |  8.00 | 1.61 | [  4.83, 11.17] |   4.96
-      Male    | low level of education          | male   | Care Level 3/3+ |        |  3.67 | 6.95 | [-10.00, 17.35] |   0.53
-      Female  |                                 |        |                 |        |  9.67 | 1.32 | [  7.08, 12.26] |   7.34
-      Male    | intermediate level of education |        |                 |        |  9.75 | 1.14 | [  7.51, 11.99] |   8.55
-      Female  |                                 |        |                 |        |  9.50 | 1.14 | [  7.26, 11.74] |   8.33
-      Male    | high level of education         |        |                 |        |  8.00 | 2.28 | [  3.51, 12.49] |   3.51
-      Female  |                                 |        |                 |        | 11.00 | 2.28 | [  6.51, 15.49] |   4.82
-      Male    | low level of education          | female |                 |        |  8.50 | 1.61 | [  5.33, 11.67] |   5.27
-      Female  |                                 |        |                 |        |  8.67 | 1.32 | [  6.08, 11.26] |   6.58
-      Male    | intermediate level of education |        |                 |        |  9.13 | 0.81 | [  7.54, 10.71] |  11.31
-      Female  |                                 |        |                 |        |  9.78 | 0.76 | [  8.28, 11.27] |  12.86
-      Male    | high level of education         |        |                 |        |  9.00 | 2.28 | [  4.51, 13.49] |   3.94
-      Female  |                                 |        |                 |        |  9.00 | 1.32 | [  6.41, 11.59] |   6.83
-      Male    | low level of education          | male   | Care Level 1    | 1      | 12.00 | 2.28 | [  7.51, 16.49] |   5.26
-      Female  |                                 |        |                 |        | 16.43 | 0.86 | [ 14.73, 18.12] |  19.05
-      Male    | intermediate level of education |        |                 |        | 14.00 | 1.61 | [ 10.83, 17.17] |   8.68
-      Female  |                                 |        |                 |        | 13.57 | 0.86 | [ 11.88, 15.27] |  15.74
-      Male    | high level of education         |        |                 |        | 16.00 | 1.32 | [ 13.41, 18.59] |  12.15
-      Female  |                                 |        |                 |        | 27.92 | 5.08 | [ 17.93, 37.91] |   5.50
-      Male    | low level of education          | female |                 |        | 17.00 | 1.32 | [ 14.41, 19.59] |  12.91
-      Female  |                                 |        |                 |        | 15.00 | 0.86 | [ 13.30, 16.70] |  17.40
-      Male    | intermediate level of education |        |                 |        | 12.80 | 1.02 | [ 10.79, 14.81] |  12.55
-      Female  |                                 |        |                 |        | 13.77 | 0.49 | [ 12.82, 14.73] |  28.32
-      Male    | high level of education         |        |                 |        | 14.33 | 1.32 | [ 11.74, 16.92] |  10.88
-      Female  |                                 |        |                 |        | 14.82 | 0.69 | [ 13.47, 16.17] |  21.54
-      Male    | low level of education          | male   | Care Level 2    |        | 13.00 | 2.28 | [  8.51, 17.49] |   5.70
-      Female  |                                 |        |                 |        | 14.57 | 0.86 | [ 12.88, 16.27] |  16.90
-      Male    | intermediate level of education |        |                 |        | 17.75 | 1.14 | [ 15.51, 19.99] |  15.56
-      Female  |                                 |        |                 |        | 14.95 | 0.52 | [ 13.92, 15.98] |  28.56
-      Male    | high level of education         |        |                 |        |  3.80 | 8.72 | [-13.34, 20.94] |   0.44
-      Female  |                                 |        |                 |        | 15.80 | 1.02 | [ 13.79, 17.81] |  15.49
-      Male    | low level of education          | female |                 |        | 17.00 | 1.61 | [ 13.83, 20.17] |  10.54
-      Female  |                                 |        |                 |        | 13.17 | 0.93 | [ 11.34, 15.00] |  14.14
-      Male    | intermediate level of education |        |                 |        | 16.50 | 0.93 | [ 14.67, 18.33] |  17.72
-      Female  |                                 |        |                 |        | 14.61 | 0.48 | [ 13.67, 15.54] |  30.71
-      Male    | high level of education         |        |                 |        | 15.33 | 1.32 | [ 12.74, 17.92] |  11.64
-      Female  |                                 |        |                 |        | 15.50 | 0.61 | [ 14.30, 16.70] |  25.42
-      Male    | low level of education          | male   | Care Level 3/3+ |        |  1.78 | 7.99 | [-13.93, 17.48] |   0.22
-      Female  |                                 |        |                 |        | 13.00 | 0.81 | [ 11.41, 14.59] |  16.12
-      Male    | intermediate level of education |        |                 |        | 18.67 | 1.32 | [ 16.08, 21.26] |  14.17
-      Female  |                                 |        |                 |        | 18.06 | 0.54 | [ 17.00, 19.11] |  33.58
-      Male    | high level of education         |        |                 |        |  4.60 | 7.00 | [ -9.17, 18.38] |   0.66
-      Female  |                                 |        |                 |        | 19.00 | 1.61 | [ 15.83, 22.17] |  11.78
-      Male    | low level of education          | female |                 |        | 19.00 | 2.28 | [ 14.51, 23.49] |   8.33
-      Female  |                                 |        |                 |        | 19.75 | 1.14 | [ 17.51, 21.99] |  17.31
-      Male    | intermediate level of education |        |                 |        | 15.40 | 1.02 | [ 13.39, 17.41] |  15.09
-      Female  |                                 |        |                 |        | 15.64 | 0.61 | [ 14.44, 16.84] |  25.65
-      Male    | high level of education         |        |                 |        | 14.33 | 1.32 | [ 11.74, 16.92] |  10.88
-      Female  |                                 |        |                 |        | 13.25 | 1.14 | [ 11.01, 15.49] |  11.62
+      c161sex | c172code                        | e16sex | nur_pst         | negc7d |   Mean |    SE |            95% CI | t(370)
+      ---------------------------------------------------------------------------------------------------------------------------
+      Male    | low level of education          | male   | Care Level 1    | 0      |  8.000 | 2.281 | [  3.514, 12.486] |  3.507
+      Female  |                                 |        |                 |        | 10.000 | 1.020 | [  7.994, 12.006] |  9.801
+      Male    | intermediate level of education |        |                 |        |  8.000 | 2.281 | [  3.514, 12.486] |  3.507
+      Female  |                                 |        |                 |        |  9.133 | 0.589 | [  7.975, 10.292] | 15.505
+      Male    | high level of education         |        |                 |        |  9.000 | 2.281 | [  4.514, 13.486] |  3.945
+      Female  |                                 |        |                 |        | 10.000 | 2.281 | [  5.514, 14.486] |  4.383
+      Male    | low level of education          | female |                 |        | 11.000 | 2.281 | [  6.514, 15.486] |  4.821
+      Female  |                                 |        |                 |        |  8.889 | 0.760 | [  7.393, 10.384] | 11.688
+      Male    | intermediate level of education |        |                 |        |  9.214 | 0.610 | [  8.015, 10.413] | 15.112
+      Female  |                                 |        |                 |        |  9.469 | 0.403 | [  8.676, 10.262] | 23.478
+      Male    | high level of education         |        |                 |        |  9.000 | 1.317 | [  6.410, 11.590] |  6.833
+      Female  |                                 |        |                 |        |  8.714 | 0.862 | [  7.019, 10.410] | 10.106
+      Male    | low level of education          | male   | Care Level 2    |        |  9.000 | 2.281 | [  4.514, 13.486] |  3.945
+      Female  |                                 |        |                 |        |  9.500 | 0.931 | [  7.668, 11.332] | 10.200
+      Male    | intermediate level of education |        |                 |        |  8.750 | 1.141 | [  6.507, 10.993] |  7.671
+      Female  |                                 |        |                 |        |  9.300 | 0.721 | [  7.881, 10.719] | 12.891
+      Male    | high level of education         |        |                 |        | 10.000 | 2.281 | [  5.514, 14.486] |  4.383
+      Female  |                                 |        |                 |        |  9.000 | 1.141 | [  6.757, 11.243] |  7.890
+      Male    | low level of education          | female |                 |        | 10.500 | 1.613 | [  7.328, 13.672] |  6.509
+      Female  |                                 |        |                 |        |  9.167 | 0.931 | [  7.335, 10.998] |  9.842
+      Male    | intermediate level of education |        |                 |        |  8.500 | 0.659 | [  7.205,  9.795] | 12.906
+      Female  |                                 |        |                 |        |  9.300 | 0.417 | [  8.481, 10.119] | 22.327
+      Male    | high level of education         |        |                 |        |  9.429 | 0.862 | [  7.733, 11.124] | 10.934
+      Female  |                                 |        |                 |        |  8.000 | 1.613 | [  4.828, 11.172] |  4.959
+      Male    | low level of education          | male   | Care Level 3/3+ |        |  3.675 | 6.953 | [ -9.997, 17.346] |  0.529
+      Female  |                                 |        |                 |        |  9.667 | 1.317 | [  7.077, 12.257] |  7.339
+      Male    | intermediate level of education |        |                 |        |  9.750 | 1.141 | [  7.507, 11.993] |  8.547
+      Female  |                                 |        |                 |        |  9.500 | 1.141 | [  7.257, 11.743] |  8.328
+      Male    | high level of education         |        |                 |        |  8.000 | 2.281 | [  3.514, 12.486] |  3.507
+      Female  |                                 |        |                 |        | 11.000 | 2.281 | [  6.514, 15.486] |  4.821
+      Male    | low level of education          | female |                 |        |  8.500 | 1.613 | [  5.328, 11.672] |  5.269
+      Female  |                                 |        |                 |        |  8.667 | 1.317 | [  6.077, 11.257] |  6.580
+      Male    | intermediate level of education |        |                 |        |  9.125 | 0.807 | [  7.539, 10.711] | 11.313
+      Female  |                                 |        |                 |        |  9.778 | 0.760 | [  8.282, 11.273] | 12.857
+      Male    | high level of education         |        |                 |        |  9.000 | 2.281 | [  4.514, 13.486] |  3.945
+      Female  |                                 |        |                 |        |  9.000 | 1.317 | [  6.410, 11.590] |  6.833
+      Male    | low level of education          | male   | Care Level 1    | 1      | 12.000 | 2.281 | [  7.514, 16.486] |  5.260
+      Female  |                                 |        |                 |        | 16.429 | 0.862 | [ 14.733, 18.124] | 19.052
+      Male    | intermediate level of education |        |                 |        | 14.000 | 1.613 | [ 10.828, 17.172] |  8.678
+      Female  |                                 |        |                 |        | 13.571 | 0.862 | [ 11.876, 15.267] | 15.738
+      Male    | high level of education         |        |                 |        | 16.000 | 1.317 | [ 13.410, 18.590] | 12.147
+      Female  |                                 |        |                 |        | 27.921 | 5.079 | [ 17.934, 37.908] |  5.498
+      Male    | low level of education          | female |                 |        | 17.000 | 1.317 | [ 14.410, 19.590] | 12.906
+      Female  |                                 |        |                 |        | 15.000 | 0.862 | [ 13.304, 16.696] | 17.395
+      Male    | intermediate level of education |        |                 |        | 12.800 | 1.020 | [ 10.794, 14.806] | 12.545
+      Female  |                                 |        |                 |        | 13.773 | 0.486 | [ 12.816, 14.729] | 28.315
+      Male    | high level of education         |        |                 |        | 14.333 | 1.317 | [ 11.743, 16.923] | 10.882
+      Female  |                                 |        |                 |        | 14.818 | 0.688 | [ 13.466, 16.171] | 21.542
+      Male    | low level of education          | male   | Care Level 2    |        | 13.000 | 2.281 | [  8.514, 17.486] |  5.698
+      Female  |                                 |        |                 |        | 14.571 | 0.862 | [ 12.876, 16.267] | 16.898
+      Male    | intermediate level of education |        |                 |        | 17.750 | 1.141 | [ 15.507, 19.993] | 15.560
+      Female  |                                 |        |                 |        | 14.947 | 0.523 | [ 13.918, 15.977] | 28.558
+      Male    | high level of education         |        |                 |        |  3.800 | 8.717 | [-13.341, 20.941] |  0.436
+      Female  |                                 |        |                 |        | 15.800 | 1.020 | [ 13.794, 17.806] | 15.486
+      Male    | low level of education          | female |                 |        | 17.000 | 1.613 | [ 13.828, 20.172] | 10.538
+      Female  |                                 |        |                 |        | 13.167 | 0.931 | [ 11.335, 14.998] | 14.136
+      Male    | intermediate level of education |        |                 |        | 16.500 | 0.931 | [ 14.668, 18.332] | 17.715
+      Female  |                                 |        |                 |        | 14.609 | 0.476 | [ 13.673, 15.544] | 30.709
+      Male    | high level of education         |        |                 |        | 15.333 | 1.317 | [ 12.743, 17.923] | 11.641
+      Female  |                                 |        |                 |        | 15.500 | 0.610 | [ 14.301, 16.699] | 25.420
+      Male    | low level of education          | male   | Care Level 3/3+ |        |  1.778 | 7.988 | [-13.929, 17.485] |  0.223
+      Female  |                                 |        |                 |        | 13.000 | 0.807 | [ 11.414, 14.586] | 16.117
+      Male    | intermediate level of education |        |                 |        | 18.667 | 1.317 | [ 16.077, 21.257] | 14.171
+      Female  |                                 |        |                 |        | 18.056 | 0.538 | [ 16.998, 19.113] | 33.576
+      Male    | high level of education         |        |                 |        |  4.604 | 7.004 | [ -9.170, 18.377] |  0.657
+      Female  |                                 |        |                 |        | 19.000 | 1.613 | [ 15.828, 22.172] | 11.778
+      Male    | low level of education          | female |                 |        | 19.000 | 2.281 | [ 14.514, 23.486] |  8.328
+      Female  |                                 |        |                 |        | 19.750 | 1.141 | [ 17.507, 21.993] | 17.314
+      Male    | intermediate level of education |        |                 |        | 15.400 | 1.020 | [ 13.394, 17.406] | 15.094
+      Female  |                                 |        |                 |        | 15.643 | 0.610 | [ 14.444, 16.842] | 25.655
+      Male    | high level of education         |        |                 |        | 14.333 | 1.317 | [ 11.743, 16.923] | 10.882
+      Female  |                                 |        |                 |        | 13.250 | 1.141 | [ 11.007, 15.493] | 11.615
       
       Variable predicted: neg_c_7
       Predictors modulated: c161sex, c172code, e16sex, nur_pst, negc7d

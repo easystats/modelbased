@@ -175,11 +175,13 @@ test_that("estimate_contrast, counterfactual, snapshots, Level-columns", {
   skip_if_not_installed("datawizard")
   data(qol_cancer, package = "parameters")
 
+  # this seed keeps every printed value at least 3e-4 away from a rounding
+  # boundary, so optimizer noise across platforms does not change the output
+  set.seed(36)
+
   # sort and group data by patient ID, then assign each patient either to
   # the treatment or control condition, with higher educated patients having
   # a higher chance belonging to the treatment group
-  set.seed(12345)
-
   d <- datawizard::data_arrange(qol_cancer, "ID")
   d <- datawizard::data_group(d, "ID")
   d <- datawizard::data_modify(

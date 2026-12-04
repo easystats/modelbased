@@ -129,6 +129,8 @@ test_that("estimate_means - full labels", {
     variant = snapshot_variant()
   )
 
+  # print with three digits: one cell mean is exactly 9.125, which rounds to
+  # 9.12 or 9.13 at two digits, depending on floating-point noise
   fit <- lm(neg_c_7 ~ c161sex * c172code * e16sex * nur_pst * negc7d, data = efc)
   expect_snapshot(
     print(
@@ -137,7 +139,8 @@ test_that("estimate_means - full labels", {
         c("c161sex", "c172code", "e16sex", "nur_pst", "negc7d"),
         backend = "marginaleffects"
       ),
-      table_width = Inf
+      table_width = Inf,
+      digits = 3
     ),
     variant = snapshot_variant()
   )
@@ -149,7 +152,8 @@ test_that("estimate_means - full labels", {
         backend = "marginaleffects"
       ),
       full_labels = FALSE,
-      table_width = Inf
+      table_width = Inf,
+      digits = 3
     ),
     variant = snapshot_variant()
   )
