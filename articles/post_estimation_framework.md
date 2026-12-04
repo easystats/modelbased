@@ -312,16 +312,21 @@ covariates.
   for every single unit of time passed, again, assuming *all other
   variables are held constant*.
 
-Conceptually, conditioning on covariates fixes all other predictors at
-specific values, which can amount to comparing very specific - or even
-non-existent - profiles in our sample, such as an unmarried, highly
-educated 67-year-old man and woman. Although raw coefficients and
-marginal contrasts frequently look very similar in simple linear models,
-relying on conditional coefficients becomes problematic as soon as
-interactions, non-linearities, or differential covariate distributions
-come into play. In such models, raw coefficients rarely match the
-population-average comparisons we are usually after (see the callout-box
-above, “The estimand - quantity and unit of interest”).
+Conditioning on covariates means holding all other variables at specific
+values, which can correspond to rare or hypothetical profiles, such as
+an unmarried, highly educated 67-year-old man and woman. In simple
+additive linear models, the raw regression coefficient for our **focal
+predictor** and its marginal contrast often yield nearly identical
+numbers. However, this equivalence does not extend to all parameters in
+the table: coefficients for control variables represent conditional
+*direct* effects rather than *total* effects (the so-called “Table 2
+fallacy”, Westreich and Greenland (2013)). Furthermore, once models
+include interactions, non-linearities, or complex adjustment sets,
+evaluating effects at fixed reference levels can diverge substantially
+from population-level averages. Depending on your research question, you
+may want to compare women and men in general rather than at fixed
+covariate values - see the callout-box above, “The estimand - quantity
+and unit of interest”.
 
 ------------------------------------------------------------------------
 
