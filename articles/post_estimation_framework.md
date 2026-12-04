@@ -291,12 +291,12 @@ individuals who are **identical** regarding these characteristics.
 Regression Coefficients from Linear Mixed Model (only fixed effects
 shown) {.table}
 
-#### The Interpretation Trap
+#### Navigating Conditional Interpretations
 
-The “interpretation trap” occurs when researchers forget that regression
-coefficients must be interpreted conditionally - meaning they only
-compare individuals who share **the exact same** characteristics across
-all other variables.
+A common challenge when reading regression tables is keeping in mind
+that coefficients represent conditional comparisons - meaning they
+compare individuals who share the exact same values across all other
+covariates.
 
 - **Categorical Predictors:** Estimates are interpreted relative to a
   baseline reference category. For instance, the coefficient for
@@ -312,14 +312,16 @@ all other variables.
   for every single unit of time passed, again, assuming *all other
   variables are held constant*.
 
-Conditioning on covariates means we *might* end up comparing individuals
-who do not exist in our sample - such as an unmarried, highly educated
-67-year-old man and woman. While this *can* be a meaningful comparison,
-it often is not, which is why regression coefficients rarely answer our
-research questions directly. After all, do we want to compare
-67-year-old, highly educated, unmarried women and men - or women and men
-in general? See the callout-box above, “The estimand - quantity and unit
-of interest”.
+Conceptually, conditioning on covariates fixes all other predictors at
+specific values, which can amount to comparing very specific - or even
+non-existent - profiles in our sample, such as an unmarried, highly
+educated 67-year-old man and woman. Although raw coefficients and
+marginal contrasts frequently look very similar in simple linear models,
+relying on conditional coefficients becomes problematic as soon as
+interactions, non-linearities, or differential covariate distributions
+come into play. In such models, raw coefficients rarely match the
+population-average comparisons we are usually after (see the callout-box
+above, “The estimand - quantity and unit of interest”).
 
 ------------------------------------------------------------------------
 

@@ -522,12 +522,12 @@ effects shown)</caption>
 </tbody>
 </table>
 <div class="section level4">
-<h4 id="the-interpretation-trap">The Interpretation Trap<a class="anchor" aria-label="anchor" href="#the-interpretation-trap"></a>
+<h4 id="navigating-conditional-interpretations">Navigating Conditional Interpretations<a class="anchor" aria-label="anchor" href="#navigating-conditional-interpretations"></a>
 </h4>
-<p>The “interpretation trap” occurs when researchers forget that
-regression coefficients must be interpreted conditionally - meaning they
-only compare individuals who share <strong>the exact same</strong>
-characteristics across all other variables.</p>
+<p>A common challenge when reading regression tables is keeping in mind
+that coefficients represent conditional comparisons - meaning they
+compare individuals who share the exact same values across all other
+covariates.</p>
 <ul>
 <li><p><strong>Categorical Predictors:</strong> Estimates are
 interpreted relative to a baseline reference category. For instance, the
@@ -544,14 +544,16 @@ decrease in PHQ-15 scores for every single unit of time passed, again,
 assuming <em>all other variables are held constant</em>.</p></li>
 </ul>
 <div class="custom_note">
-<p>Conditioning on covariates means we <em>might</em> end up comparing
-individuals who do not exist in our sample - such as an unmarried,
-highly educated 67-year-old man and woman. While this <em>can</em> be a
-meaningful comparison, it often is not, which is why regression
-coefficients rarely answer our research questions directly. After all,
-do we want to compare 67-year-old, highly educated, unmarried women and
-men - or women and men in general? See the callout-box above, “The
-estimand - quantity and unit of interest”.</p>
+<p>Conceptually, conditioning on covariates fixes all other predictors
+at specific values, which can amount to comparing very specific - or
+even non-existent - profiles in our sample, such as an unmarried, highly
+educated 67-year-old man and woman. Although raw coefficients and
+marginal contrasts frequently look very similar in simple linear models,
+relying on conditional coefficients becomes problematic as soon as
+interactions, non-linearities, or differential covariate distributions
+come into play. In such models, raw coefficients rarely match the
+population-average comparisons we are usually after (see the callout-box
+above, “The estimand - quantity and unit of interest”).</p>
 </div>
 <hr>
 <div class="figure" style="text-align: center">
