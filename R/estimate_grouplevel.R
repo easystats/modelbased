@@ -19,8 +19,9 @@
 #'   vs. *absolute* coefficient values.
 #'   - If `"total"`, it will return the sum of the random effect and its
 #'   corresponding fixed effects, which internally relies on the `coef()` method
-#'   (see `?coef.merMod`). Note that `type = "total"` yet does not return
-#'   uncertainty indices (such as SE and CI) for models from *lme4* or
+#'   (see `?coef.merMod`). The result includes only coefficients that have a
+#'   random effect in their group and model component. `type = "total"` does not
+#'   return uncertainty indices (such as SE and CI) for models from *lme4* or
 #'   *glmmTMB*, as the necessary information to compute them is not yet
 #'   available. However, for Bayesian models, it is possible to compute them.
 #'   - If `"marginal"` (experimental), it returns marginal group-level
@@ -229,6 +230,20 @@ estimate_grouplevel.brmsfit <- function(
     diagnostic = diagnostic,
     ...
   )
+
+  if (type == "total") {
+    # brms::coef() repeats fixed-only coefficients for each grouping factor.
+    random_terms <- lapply(brms::ranef(model, summary = FALSE), function(x) dimnames(x)[[3L]])
+    component <- ifelse(params$Component == "zero_inflated", "zi", params$Component)
+    model_terms <- ifelse(component == "conditional", params$Parameter, paste0(component, "_", params$Parameter))
+    group_rows <- split(seq_len(nrow(params)), params$Group)
+    keep <- rep(FALSE, nrow(params))
+    for (group in names(group_rows)) {
+      rows <- group_rows[[group]]
+      keep[rows] <- model_terms[rows] %in% random_terms[[group]]
+    }
+    params <- params[keep, , drop = FALSE]
+  }
 
   # get cleaned parameter names with additional information
   clean_parameters <- attributes(params)$clean_parameters

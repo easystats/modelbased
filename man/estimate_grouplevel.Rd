@@ -44,8 +44,9 @@ but are simply expressed on a different scale: \emph{relative} to the fixed effe
 vs. \emph{absolute} coefficient values.
 \item If \code{"total"}, it will return the sum of the random effect and its
 corresponding fixed effects, which internally relies on the \code{coef()} method
-(see \code{?coef.merMod}). Note that \code{type = "total"} yet does not return
-uncertainty indices (such as SE and CI) for models from \emph{lme4} or
+(see \code{?coef.merMod}). The result includes only coefficients that have a
+random effect in their group and model component. \code{type = "total"} does not
+return uncertainty indices (such as SE and CI) for models from \emph{lme4} or
 \emph{glmmTMB}, as the necessary information to compute them is not yet
 available. However, for Bayesian models, it is possible to compute them.
 \item If \code{"marginal"} (experimental), it returns marginal group-level
