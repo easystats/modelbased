@@ -161,6 +161,49 @@ test_that("estimate_grouplevel - Bayesian, brms", {
   )
 })
 
+test_that("estimate_grouplevel total excludes fixed-only brms components", {
+  skip_on_cran()
+  skip_if_not_installed("curl")
+  skip_if_offline()
+  skip_if_not_installed("httr2")
+  skip_if_not_installed("brms")
+
+  m <- insight::download_model("brms_chocomini_1")
+  skip_if(is.null(m))
+
+  random <- estimate_grouplevel(m)
+  total <- estimate_grouplevel(m, type = "total")
+  columns <- c("Component", "Group", "Level", "Parameter")
+  expect_identical(nrow(total), 60L)
+  expect_identical(as.list(total[columns]), as.list(random[columns]))
+
+  reference <- parameters::model_parameters(m, effects = "total", dispersion = TRUE)
+  expect_identical(total$Median, reference$Median[reference$Component != "phi"])
+})
+
+test_that("estimate_grouplevel total keeps only each brms group's random terms", {
+  skip_on_cran()
+  skip_if_not_installed("curl")
+  skip_if_offline()
+  skip_if_not_installed("httr2")
+  skip_if_not_installed("brms")
+
+  m <- insight::download_model("brms_mixed_1")
+  skip_if(is.null(m))
+
+  total <- estimate_grouplevel(m, type = "total")
+  expect_identical(unique(total$Parameter[total$Group == "cyl"]), "Intercept")
+  expect_setequal(unique(total$Parameter[total$Group == "gear"]), c("Intercept", "wt"))
+
+  m <- insight::download_model("brms_zi_4")
+  skip_if(is.null(m))
+
+  total <- estimate_grouplevel(m, type = "total")
+  zi <- total[total$Component %in% c("zi", "zero_inflated"), ]
+  expect_identical(unique(zi$Group), "ID")
+  expect_setequal(unique(zi$Parameter), c("Intercept", "zg", "nofish1"))
+})
+
 test_that("estimate_grouplevel - Bayesian, rstanarm", {
   skip_on_cran()
   skip_if_not_installed("curl")
