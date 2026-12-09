@@ -11,6 +11,9 @@
 
 ## Bug fixes
 
+* `estimate_grouplevel(type = "total")` now excludes brms coefficients without
+  a random effect in the corresponding group and model component.
+
 * `estimate_means()`, `estimate_contrasts()` and `estimate_slopes()` with
   `backend = "emmeans"` now return the probabilities of each response category
   for `nnet::multinom()` models. Before, the results were wrong: emmeans
