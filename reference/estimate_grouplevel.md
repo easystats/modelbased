@@ -64,10 +64,12 @@ reshape_grouplevel(x, indices = "all", group = NULL, ...)
     corresponding fixed effects, which internally relies on the
     [`coef()`](https://rdrr.io/r/stats/coef.html) method (see
     [`?coef.merMod`](https://rdrr.io/pkg/lme4/man/merMod-class.html)).
-    Note that `type = "total"` yet does not return uncertainty indices
-    (such as SE and CI) for models from *lme4* or *glmmTMB*, as the
-    necessary information to compute them is not yet available. However,
-    for Bayesian models, it is possible to compute them.
+    The result includes only coefficients that have a random effect in
+    their group and model component. `type = "total"` does not return
+    uncertainty indices (such as SE and CI) for models from *lme4* or
+    *glmmTMB*, as the necessary information to compute them is not yet
+    available. However, for Bayesian models, it is possible to compute
+    them.
 
   - If `"marginal"` (experimental), it returns marginal group-level
     estimates. The random intercepts are computed using marginal means

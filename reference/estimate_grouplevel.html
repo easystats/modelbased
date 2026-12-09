@@ -13,7 +13,7 @@ which can be useful to add the random effects to the original data."><meta prope
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.12</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -161,8 +161,9 @@ but are simply expressed on a different scale: <em>relative</em> to the fixed ef
 vs. <em>absolute</em> coefficient values.</p></li>
 <li><p>If <code>"total"</code>, it will return the sum of the random effect and its
 corresponding fixed effects, which internally relies on the <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> method
-(see <code><a href="https://rdrr.io/pkg/lme4/man/merMod-class.html" class="external-link">?coef.merMod</a></code>). Note that <code>type = "total"</code> yet does not return
-uncertainty indices (such as SE and CI) for models from <em>lme4</em> or
+(see <code><a href="https://rdrr.io/pkg/lme4/man/merMod-class.html" class="external-link">?coef.merMod</a></code>). The result includes only coefficients that have a
+random effect in their group and model component. <code>type = "total"</code> does not
+return uncertainty indices (such as SE and CI) for models from <em>lme4</em> or
 <em>glmmTMB</em>, as the necessary information to compute them is not yet
 available. However, for Bayesian models, it is possible to compute them.</p></li>
 <li><p>If <code>"marginal"</code> (experimental), it returns marginal group-level
