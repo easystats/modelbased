@@ -233,7 +233,7 @@ estimate_grouplevel.brmsfit <- function(
 
   if (type == "total") {
     # brms::coef() repeats fixed-only coefficients for each grouping factor.
-    random_terms <- lapply(brms::ranef(model, summary = FALSE), function(x) dimnames(x)[[3L]])
+    random_terms <- lapply(brms::ranef(model), function(x) dimnames(x)[[3L]])
     component <- ifelse(params$Component == "zero_inflated", "zi", params$Component)
     model_terms <- ifelse(component == "conditional", params$Parameter, paste0(component, "_", params$Parameter))
     group_rows <- split(seq_len(nrow(params)), params$Group)
