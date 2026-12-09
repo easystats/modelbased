@@ -13,51 +13,48 @@ depending on the approach taken.
 
 One crucial distinction is between **conditional** and **marginal**
 predictions (or effects). Conditional predictions are specific to a
-particular level of the random effect (e.g., the predicted outcome for a
-specific individual in a study). Marginal predictions, on the other
-hand, average over the random effects, providing an overall estimate of
-the effect in the population. This is a crucial difference, as the
-marginal effect is often the quantity of interest when we want to
-generalize to the population (Heiss 2022).
+typical or particular cluster level (where random effects are set to
+zero or fixed at a specific group). Marginal predictions, on the other
+hand, average over the random effects, providing an overall estimate
+across clusters in the population (Heiss 2022).
 
-Based on the definitions from Heiss (2022), we can say that the
-conditional vs. marginal distinction applies to any sort of hierarchical
-structure (*clusters*) in multilevel models:
+In mixed models, two distinct choices determine an estimated mean:
 
-- **Conditional effect** = the effect of a variable in an *average
-  cluster* (i.e., group-specific, subject-specific or cluster-specific
-  effect, or an average or a typical cluster, `re.form = NA`)
-- **Marginal effect** = effect of a variable *across clusters on
-  average* (i.e., global/population-level effect, or clusters on
-  average, `re.form = NULL`)
+1.  **Which random effects enter each prediction** (controlled via
+    `re.form` for frequentist models or `re_formula` for Bayesian
+    models).
+2.  **Which predictions to average over** across covariates and
+    observations (controlled via `estimate`).
 
-For `backend = "marginaleffects"`, the `re.form` argument is set to
-`NULL` for mixed models by default, to calculate *marginal predictions*.
-You can use for instance `re.form = NA` in your
+With `backend = "marginaleffects"`,
 [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md)
-call to change the default value (`NA` will produce *conditional
-predictions*).
+includes the fitted random effects for each group represented in the
+prediction data by default (`re.form = NULL`), producing *marginal*
+(cluster-averaged) predictions. Use `re.form = NA` to set the random
+effects to zero for each prediction, yielding *conditional*
+(typical-cluster) predictions. Note that terminology differs across
+packages: the [glmmTMB
+documentation](https://glmmtmb.github.io/glmmTMB/reference/predict.glmmTMB.html),
+for example, calls predictions with zero random effects
+*population-level* predictions.
 
-As outlined in the [vignette on marginalization
-methods](https://easystats.github.io/modelbased/articles/technical_marginalization.html),
-marginalization in mixed models involves two distinct dimensions:
-marginalizing across *random effects (clusters)* and marginalizing
-across *covariates (observations)*.
+The `estimate` argument determines the prediction data and how non-focal
+covariates are handled:
 
-We can produce *marginal predictions* regarding the higher-level units
-(random effects) *conditioned on* a “typical” observation based on a
-balanced data grid, or generate predictions that are *fully
-marginalized* across both clusters and observations.
+- `"typical"` (default): uses a balanced reference grid representing all
+  combinations of focal predictor levels.
+- `"average"`: averages predictions over the observed rows within each
+  level of the focal predictor.
+- `"population"`: assigns each focal predictor level to every observed
+  row and averages the resulting predictions for that level.
 
-The default (`estimate = "typical"`) calculates predictions for a
-balanced data grid representing all combinations of focal predictor
-levels (specified in `by`), which is particularly useful for comparing
-groups. Setting `estimate = "average"` or `estimate = "population"` is
-useful when you want to calculate the average expected outcome across
-the actual observations from the sample at hand.
-
-Note that for *linear* mixed models, `re.form = NA` will only have an
-effect when `estimate = "average"` or `estimate = "population"`.
+With a nonlinear link function (e.g., in GLMMs), averaging
+response-scale predictions that include fitted random effects
+(`re.form = NULL`) can yield substantially different means from
+predicting with the random effects set to zero (`re.form = NA`). See the
+[vignette on marginalization
+methods](https://easystats.github.io/modelbased/articles/technical_marginalization.html)
+for details on these grids.
 
 ### Linear mixed models
 
@@ -69,8 +66,8 @@ This section demonstrates the calculation of estimated marginal means
 
 In this example, we fit a linear mixed model predicting `Reaction` based
 on `Days`, with random intercepts and slopes for `Subject`. Because the
-data is balanced and we have a linear model, results are identical for
-all marginalization methods.
+data is balanced and we have a linear model, point estimates are
+identical across all marginalization methods.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`modelbased`](https://easystats.github.io/modelbased/)`)`\
@@ -101,7 +98,7 @@ all marginalization methods.
 `#> Standard errors and confidence intervals are based on the delta method.`\
 \
 `` # `estimate = "typical"`, `re.form = NA`: a "typical" observation ``\
-`` # for a "typical" (average) cluster - `re.form = NA` has no effect here ``\
+`` # for a "typical" (average) cluster - `re.form = NA` gives the same means here ``\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"Days"``, re.form ``=`` ``NA``)`\
 `#> Conditional Predictions`\
 `#> `\
@@ -152,11 +149,10 @@ in linear mixed models. We’ll use the `penguins` dataset, which has
 imbalanced groups that we use as higher-level unit, as well as
 imbalanced predictors.
 
-Since `estimate = "typical"` creates a balanced data grid, *including*
-the levels of the random effects, we get a “typical” observation
-marginalized over a *balanced* grid of random effects levels. In this
-case, setting `re.form = NA` has no effect when we have *linear* mixed
-models.
+Here, `estimate = "typical"` averages predictions over a balanced grid
+that includes each species. The estimated random effects average to zero
+on this grid, which gives the same means as setting `re.form = NA` for
+this model.
 
 \
 [`data`](https://rdrr.io/r/utils/data.html)`(``penguins``)`\
@@ -345,43 +341,73 @@ This highlights that in GLMMs, the choice between marginal and
 conditional predictions significantly impacts the estimated means and,
 consequently, the interpretation of the model’s results.
 
+### Bayesian mixed models (`brms`)
+
+For **brms** models, the same choices regarding random effects are
+available through `re_formula` (instead of `re.form`). When comparing
+**modelbased** output to
+[`brms::conditional_effects()`](https://paulbuerkner.com/brms/reference/conditional_effects.brmsfit.html),
+note that `conditional_effects()` evaluates predictions at covariate
+values given by `conditions` (and sets `re_formula = NA` by default).
+With `re_formula = NULL`, you can specify group levels in `conditions`
+to obtain predictions for those specific groups. To compare those
+predictions with an estimated mean from
+[`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md),
+check which covariate values and group levels each function uses and how
+it averages predictions.
+
+For a Bayesian estimated mean, the credible interval summarizes
+uncertainty about the average prediction. Averaging group-specific
+predictions within each posterior draw (`re_formula = NULL`) captures
+uncertainty about the observed sample clusters and can therefore produce
+a narrower interval than predicting with the random effects set to zero
+(`re_formula = NA`). To include variation across unobserved groups in a
+prediction for a new cluster, use
+[`brms::posterior_epred()`](https://mc-stan.org/rstantools/reference/posterior_epred.html)
+(or pass the corresponding arguments through
+[`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md))
+with a new group level in `newdata`, `allow_new_levels = TRUE`, and
+`sample_new_levels = "uncertainty"`. See the [brms prediction
+documentation](https://paulbuerkner.com/brms/reference/prepare_predictions.html)
+for other ways to sample new group effects.
+
 ### Conclusion
 
 This vignette has demonstrated the nuances of calculating estimated
 marginal means (EMMs) in mixed models, highlighting the critical
 distinction between conditional and marginal predictions. While
-conditional predictions focus on specific levels of random effects,
-marginal predictions average over them, providing a population-level
-perspective. We’ve seen that in linear mixed models with balanced data,
-these two approaches often yield similar results. However, in
-generalized linear mixed models (GLMMs), the differences between
-conditional and marginal predictions can be substantial.
+conditional predictions focus on typical or specific levels of random
+effects, marginal predictions average over them, providing a
+population-level perspective. We’ve seen that in linear mixed models
+with balanced data, these approaches yield identical point estimates.
+However, in generalized linear mixed models (GLMMs), the differences
+between conditional and marginal predictions can be substantial.
 
 Furthermore, the default approach of calculating predictions for a
-balanced data grid, while useful for comparing groups, does not
-necessarily reflect the actual distribution of observations in the
-sample. For imbalanced data, this can yield significantly different
-results even in linear mixed models in comparison to average predictions
-(using `estimate = "average"`).
+balanced data grid (`estimate = "typical"`), while useful for comparing
+groups, does not necessarily reflect the actual distribution of
+observations in the sample. For imbalanced data, this can yield
+noticeably different results even in linear mixed models compared to
+sample-averaged predictions.
 
-**Therefore, we recommend combining marginal predictions (using the
-default `backend = "marginaleffects"`) with averaging across all
-observations (by setting `estimate = "average"` or
-`estimate = "population"`) when working with mixed models.** This
-approach effectively incorporates the variation inherent in the random
-effects (higher-level units) and provides EMMs that more accurately
-reflect the overall patterns observed within the actual sample data. By
-averaging over the observed data, we obtain a more robust and
-representative estimate of the population-level effects, making it a
-preferred strategy for interpreting mixed model results.
+Use the default `backend = "marginaleffects"` with
+`estimate = "average"` or `estimate = "population"` when your target
+estimand is an average over observed covariates and grouping levels:
 
-One exception for using `estimate = "average"` can be when continuous
-focal predictors are involved, see the [vignette on marginalization
-methods](https://easystats.github.io/modelbased/articles/technical_marginalization.html).
-Especially for **visualizations**, *conditional* predictions or
-`estimate = "population"` typically yield smoother curves for continuous
-focal predictors, whereas *marginal* predictions with
-`estimate = "average"` may introduce noisy visual artifacts.
+- Choose `estimate = "average"` for predictions averaged within the
+  observed groups of the focal predictor.
+- Choose `estimate = "population"` to average predictions after
+  assigning each focal predictor level to all rows (G-computation).
+
+For plots over a continuous focal predictor, `estimate = "average"` can
+produce an irregular curve because it averages a different set of
+observed rows at each predictor value. By contrast,
+`estimate = "typical"` uses a balanced grid, and
+`estimate = "population"` reuses the same observed rows at each
+predictor value—both options typically yield smoother curves. See the
+[vignette on marginalization
+methods](https://easystats.github.io/modelbased/articles/technical_marginalization.html)
+for details.
 
 ## References
 
