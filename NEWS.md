@@ -15,6 +15,12 @@
 
 ## Bug fixes
 
+* `bias_correction = TRUE` no longer changes the estimates of models without
+  random effects, such as a Poisson `glm()`, where the back-transformed link-scale
+  estimate is already the mean. A message says that the correction applies to
+  mixed models. A user-supplied `sigma` or `residual_variance` is still used
+  (#421).
+
 * `estimate_grouplevel(type = "total")` now excludes brms coefficients without
   a random effect in the corresponding group and model component.
 

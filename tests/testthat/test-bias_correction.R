@@ -26,3 +26,59 @@ test_that("estimate_means bias_correction", {
   out2 <- as.data.frame(emmeans::emmeans(m1, "var_binom", bias.adj = TRUE, type = "response", sigma = 2.5))
   expect_equal(out$Probability, out2$prob, tolerance = 1e-2)
 })
+
+test_that("bias_correction has no effect without random effects", {
+  d <- mtcars
+  d$count <- rep(c(0, 0, 0, 0, 1, 2, 4), length.out = nrow(d))
+  d$cyl <- factor(d$cyl)
+  d$y <- rep(c(0, 1, 1, 0, 1), length.out = nrow(d))
+
+  for (m in list(
+    glm(count ~ cyl, family = poisson(), data = d),
+    glm(y ~ cyl, family = binomial(), data = d)
+  )) {
+    ref <- as.data.frame(estimate_means(m, by = "cyl", predict = "inverse_link"))
+    expect_message(
+      bc <- as.data.frame(estimate_means(m, by = "cyl", bias_correction = TRUE)),
+      "only applies to mixed models"
+    )
+    expect_equal(bc[[2]], ref[[2]], tolerance = 1e-8)
+    expect_equal(bc$CI_low, ref$CI_low, tolerance = 1e-8)
+    expect_equal(bc$CI_high, ref$CI_high, tolerance = 1e-8)
+
+    # a user-supplied sigma is still used
+    user <- as.data.frame(estimate_means(
+      m,
+      by = "cyl",
+      bias_correction = TRUE,
+      sigma = 1
+    ))
+    expect_false(isTRUE(all.equal(user[[2]], ref[[2]])))
+  }
+})
+
+test_that("bias_correction has no effect on identity links", {
+  d <- mtcars
+  d$cyl <- factor(d$cyl)
+  m <- lm(log(mpg) ~ cyl, data = d)
+  ref <- as.data.frame(estimate_means(m, by = "cyl"))
+  bc <- as.data.frame(estimate_means(
+    m,
+    by = "cyl",
+    bias_correction = TRUE,
+    sigma = 1
+  ))
+  expect_equal(bc[[2]], ref[[2]], tolerance = 1e-8)
+})
+
+test_that("bias_correction moves the means of a Poisson mixed model", {
+  d <- mtcars
+  d$count <- rep(c(0, 0, 0, 0, 1, 2, 4), length.out = nrow(d))
+  d$cyl <- factor(d$cyl)
+  m <- suppressMessages(suppressWarnings(
+    lme4::glmer(count ~ cyl + (1 | gear), family = poisson(), data = d)
+  ))
+  ref <- as.data.frame(estimate_means(m, by = "cyl", predict = "inverse_link"))
+  bc <- as.data.frame(estimate_means(m, by = "cyl", bias_correction = TRUE))
+  expect_true(all(bc[[2]] > ref[[2]]))
+})

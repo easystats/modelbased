@@ -82,8 +82,20 @@
   if (is.null(model)) {
     return(NULL)
   }
-  # extract residual variance, if not provided
+  # extract residual variance, if not provided. Without random effects, the
+  # link function only relates the linear predictor to the mean, so the
+  # back-transformed prediction is already the mean and needs no correction.
+  # A user-provided `sigma` or `residual_variance` is always used.
   if (is.null(residual_variance)) {
+    if (!insight::is_mixed_model(model)) {
+      if (verbose) {
+        insight::format_alert(
+          "Bias correction only applies to mixed models. No bias adjustment carried out.",
+          "To apply it anyway, set `sigma` or `residual_variance`."
+        )
+      }
+      return(NULL)
+    }
     residual_variance <- .get_residual_variance(model, ...) # returns sigma^2
   }
   # we need residual variance
@@ -122,13 +134,5 @@
 
 
 .get_residual_variance <- function(x, tolerance = 1e-10, ...) {
-  if (insight::is_mixed_model(x)) {
-    out <- .safe(insight::get_variance_residual(x, tolerance = tolerance))
-  } else {
-    out <- .safe(insight::get_sigma(x, ci = NULL, no_recursion = TRUE, verbose = FALSE)^2, 0)
-    if (!length(out)) {
-      out <- 0
-    }
-  }
-  out
+  .safe(insight::get_variance_residual(x, tolerance = tolerance))
 }

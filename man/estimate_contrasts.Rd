@@ -638,21 +638,24 @@ averaging across random effects groups is then more accurate.
 \code{bias_correction = TRUE} is passed via \code{...}. It switches to the link-scale
 approach and back-transforms the estimates and the confidence limits with
 \verb{linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)} instead of \code{linkinv(eta)},
-where \code{sigma^2} is the residual variance. For a log link, this is
-approximately \code{exp(eta + sigma^2 / 2)}. It changes the results only for
-non-identity links. The correction is meant for models where the
-back-transformed link-scale estimate differs from the mean on the response
-scale because of unmodeled variation, in particular random effects. For such
-models, the estimates move toward those of \code{predict = "response"}, while the
-confidence limits stay within the valid range. Without random effects, for
-instance for a Poisson \code{glm()} with a factor predictor, the back-transformed
-estimates already equal the fitted means, and the correction shifts them
-away from these means (in a Poisson \code{glm()}, \code{sigma^2} is 1, so all
-estimates are multiplied by 1.5). By default, \code{sigma^2} is
-\code{\link[insight:get_variance_residual]{insight::get_variance_residual()}} for mixed models and
-\code{\link[insight:get_sigma]{insight::get_sigma()}}\verb{^2} for other models. Use \code{residual_variance} to
-set it. \code{bias_correction} is not the default, because the residual variance
-is not clearly defined for all mixed models.
+where \code{sigma^2} is a variance. For a log link, this is approximately
+\code{exp(eta + sigma^2 / 2)}. It changes the results only for non-identity links.
+
+The correction applies to mixed models, where the back-transformed
+link-scale estimate differs from the population-averaged mean on the
+response scale because of random effects. For models without random effects
+(for instance a Poisson \code{glm()}), the back-transformed estimate is already
+the mean, so no correction is applied and a message says so. Only if you set
+\code{sigma} or \code{residual_variance} explicitly, the correction is applied to such
+models, which is not recommended.
+
+For mixed models, \code{sigma^2} defaults to \code{\link[insight:get_variance_residual]{insight::get_variance_residual()}},
+the distribution-specific residual variance. This is not the variance of the
+random effects. For population-averaged means, the \strong{emmeans} package
+recommends the combined SD of all random-effect and over-dispersion
+components, which you can pass as \code{sigma = sqrt(total_variance)}.
+\code{bias_correction} is off by default, because this variance is not clearly
+defined for all mixed models.
 }
 }
 
