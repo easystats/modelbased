@@ -2,6 +2,10 @@
 
 ## Changes
 
+* The documentation of `estimate_means()` and `estimate_contrasts()` now
+  describes `bias_correction`: what it changes, and when it applies to mixed
+  and non-Gaussian models (#421).
+
 * `estimate_means()`, `estimate_slopes()`, and `estimate_contrasts()` now
   support bootstrapped and simulation-based inference for non-Bayesian models
   (when `backend = "marginaleffects"`). Setting `iterations` to a numeric value

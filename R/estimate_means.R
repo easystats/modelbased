@@ -347,6 +347,25 @@
 #' In particular for mixed models, using `"response"` is recommended, because
 #' averaging across random effects groups is then more accurate.
 #'
+#' `bias_correction = TRUE` is passed via `...`. It switches to the link-scale
+#' approach and back-transforms the estimates and the confidence limits with
+#' `linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)` instead of `linkinv(eta)`,
+#' where `sigma^2` is the residual variance. For a log link, this is
+#' approximately `exp(eta + sigma^2 / 2)`. It changes the results only for
+#' non-identity links. The correction is meant for models where the
+#' back-transformed link-scale estimate differs from the mean on the response
+#' scale because of unmodeled variation, in particular random effects. For such
+#' models, the estimates move toward those of `predict = "response"`, while the
+#' confidence limits stay within the valid range. Without random effects, for
+#' instance for a Poisson `glm()` with a factor predictor, the back-transformed
+#' estimates already equal the fitted means, and the correction shifts them
+#' away from these means (in a Poisson `glm()`, `sigma^2` is 1, so all
+#' estimates are multiplied by 1.5). By default, `sigma^2` is
+#' [`insight::get_variance_residual()`] for mixed models and
+#' [`insight::get_sigma()`]`^2` for other models. Use `residual_variance` to
+#' set it. `bias_correction` is not the default, because the residual variance
+#' is not clearly defined for all mixed models.
+#'
 #' @section Finite mixture models:
 #'
 #' For finite mixture models (currently, only the [`brms::mixture()`] family
