@@ -773,3 +773,69 @@
     ))
   }
 }
+
+
+# prediction intervals for means ----------------------------------------------
+#
+# The prediction interval of a new observation at fixed predictor values of a
+# linear model is mean +/- t * sqrt(SE^2 + sigma^2), with t the quantile of the
+# t-distribution with the residual degrees of freedom. This holds for models
+# with constant residual variance only. For other models, the distribution of
+# a new observation is not given by SE and sigma alone, so we throw an error.
+
+#' @keywords internal
+#' @noRd
+.check_prediction_interval <- function(model, estimate) {
+  info <- suppressWarnings(insight::model_info(model, verbose = FALSE))
+  supported <- inherits(model, "lm") &&
+    !inherits(model, c("glm", "mlm")) &&
+    isTRUE(info$is_linear) &&
+    !isTRUE(info$is_mixed) &&
+    is.null(insight::get_weights(model, null_as_ones = FALSE, verbose = FALSE))
+  if (!supported) {
+    insight::format_error(paste0(
+      "`predict = \"prediction\"` is only available for unweighted linear models of class `lm`, not for models of class `",
+      class(model)[1],
+      "`. Try `estimate_prediction()` instead."
+    ))
+  }
+  if (!is.null(estimate) && !estimate %in% c("typical", "specific")) {
+    insight::format_error(
+      "`predict = \"prediction\"` requires `estimate = \"typical\"` or `estimate = \"specific\"`."
+    )
+  }
+  invisible(NULL)
+}
+
+#' @keywords internal
+#' @noRd
+.add_prediction_interval <- function(means, model, ci = 0.95) {
+  sigma <- as.numeric(insight::get_sigma(model, ci = NULL, verbose = FALSE))
+  dof <- if ("df" %in% colnames(means)) {
+    means$df
+  } else {
+    insight::get_df(model, type = "residual")
+  }
+  means$SE <- sqrt(means$SE^2 + sigma^2)
+  crit <- stats::qt((1 + ci) / 2, df = dof)
+  means$CI_low <- means$Mean - crit * means$SE
+  means$CI_high <- means$Mean + crit * means$SE
+  # test statistics refer to the mean, not to the prediction
+  means[intersect(c("t", "z", "p", "df"), colnames(means))] <- NULL
+  means
+}
+
+#' @keywords internal
+#' @noRd
+.prediction_interval_footer <- function(footer) {
+  footer <- sub(
+    "Standard errors and confidence intervals are based on the delta method.",
+    "Standard errors and intervals refer to a new observation (prediction intervals).",
+    footer,
+    fixed = TRUE
+  )
+  if (!any(grepl("prediction intervals", footer, fixed = TRUE))) {
+    footer <- paste0(footer, "\nIntervals are prediction intervals.")
+  }
+  footer
+}
