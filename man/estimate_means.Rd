@@ -409,11 +409,14 @@ the mean, so no correction is applied and a message says so. Only if you set
 \code{sigma} or \code{residual_variance} explicitly, the correction is applied to such
 models, which is not recommended.
 
-For mixed models, \code{sigma^2} defaults to \code{\link[insight:get_variance_residual]{insight::get_variance_residual()}},
-the distribution-specific residual variance. This is not the variance of the
-random effects. For population-averaged means, the \strong{emmeans} package
-recommends the combined SD of all random-effect and over-dispersion
-components, which you can pass as \code{sigma = sqrt(total_variance)}.
+For mixed models, \code{sigma^2} defaults to the total variance of the random
+effects, including observation-level random effects (via
+\code{\link[insight:get_variance]{insight::get_variance()}}; for random slopes, the variance is averaged over
+the covariates). This follows the recommendation of the \strong{emmeans} package,
+which uses the combined SD of all random-effect and over-dispersion
+components to estimate population-averaged means (see
+\code{vignette("transformations", package = "emmeans")}, section "CBPP example").
+Use \code{sigma} or \code{residual_variance} to set another value.
 \code{bias_correction} is off by default, because this variance is not clearly
 defined for all mixed models.
 }

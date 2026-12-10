@@ -361,11 +361,14 @@
 #' `sigma` or `residual_variance` explicitly, the correction is applied to such
 #' models, which is not recommended.
 #'
-#' For mixed models, `sigma^2` defaults to [`insight::get_variance_residual()`],
-#' the distribution-specific residual variance. This is not the variance of the
-#' random effects. For population-averaged means, the **emmeans** package
-#' recommends the combined SD of all random-effect and over-dispersion
-#' components, which you can pass as `sigma = sqrt(total_variance)`.
+#' For mixed models, `sigma^2` defaults to the total variance of the random
+#' effects, including observation-level random effects (via
+#' [`insight::get_variance()`]; for random slopes, the variance is averaged over
+#' the covariates). This follows the recommendation of the **emmeans** package,
+#' which uses the combined SD of all random-effect and over-dispersion
+#' components to estimate population-averaged means (see
+#' `vignette("transformations", package = "emmeans")`, section "CBPP example").
+#' Use `sigma` or `residual_variance` to set another value.
 #' `bias_correction` is off by default, because this variance is not clearly
 #' defined for all mixed models.
 #'

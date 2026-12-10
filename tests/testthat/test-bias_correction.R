@@ -20,7 +20,7 @@ test_that("estimate_means bias_correction", {
   out <- estimate_means(m1, "var_binom", predict = "inverse_link")
   expect_equal(out$Probability, c(0.38508, 0.36696), tolerance = 1e-4)
   out <- estimate_means(m1, "var_binom", bias_correction = TRUE)
-  expect_equal(out$Probability, c(0.4746, 0.46863), tolerance = 1e-4)
+  expect_equal(out$Probability, c(0.38824, 0.37056), tolerance = 1e-4)
   out <- estimate_means(m1, "var_binom", bias_correction = TRUE, sigma = 2.5)
   expect_equal(out$Probability, c(0.55516, 0.56012), tolerance = 1e-4)
   out2 <- as.data.frame(emmeans::emmeans(m1, "var_binom", bias.adj = TRUE, type = "response", sigma = 2.5))
@@ -81,4 +81,25 @@ test_that("bias_correction moves the means of a Poisson mixed model", {
   ref <- as.data.frame(estimate_means(m, by = "cyl", predict = "inverse_link"))
   bc <- as.data.frame(estimate_means(m, by = "cyl", bias_correction = TRUE))
   expect_true(all(bc[[2]] > ref[[2]]))
+})
+
+test_that("bias_correction uses the random-effect variance for mixed models", {
+  set.seed(42)
+  var_re <- 0.5
+  g <- factor(rep(1:100, each = 20))
+  f <- factor(rep(c("A", "B"), 1000))
+  eta <- 0.3 + 0.4 * (f == "B") + rnorm(100, 0, sqrt(var_re))[g]
+  d <- data.frame(y = rpois(2000, exp(eta)), f = f, g = g)
+  m <- suppressMessages(suppressWarnings(
+    lme4::glmer(y ~ f + (1 | g), family = poisson(), data = d)
+  ))
+  truth <- exp(0.3 + c(0, 0.4) + var_re / 2)
+  none <- estimate_means(m, "f", predict = "inverse_link")
+  bc <- estimate_means(m, "f", bias_correction = TRUE)
+  expect_equal(bc$Mean, truth, tolerance = 0.05)
+  # without correction, the means are about 20% too small
+  expect_true(all(none$Mean < 0.85 * truth))
+  # the default equals an explicit random-effect SD
+  bc2 <- estimate_means(m, "f", bias_correction = TRUE, sigma = sqrt(as.numeric(lme4::VarCorr(m)$g)))
+  expect_equal(bc$Mean, bc2$Mean, tolerance = 1e-6)
 })

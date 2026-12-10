@@ -133,6 +133,20 @@
 }
 
 
-.get_residual_variance <- function(x, tolerance = 1e-10, ...) {
-  .safe(insight::get_variance_residual(x, tolerance = tolerance))
+.get_residual_variance <- function(x, ...) {
+  # total variance of the random effects, including observation-level random
+  # effects (`var.dispersion`), as recommended in the emmeans vignette
+  # "transformations" (section on bias adjustment in GLMMs)
+  variances <- .safe(insight::get_variance(x, verbose = FALSE))
+  if (is.null(variances) || is.null(variances$var.random)) {
+    return(NULL)
+  }
+  out <- variances$var.random
+  if (!is.null(variances$var.dispersion) && !is.na(variances$var.dispersion)) {
+    out <- out + variances$var.dispersion
+  }
+  if (is.na(out)) {
+    return(NULL)
+  }
+  as.numeric(out)
 }
