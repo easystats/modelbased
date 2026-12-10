@@ -75,6 +75,18 @@
 }
 
 
+# bias correction applies to mixed models, or if users provide the variance.
+# Only then, `predict` switches to the link-scale with back-transformation
+.bias_correction_applies <- function(model, dots) {
+  if (!isTRUE(dots$bias_correction)) {
+    return(FALSE)
+  }
+  user_variance <- (!is.null(dots$sigma) && !is.na(dots$sigma)) ||
+    !is.null(dots$residual_variance)
+  user_variance || insight::is_mixed_model(model)
+}
+
+
 # apply bias-correction for back-transformation of predictions on the link-scale
 # we want sigma^2 (residual_variance) here to calculate the correction
 .bias_correction <- function(model = NULL, residual_variance = NULL, verbose = TRUE, ...) {
@@ -98,10 +110,14 @@
     }
     residual_variance <- .get_residual_variance(model, ...) # returns sigma^2
   }
-  # we need residual variance
+  # we need the variance. `insight::get_variance()` can fail for mixed models,
+  # for instance for singular fits or unsupported model classes
   if (is.null(residual_variance)) {
     if (verbose) {
-      insight::format_alert("Could not extract residual variance to apply bias correction. No bias adjustment carried out.") # nolint
+      insight::format_alert(
+        "Could not extract the random-effect variance to apply the bias correction. No bias adjustment carried out.", # nolint
+        "Set `sigma` or `residual_variance` to apply the correction with a known variance."
+      )
     }
     return(NULL)
   }
@@ -134,9 +150,13 @@
 
 
 .get_residual_variance <- function(x, ...) {
-  # total variance of the random effects, including observation-level random
-  # effects (`var.dispersion`), as recommended in the emmeans vignette
-  # "transformations" (section on bias adjustment in GLMMs)
+  # total variance of the random effects on the link scale, as recommended in
+  # the emmeans vignette "transformations" (section on bias adjustment in
+  # GLMMs). `var.random` excludes observation-level random effects (OLRE), and
+  # `var.dispersion` is the variance of the OLRE terms (zero without OLRE). So
+  # the sum counts each variance component once. `var.dispersion` contains no
+  # distributional dispersion parameters, such as theta of negative binomial
+  # models, which do not shift the conditional mean.
   variances <- .safe(insight::get_variance(x, verbose = FALSE))
   if (is.null(variances) || is.null(variances$var.random)) {
     return(NULL)

@@ -18,8 +18,8 @@
 * `bias_correction = TRUE` no longer changes the estimates of models without
   random effects, such as a Poisson `glm()`, where the back-transformed link-scale
   estimate is already the mean. A message says that the correction applies to
-  mixed models. A user-supplied `sigma` or `residual_variance` is still used
-  (#421).
+  mixed models, and `predict` is not changed. A user-supplied `sigma` or
+  `residual_variance` is still used (#421).
 
 * For mixed models, the default variance of `bias_correction = TRUE` is now the
   total variance of the random effects (including observation-level random

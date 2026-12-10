@@ -395,19 +395,23 @@ the assumed variance).
 In particular for mixed models, using \code{"response"} is recommended, because
 averaging across random effects groups is then more accurate.
 
-\code{bias_correction = TRUE} is passed via \code{...}. It switches to the link-scale
-approach and back-transforms the estimates and the confidence limits with
+\code{bias_correction = TRUE} is passed via \code{...}. For mixed models, it switches
+to the link-scale approach, also if \code{predict = "response"}. It
+back-transforms the estimates and the confidence limits with
 \verb{linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)} instead of \code{linkinv(eta)},
 where \code{sigma^2} is a variance. For a log link, this is approximately
 \code{exp(eta + sigma^2 / 2)}. It changes the results only for non-identity links.
+The correction concerns the link function of the model. It does not apply to
+transformations of the response in the model formula, such as \code{log(y)}. Use
+the \code{transform} argument to back-transform such predictions.
 
 The correction applies to mixed models, where the back-transformed
 link-scale estimate differs from the population-averaged mean on the
 response scale because of random effects. For models without random effects
 (for instance a Poisson \code{glm()}), the back-transformed estimate is already
-the mean, so no correction is applied and a message says so. Only if you set
-\code{sigma} or \code{residual_variance} explicitly, the correction is applied to such
-models, which is not recommended.
+the mean. So no correction is applied, \code{predict} is not changed, and a
+message says so. Only if you set \code{sigma} or \code{residual_variance} explicitly,
+the correction is applied to such models, which is not recommended.
 
 For mixed models, \code{sigma^2} defaults to the total variance of the random
 effects, including observation-level random effects (via
@@ -419,6 +423,13 @@ components to estimate population-averaged means (see
 Use \code{sigma} or \code{residual_variance} to set another value.
 \code{bias_correction} is off by default, because this variance is not clearly
 defined for all mixed models.
+
+With \code{backend = "marginaleffects"}, the link-scale estimate averages across
+the random-effect levels, so it includes the mean of the predicted random
+effects. For \strong{lme4} models, set \code{re.form = NA} to apply the correction to
+the population-level prediction (random effects at zero). With the same
+variance, this reproduces the bias-adjusted estimates of \strong{emmeans}
+(\code{bias.adjust = TRUE}).
 }
 }
 

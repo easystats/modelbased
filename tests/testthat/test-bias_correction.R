@@ -60,7 +60,7 @@ test_that("bias_correction has no effect without random effects", {
 test_that("bias_correction has no effect on identity links", {
   d <- mtcars
   d$cyl <- factor(d$cyl)
-  m <- lm(log(mpg) ~ cyl, data = d)
+  m <- lm(mpg ~ cyl, data = d)
   ref <- as.data.frame(estimate_means(m, by = "cyl"))
   bc <- as.data.frame(estimate_means(
     m,
@@ -102,4 +102,101 @@ test_that("bias_correction uses the random-effect variance for mixed models", {
   # the default equals an explicit random-effect SD
   bc2 <- estimate_means(m, "f", bias_correction = TRUE, sigma = sqrt(as.numeric(lme4::VarCorr(m)$g)))
   expect_equal(bc$Mean, bc2$Mean, tolerance = 1e-6)
+})
+
+test_that("bias_correction keeps predict = 'response' without random effects", {
+  d <- mtcars
+  d$cyl <- factor(d$cyl)
+  d$am <- factor(d$am)
+  m <- glm(carb ~ cyl + am, family = poisson(), data = d)
+  ref <- estimate_means(m, by = "cyl", predict = "response", verbose = FALSE)
+  expect_message(
+    bc <- estimate_means(
+      m,
+      by = "cyl",
+      predict = "response",
+      bias_correction = TRUE
+    ),
+    "only applies to mixed models"
+  )
+  expect_equal(bc$Mean, ref$Mean, tolerance = 1e-8)
+  expect_equal(bc$CI_low, ref$CI_low, tolerance = 1e-8)
+})
+
+test_that("bias_correction overrides predict = 'response' for mixed models", {
+  data(cbpp, package = "lme4")
+  m <- suppressMessages(lme4::glmer(
+    cbind(incidence, size - incidence) ~ period + (1 | herd),
+    family = binomial(),
+    data = cbpp
+  ))
+  f <- function(...) {
+    suppressMessages(estimate_means(m, by = "period", verbose = FALSE, ...))
+  }
+  resp <- f(predict = "response")
+  resp_bc <- f(predict = "response", bias_correction = TRUE)
+  link_bc <- f(predict = "inverse_link", bias_correction = TRUE)
+  expect_equal(resp_bc$Probability, link_bc$Probability, tolerance = 1e-8)
+  expect_equal(resp_bc$CI_low, link_bc$CI_low, tolerance = 1e-8)
+  expect_false(isTRUE(all.equal(resp_bc$Probability, resp$Probability)))
+})
+
+test_that("bias_correction counts observation-level random effects once", {
+  data(cbpp, package = "lme4")
+  cbpp$unit <- factor(seq_len(nrow(cbpp)))
+  m <- suppressMessages(lme4::glmer(
+    cbind(incidence, size - incidence) ~ period + (1 | herd) + (1 | unit),
+    family = binomial(),
+    data = cbpp
+  ))
+  total <- sum(as.data.frame(lme4::VarCorr(m))$vcov)
+  expect_equal(
+    suppressMessages(.get_residual_variance(m)),
+    total,
+    tolerance = 1e-6
+  )
+  # population-level predictions reproduce the bias-adjusted means of emmeans
+  out <- suppressMessages(estimate_means(
+    m,
+    by = "period",
+    bias_correction = TRUE,
+    re.form = NA,
+    verbose = FALSE
+  ))
+  em <- as.data.frame(emmeans::emmeans(
+    m,
+    ~period,
+    type = "response",
+    bias.adjust = TRUE,
+    sigma = sqrt(total)
+  ))
+  expect_equal(out$Probability, em$prob, tolerance = 1e-4)
+})
+
+test_that("bias_correction says if the random-effect variance is missing", {
+  data(cbpp, package = "lme4")
+  m <- suppressMessages(lme4::glmer(
+    cbind(incidence, size - incidence) ~ period + (1 | herd),
+    family = binomial(),
+    data = cbpp
+  ))
+  local_mocked_bindings(.get_residual_variance = function(...) NULL)
+  expect_message(
+    estimate_means(m, by = "period", bias_correction = TRUE),
+    "random-effect variance"
+  )
+})
+
+test_that("bounds message recommends bias_correction only for mixed models", {
+  d <- data.frame(
+    y = c(0, 0, 0, 1, 0, 0, 2, 3, 4, 5),
+    g = factor(rep(c("a", "b"), each = 5))
+  )
+  m <- glm(y ~ g, family = poisson(), data = d)
+  msg <- paste(
+    capture_messages(estimate_means(m, by = "g", predict = "response")),
+    collapse = ""
+  )
+  expect_match(msg, "plausible bounds", fixed = TRUE)
+  expect_false(grepl("bias_correction", msg, fixed = TRUE))
 })
