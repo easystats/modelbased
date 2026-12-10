@@ -661,7 +661,10 @@ estimate_means <- function(
   )
 
   if (prediction_interval) {
-    attr(means, "table_footer") <- .prediction_interval_footer(attr(means, "table_footer"))
+    attr(means, "table_footer") <- .prediction_interval_footer(attr(
+      means,
+      "table_footer"
+    ))
   }
 
   # Add attributes
