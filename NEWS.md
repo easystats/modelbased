@@ -6,6 +6,10 @@
   `lm`. It returns prediction intervals for a new observation, using
   `sqrt(SE^2 + sigma^2)` as standard error. Other models give an error (#146).
 
+* The documentation of `estimate_means()` and `estimate_contrasts()` now
+  describes `bias_correction`: what it changes, and when it applies to mixed
+  and non-Gaussian models (#421).
+
 * `estimate_means()`, `estimate_slopes()`, and `estimate_contrasts()` now
   support bootstrapped and simulation-based inference for non-Bayesian models
   (when `backend = "marginaleffects"`). Setting `iterations` to a numeric value
@@ -14,6 +18,21 @@
   uncertainty intervals.
 
 ## Bug fixes
+
+* `bias_correction = TRUE` no longer changes the estimates of models without
+  random effects, such as a Poisson `glm()`, where the back-transformed link-scale
+  estimate is already the mean. A message says that the correction applies to
+  mixed models, and `predict` is not changed. A user-supplied `sigma` or
+  `residual_variance` is still used (#421).
+
+* For mixed models, the default variance of `bias_correction = TRUE` is now the
+  total variance of the random effects (including observation-level random
+  effects), as recommended by *emmeans*, instead of the distribution-specific
+  residual variance. This changes the corrected estimates. In a simulated
+  Poisson GLMM (random-intercept variance 0.25), the bias of the means relative
+  to the population-averaged mean changes from +24% to +2% (without correction:
+  -10%). With variance 1, it changes from -20% to -7% (without correction:
+  -37%). Use `sigma` or `residual_variance` to set another value (#421).
 
 * `estimate_grouplevel(type = "total")` now excludes brms coefficients without
   a random effect in the corresponding group and model component.

@@ -65,10 +65,12 @@
   # validate predict-options
   .check_predict_arg(predict, valid_types, error_arg)
 
-  # if we have bias-correction, and we are able to get predictions on the
-  # link-scale, we set `predict` to "response" - only in this case,
-  # a back transformation is applied
-  if (isTRUE(dots$bias_correction) && !is.na(link_type)) {
+  # if bias-correction applies (mixed models, or a user-provided variance),
+  # and we are able to get predictions on the link-scale, we set `predict` to
+  # "response" - only in this case, a back transformation is applied. For other
+  # models, `predict` is unchanged, and `.bias_correction()` says why no
+  # correction was applied
+  if (.bias_correction_applies(model, dots) && !is.na(link_type)) {
     predict <- "response"
     inv_link <- TRUE
   }

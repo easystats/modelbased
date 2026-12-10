@@ -353,6 +353,42 @@
 #' In particular for mixed models, using `"response"` is recommended, because
 #' averaging across random effects groups is then more accurate.
 #'
+#' `bias_correction = TRUE` is passed via `...`. For mixed models, it switches
+#' to the link-scale approach, also if `predict = "response"`. It
+#' back-transforms the estimates and the confidence limits with
+#' `linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)` instead of `linkinv(eta)`,
+#' where `sigma^2` is a variance. For a log link, this is approximately
+#' `exp(eta + sigma^2 / 2)`. It changes the results only for non-identity links.
+#' The correction concerns the link function of the model. It does not apply to
+#' transformations of the response in the model formula, such as `log(y)`. Use
+#' the `transform` argument to back-transform such predictions.
+#'
+#' The correction applies to mixed models, where the back-transformed
+#' link-scale estimate differs from the population-averaged mean on the
+#' response scale because of random effects. For models without random effects
+#' (for instance a Poisson `glm()`), the back-transformed estimate is already
+#' the mean. So no correction is applied, `predict` is not changed, and a
+#' message says so. Only if you set `sigma` or `residual_variance` explicitly,
+#' the correction is applied to such models, which is not recommended.
+#'
+#' For mixed models, `sigma^2` defaults to the total variance of the random
+#' effects, including observation-level random effects (via
+#' [`insight::get_variance()`]; for random slopes, the variance is averaged over
+#' the covariates). This follows the recommendation of the **emmeans** package,
+#' which uses the combined SD of all random-effect and over-dispersion
+#' components to estimate population-averaged means (see
+#' `vignette("transformations", package = "emmeans")`, section "CBPP example").
+#' Use `sigma` or `residual_variance` to set another value.
+#' `bias_correction` is off by default, because this variance is not clearly
+#' defined for all mixed models.
+#'
+#' With `backend = "marginaleffects"`, the link-scale estimate averages across
+#' the random-effect levels, so it includes the mean of the predicted random
+#' effects. For **lme4** models, set `re.form = NA` to apply the correction to
+#' the population-level prediction (random effects at zero). With the same
+#' variance, this reproduces the bias-adjusted estimates of **emmeans**
+#' (`bias.adjust = TRUE`).
+#'
 #' @section Finite mixture models:
 #'
 #' For finite mixture models (currently, only the [`brms::mixture()`] family
@@ -625,7 +661,10 @@ estimate_means <- function(
   )
 
   if (prediction_interval) {
-    attr(means, "table_footer") <- .prediction_interval_footer(attr(means, "table_footer"))
+    attr(means, "table_footer") <- .prediction_interval_footer(attr(
+      means,
+      "table_footer"
+    ))
   }
 
   # Add attributes

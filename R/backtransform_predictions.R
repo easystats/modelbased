@@ -75,6 +75,18 @@
 }
 
 
+# bias correction applies to mixed models, or if users provide the variance.
+# Only then, `predict` switches to the link-scale with back-transformation
+.bias_correction_applies <- function(model, dots) {
+  if (!isTRUE(dots$bias_correction)) {
+    return(FALSE)
+  }
+  user_variance <- (!is.null(dots$sigma) && !is.na(dots$sigma)) ||
+    !is.null(dots$residual_variance)
+  user_variance || insight::is_mixed_model(model)
+}
+
+
 # apply bias-correction for back-transformation of predictions on the link-scale
 # we want sigma^2 (residual_variance) here to calculate the correction
 .bias_correction <- function(model = NULL, residual_variance = NULL, verbose = TRUE, ...) {
@@ -82,14 +94,30 @@
   if (is.null(model)) {
     return(NULL)
   }
-  # extract residual variance, if not provided
+  # extract residual variance, if not provided. Without random effects, the
+  # link function only relates the linear predictor to the mean, so the
+  # back-transformed prediction is already the mean and needs no correction.
+  # A user-provided `sigma` or `residual_variance` is always used.
   if (is.null(residual_variance)) {
+    if (!insight::is_mixed_model(model)) {
+      if (verbose) {
+        insight::format_alert(
+          "Bias correction only applies to mixed models. No bias adjustment carried out.",
+          "To apply it anyway, set `sigma` or `residual_variance`."
+        )
+      }
+      return(NULL)
+    }
     residual_variance <- .get_residual_variance(model, ...) # returns sigma^2
   }
-  # we need residual variance
+  # we need the variance. `insight::get_variance()` can fail for mixed models,
+  # for instance for singular fits or unsupported model classes
   if (is.null(residual_variance)) {
     if (verbose) {
-      insight::format_alert("Could not extract residual variance to apply bias correction. No bias adjustment carried out.") # nolint
+      insight::format_alert(
+        "Could not extract the random-effect variance to apply the bias correction. No bias adjustment carried out.", # nolint
+        "Set `sigma` or `residual_variance` to apply the correction with a known variance."
+      )
     }
     return(NULL)
   }
@@ -121,14 +149,24 @@
 }
 
 
-.get_residual_variance <- function(x, tolerance = 1e-10, ...) {
-  if (insight::is_mixed_model(x)) {
-    out <- .safe(insight::get_variance_residual(x, tolerance = tolerance))
-  } else {
-    out <- .safe(insight::get_sigma(x, ci = NULL, no_recursion = TRUE, verbose = FALSE)^2, 0)
-    if (!length(out)) {
-      out <- 0
-    }
+.get_residual_variance <- function(x, ...) {
+  # total variance of the random effects on the link scale, as recommended in
+  # the emmeans vignette "transformations" (section on bias adjustment in
+  # GLMMs). `var.random` excludes observation-level random effects (OLRE), and
+  # `var.dispersion` is the variance of the OLRE terms (zero without OLRE). So
+  # the sum counts each variance component once. `var.dispersion` contains no
+  # distributional dispersion parameters, such as theta of negative binomial
+  # models, which do not shift the conditional mean.
+  variances <- .safe(insight::get_variance(x, verbose = FALSE))
+  if (is.null(variances) || is.null(variances$var.random)) {
+    return(NULL)
   }
-  out
+  out <- variances$var.random
+  if (!is.null(variances$var.dispersion) && !is.na(variances$var.dispersion)) {
+    out <- out + variances$var.dispersion
+  }
+  if (is.na(out)) {
+    return(NULL)
+  }
+  as.numeric(out)
 }
