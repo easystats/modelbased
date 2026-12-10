@@ -835,8 +835,7 @@
     fixed = TRUE
   )
   if (!any(grepl("prediction intervals", footer, fixed = TRUE))) {
-    footer <- paste0(footer, "
-Intervals are prediction intervals.")
+    footer <- paste0(footer, "\nIntervals are prediction intervals.")
   }
   footer
 }
