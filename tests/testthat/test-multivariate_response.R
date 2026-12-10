@@ -17,8 +17,17 @@ test_that("multivariate response", {
 
   fm1 <- lm(cbind(mpg, wt) ~ cyl + disp, data = mtcars)
   out <- estimate_expectation(fm1)
-  expect_identical(dim(out), c(64L, 5L))
+  expect_identical(dim(out), c(64L, 8L))
+  expect_identical(
+    colnames(out),
+    c("Row", "Response", "cyl", "disp", "Predicted", "SE", "CI_low", "CI_high")
+  )
+  expect_equal(
+    out$Predicted[out$Response == "mpg"],
+    unname(stats::predict(fm1)[, "mpg"]),
+    tolerance = 1e-4
+  )
 
   out <- estimate_expectation(fm1, by = "cyl")
-  expect_identical(dim(out), c(6L, 5L))
+  expect_identical(dim(out), c(6L, 8L))
 })
