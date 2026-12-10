@@ -2,6 +2,10 @@
 
 ## Changes
 
+* `estimate_means()` accepts `predict = "prediction"` for linear models of class
+  `lm`. It returns prediction intervals for a new observation, using
+  `sqrt(SE^2 + sigma^2)` as standard error. Other models give an error (#146).
+
 * `estimate_means()`, `estimate_slopes()`, and `estimate_contrasts()` now
   support bootstrapped and simulation-based inference for non-Bayesian models
   (when `backend = "marginaleffects"`). Setting `iterations` to a numeric value
