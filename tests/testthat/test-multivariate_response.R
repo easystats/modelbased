@@ -15,6 +15,8 @@ test_that("multivariate response", {
   out <- estimate_expectation(gm1, include_random = TRUE)
   expect_identical(dim(out), c(56L, 6L))
 
+  # marginaleffects >= 1.0.0 returns standard errors for multivariate lm
+  skip_if_not_installed("marginaleffects", minimum_version = "1.0.0")
   fm1 <- lm(cbind(mpg, wt) ~ cyl + disp, data = mtcars)
   out <- estimate_expectation(fm1)
   expect_identical(dim(out), c(64L, 8L))
