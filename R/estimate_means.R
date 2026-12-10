@@ -319,6 +319,12 @@
 #' estimations expressed in log-odds (probabilities on logit scale) and
 #' `"response"` in terms of probabilities.
 #'
+#' In `estimate_means()`, for linear models of class `lm`, `predict = "prediction"` returns prediction
+#' intervals for a new observation at the focal values. The standard error is
+#' then `sqrt(SE^2 + sigma^2)`. This is only available with
+#' `estimate = "typical"` or `"specific"`, and an error is thrown for all other
+#' models.
+#'
 #' To predict distributional parameters (called "dpar" in other packages), for
 #' instance when using complex formulae in `brms` models, the `predict` argument
 #' can take the value of the parameter you want to estimate, for instance
@@ -579,6 +585,13 @@ estimate_means <- function(
   estimate <- .validate_estimate_arg(estimate)
   backend <- insight::validate_argument(backend, c("marginaleffects", "emmeans"))
 
+  # prediction intervals are computed from the estimated means, see below
+  prediction_interval <- identical(predict, "prediction")
+  if (prediction_interval) {
+    .check_prediction_interval(model, estimate)
+    predict <- NULL
+  }
+
   if (backend == "emmeans") {
     # Emmeans ----------------------------------------------------------------
     estimated <- get_emmeans(
@@ -621,6 +634,11 @@ estimate_means <- function(
   # restore attributes later
   info <- attributes(estimated)
 
+  if (prediction_interval) {
+    means <- .add_prediction_interval(means, model, ci = ci)
+    info$predict <- "prediction"
+  }
+
   # Table formatting
   attr(means, "table_title") <- c(
     switch(
@@ -641,6 +659,10 @@ estimate_means <- function(
     info = info,
     verbose = verbose
   )
+
+  if (prediction_interval) {
+    attr(means, "table_footer") <- .prediction_interval_footer(attr(means, "table_footer"))
+  }
 
   # Add attributes
   attr(means, "model") <- model

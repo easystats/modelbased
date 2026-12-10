@@ -608,6 +608,12 @@ of the response variable. Thus for a logistic model, \code{"link"} will give
 estimations expressed in log-odds (probabilities on logit scale) and
 \code{"response"} in terms of probabilities.
 
+In \code{estimate_means()}, for linear models of class \code{lm}, \code{predict = "prediction"} returns prediction
+intervals for a new observation at the focal values. The standard error is
+then \code{sqrt(SE^2 + sigma^2)}. This is only available with
+\code{estimate = "typical"} or \code{"specific"}, and an error is thrown for all other
+models.
+
 To predict distributional parameters (called "dpar" in other packages), for
 instance when using complex formulae in \code{brms} models, the \code{predict} argument
 can take the value of the parameter you want to estimate, for instance

@@ -2,6 +2,10 @@
 
 ## Changes
 
+* `estimate_means()` accepts `predict = "prediction"` for linear models of class
+  `lm`. It returns prediction intervals for a new observation, using
+  `sqrt(SE^2 + sigma^2)` as standard error. Other models give an error (#146).
+
 * The documentation of `estimate_means()` and `estimate_contrasts()` now
   describes `bias_correction`: what it changes, and when it applies to mixed
   and non-Gaussian models (#421).
