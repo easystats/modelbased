@@ -1,5 +1,10 @@
 # Case Study: Causal inference for observational data using modelbased
 
+    ## Warning in check_dep_version(dep_pkg = "TMB"): package version mismatch: 
+    ## glmmTMB was built with TMB package version 1.9.25
+    ## Current TMB package version is 1.9.27
+    ## Please re-install glmmTMB from source or restore original 'TMB' package (see '?reinstalling' for more information)
+
 This vignette demonstrates how to perform causal inference with
 observational data using the `modelbased` package. While the examples
 below use the terms “treatment” and “control” groups, these labels are
@@ -580,7 +585,7 @@ alternative.
 `#> `\
 `#> Level1 | Level2 |   Median (95% CI) |     pd`\
 `#> --------------------------------------------`\
-`#> 1      | 0      | 5.69 (1.96, 9.42) | 99.85%`\
+`#> 1      | 0      | 5.59 (1.70, 9.56) | 99.78%`\
 `#> `\
 `#> Variable predicted: QoL, ipw`\
 `#> Predictors contrasted: treatment`\

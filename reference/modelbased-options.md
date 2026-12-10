@@ -64,6 +64,11 @@ Global options from the modelbased package
   for the `alpha` argument of the `ribbon` geom. Should be a number
   between `0` and `1`.
 
+- `options(modelbased_slopes_alpha = <number>)` will set the
+  transparency of the dashed reference line at zero in plots of
+  [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md).
+  Should be a number between `0` and `1`. Defaults to `0.5`.
+
 - `options(modelbased_tinyplot_dodge = <number>)` will set a default
   value for the `dodge` argument (spacing between geoms) when using
   [`tinyplot::plt()`](https://grantmcdermott.com/tinyplot/man/tinyplot.html).
