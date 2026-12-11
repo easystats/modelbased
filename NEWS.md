@@ -2,6 +2,11 @@
 
 ## Changes
 
+* `estimate_grouplevel(type = "total")` gains the arguments `bootstrap`,
+  `iterations`, `ci` and `use_u`. For *lme4* models, `bootstrap = TRUE` adds
+  standard errors and percentile confidence intervals of the group-level
+  coefficients from `lme4::bootMer()` (see easystats/parameters#894).
+
 * `estimate_means()` accepts `predict = "prediction"` for linear models of class
   `lm`. It returns prediction intervals for a new observation, using
   `sqrt(SE^2 + sigma^2)` as standard error. Other models give an error (#146).

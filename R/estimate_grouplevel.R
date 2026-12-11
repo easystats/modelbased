@@ -23,7 +23,9 @@
 #'   random effect in their group and model component. `type = "total"` does not
 #'   return uncertainty indices (such as SE and CI) for models from *lme4* or
 #'   *glmmTMB*, as the necessary information to compute them is not yet
-#'   available. However, for Bayesian models, it is possible to compute them.
+#'   available. For *lme4* models, set `bootstrap = TRUE` to obtain bootstrapped
+#'   standard errors and intervals. For Bayesian models, it is possible to
+#'   compute them.
 #'   - If `"marginal"` (experimental), it returns marginal group-level
 #'   estimates. The random intercepts are computed using marginal means (see
 #'   [estimate_means()]), and the random slopes using marginal effects (see
@@ -41,6 +43,20 @@
 #'   expressed on the response scale rather than the link scale. Note that
 #'   group-level estimates here are not technically "intercepts" or model
 #'   parameters, but marginal average levels and effects.
+#' @param bootstrap Logical. If `TRUE`, `type = "total"` returns standard
+#'   errors and confidence intervals from a parametric bootstrap with
+#'   `lme4::bootMer()`. Only available for models fitted with *lme4*. For these
+#'   models, `type = "total"` does not return uncertainty indices otherwise.
+#'   The intervals are percentile intervals of the bootstrapped group-level
+#'   coefficients. This can take long for large models or many iterations.
+#' @param iterations Number of bootstrap samples when `bootstrap = TRUE`.
+#' @param ci Confidence level of the intervals, between 0 and 1.
+#' @param use_u Logical, passed to the `use.u` argument of `lme4::bootMer()`
+#'   when `bootstrap = TRUE`. If `TRUE` (default), the bootstrap keeps the
+#'   estimated random effects of the observed groups fixed and simulates new
+#'   residuals only. The intervals then refer to the coefficients of these
+#'   groups. If `FALSE`, new random effects are drawn for each sample, and the
+#'   intervals also include the variation between groups.
 #' @param dispersion,test,diagnostic Arguments passed to
 #'    [parameters::model_parameters()] for Bayesian models. By default, it won't
 #'    return significance or diagnostic indices (as it is not typically very
@@ -146,6 +162,10 @@
 #' # marginal coefficients
 #' r_mar <- estimate_grouplevel(model, type = "marginal")
 #' cor(r_mar$Coefficient, r_tot$Coefficient)
+#'
+#' # overall coefficients with parametric bootstrap intervals (lme4 only)
+#' set.seed(1)
+#' estimate_grouplevel(model, type = "total", bootstrap = TRUE, iterations = 50)
 #' @export
 estimate_grouplevel <- function(model, ...) {
   UseMethod("estimate_grouplevel")
@@ -154,9 +174,26 @@ estimate_grouplevel <- function(model, ...) {
 
 #' @rdname estimate_grouplevel
 #' @export
-estimate_grouplevel.default <- function(model, type = "random", ...) {
+estimate_grouplevel.default <- function(
+  model,
+  type = "random",
+  bootstrap = FALSE,
+  iterations = 500,
+  ci = 0.95,
+  use_u = TRUE,
+  ...
+) {
   # validate argument
   type <- insight::validate_argument(type, c("random", "total", "marginal"))
+
+  if (isTRUE(bootstrap)) {
+    if (type != "total") {
+      insight::format_error("`bootstrap = TRUE` is only available for `type = \"total\"`.")
+    }
+    if (!inherits(model, "merMod")) {
+      insight::format_error("`bootstrap = TRUE` is only available for models of class `merMod`.")
+    }
+  }
 
   # sanity check
   if (is.null(insight::find_random(model))) {
@@ -167,6 +204,7 @@ estimate_grouplevel.default <- function(model, type = "random", ...) {
   params <- parameters::model_parameters(
     model,
     effects = ifelse(type == "random", "grouplevel", "total"),
+    ci = ci,
     ...
   )
 
@@ -197,6 +235,11 @@ estimate_grouplevel.default <- function(model, type = "random", ...) {
 
   # Sort
   random <- .sort_random_effects(random)
+
+  # bootstrapped uncertainty for total coefficients
+  if (isTRUE(bootstrap)) {
+    random <- .grouplevel_bootstrap(model, random, iterations, ci, use_u)
+  }
 
   # add data and attributes
   .add_grouplevel_attributes(model, type, params, random)
@@ -427,6 +470,66 @@ estimate_grouplevel.stanreg <- function(
     ]
   }
   random
+}
+
+
+# Bootstrap ---------------------------------------------------------------
+
+# Parametric bootstrap of the group-level coefficients of lme4 models. Returns
+# `random` with the columns SE, CI, CI_low and CI_high added after Coefficient.
+.grouplevel_bootstrap <- function(model, random, iterations, ci, use_u = TRUE) {
+  insight::check_if_installed("lme4")
+
+  # coefficients as named vector, name = "group|level|parameter"
+  flat_coef <- function(m) {
+    cf <- stats::coef(m)
+    out <- unlist(lapply(names(cf), function(g) {
+      d <- as.matrix(cf[[g]])
+      stats::setNames(
+        as.vector(d),
+        paste(g, rep(rownames(d), ncol(d)), rep(colnames(d), each = nrow(d)), sep = "|")
+      )
+    }))
+    out
+  }
+
+  boot <- lme4::bootMer(
+    model,
+    FUN = flat_coef,
+    nsim = iterations,
+    use.u = use_u,
+    type = "parametric"
+  )
+
+  # match bootstrapped coefficients to rows of the result
+  key <- paste(random$Group, random$Level, random$Parameter, sep = "|")
+  idx <- match(key, names(boot$t0), nomatch = 0L)
+  if (any(idx == 0L)) {
+    insight::format_warning("Could not compute bootstrapped intervals for all group-level coefficients.")
+  }
+  probs <- c((1 - ci) / 2, 1 - (1 - ci) / 2)
+  stats_boot <- vapply(
+    idx,
+    function(i) {
+      if (i == 0L) {
+        return(rep(NA_real_, 3L))
+      }
+      v <- boot$t[, i]
+      c(stats::sd(v, na.rm = TRUE), stats::quantile(v, probs, na.rm = TRUE, names = FALSE))
+    },
+    numeric(3L)
+  )
+
+  random$SE <- stats_boot[1, ]
+  random$CI <- ci
+  random$CI_low <- stats_boot[2, ]
+  random$CI_high <- stats_boot[3, ]
+  datawizard::data_relocate(
+    random,
+    c("SE", "CI", "CI_low", "CI_high"),
+    after = "Coefficient",
+    verbose = FALSE
+  )
 }
 
 

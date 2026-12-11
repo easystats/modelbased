@@ -415,3 +415,50 @@ test_that("estimate_grouplevel type='marginal' nested design", {
   expect_identical(dim(out), c(53L, 6L))
   expect_true(all(unique(out$Group) %in% c("grp", "subgrp", "Subject")))
 })
+
+test_that("estimate_grouplevel - lme4, bootstrapped total coefficients", {
+  skip_if_not_installed("lme4")
+  model <- lme4::lmer(Reaction ~ Days + (1 + Days | Subject), data = lme4::sleepstudy)
+
+  # no uncertainty by default
+  out <- estimate_grouplevel(model, type = "total")
+  expect_false(any(c("SE", "CI_low", "CI_high") %in% colnames(out)))
+
+  set.seed(123)
+  boot <- estimate_grouplevel(model, type = "total", bootstrap = TRUE, iterations = 20)
+  expect_identical(nrow(boot), nrow(out))
+  expect_identical(
+    colnames(boot)[1:8],
+    c("Group", "Level", "Parameter", "Coefficient", "SE", "CI", "CI_low", "CI_high")
+  )
+  expect_equal(boot$Coefficient, out$Coefficient, tolerance = 1e-8)
+  expect_false(anyNA(boot[c("SE", "CI_low", "CI_high")]))
+  expect_true(all(boot$CI_low < boot$CI_high))
+  expect_true(all(boot$SE > 0))
+
+  # nested and crossed grouping factors
+  set.seed(33)
+  data <- lme4::sleepstudy
+  data$grp <- sample(letters[1:3], size = 180, replace = TRUE)
+  data$subgrp <- sample(LETTERS[1:3], size = 180, replace = TRUE)
+  model <- suppressMessages(lme4::lmer(
+    Reaction ~ Days + (1 | grp / subgrp) + (1 | Subject),
+    data = data
+  ))
+  boot <- estimate_grouplevel(model, type = "total", bootstrap = TRUE, iterations = 10, ci = 0.9)
+  expect_false(anyNA(boot$CI_low))
+  expect_identical(unique(boot$CI), 0.9)
+
+  expect_error(
+    estimate_grouplevel(model, type = "random", bootstrap = TRUE),
+    regex = "only available for"
+  )
+  expect_error(
+    estimate_grouplevel(
+      glm(mpg ~ hp, data = mtcars),
+      type = "total",
+      bootstrap = TRUE
+    ),
+    regex = "merMod"
+  )
+})
