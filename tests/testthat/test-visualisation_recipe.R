@@ -186,7 +186,7 @@ test_that("visualization_recipe", {
 
   # Estimate slopes --------------------------------
   x <- estimate_slopes(model, trend = "Sepal.Width")
-  expect_error(modelbased:::.find_aes(x)$aes)
+  expect_error(modelbased:::.find_aes(x)$aes, regexp = "variable was")
 
   x <- estimate_slopes(model, trend = "Sepal.Width", by = "Species")
   # plot(modelbased:::.visualization_recipe(x))

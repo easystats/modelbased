@@ -135,7 +135,7 @@ test_that("estimate_contrast, filterin in `by` and `contrast`", {
       estimate = "average",
       comparison = "(b1 - b3) = (b2 - b4)"
     )
-  })
+  }, regexp = "Selecting specific")
 
   emm <- estimate_means(m, c("sex", "species"), estimate = "average")
 
