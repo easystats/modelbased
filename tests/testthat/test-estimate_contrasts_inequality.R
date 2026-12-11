@@ -204,8 +204,6 @@ test_that("estimate_contrast, marginal effects inequalities", {
   expect_identical(out$Parameter, "island")
 
   # same as:
-  # out <- avg_slopes(m, variables = "bill_dep", by = "island", hypothesis = ~pairwise)
-  # hypotheses(out, hypothesis = ~I(mean(abs(x))))
 
   # inequality with slopes
   out <- estimate_contrasts(m, "bill_dep", by = "island", comparison = "inequality")
