@@ -124,6 +124,14 @@
 #'
 #' @inheritParams estimate_means
 #'
+#' @param ... Other arguments, see `...` in [estimate_means()]. In addition,
+#' `interaction` (e.g., `interaction = c(a = "trt.vs.ctrl", b = "trt.vs.ctrl")`)
+#' computes interaction contrasts, i.e. contrasts of contrasts, with a contrast
+#' method for each variable in `contrast`; see the `interaction` argument of
+#' [emmeans::contrast()]. It is only available for `backend = "emmeans"`. If
+#' `interaction` is used with `backend = "marginaleffects"`,
+#' `estimate_contrasts()` switches to the `emmeans` backend with a message.
+#'
 #' @inherit estimate_means details
 #'
 #' @seealso There is a `plot()` method, which is documented here:
@@ -512,6 +520,17 @@ estimate_contrasts.default <- function(
   # validate input
   estimate <- .validate_estimate_arg(estimate)
   backend <- insight::validate_argument(backend, c("marginaleffects", "emmeans"))
+
+  # interaction contrasts (contrasts of contrasts) with the `interaction`
+  # argument are only available in emmeans, see #510
+  if (backend == "marginaleffects" && "interaction" %in% names(list(...))) {
+    if (verbose) {
+      insight::format_alert(
+        "The `interaction` argument is only supported by `backend = \"emmeans\"`. Switching to the `emmeans` backend."
+      )
+    }
+    backend <- "emmeans"
+  }
 
   # for emmeans, we default to revpairwise, to get consistent signs of contrasts
   # for both backends, see #645

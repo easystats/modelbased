@@ -423,9 +423,10 @@ test_that("estimate_grouplevel - lme4, bootstrapped total coefficients", {
   # no uncertainty by default
   out <- estimate_grouplevel(model, type = "total")
   expect_false(any(c("SE", "CI_low", "CI_high") %in% colnames(out)))
+  expect_identical(estimate_grouplevel(model, type = "total", iterations = NULL), out)
 
   set.seed(123)
-  boot <- estimate_grouplevel(model, type = "total", bootstrap = TRUE, iterations = 20)
+  boot <- estimate_grouplevel(model, type = "total", iterations = 20)
   expect_identical(nrow(boot), nrow(out))
   expect_identical(
     colnames(boot)[1:8],
@@ -445,19 +446,22 @@ test_that("estimate_grouplevel - lme4, bootstrapped total coefficients", {
     Reaction ~ Days + (1 | grp / subgrp) + (1 | Subject),
     data = data
   ))
-  boot <- estimate_grouplevel(model, type = "total", bootstrap = TRUE, iterations = 10, ci = 0.9)
+  boot <- estimate_grouplevel(model, type = "total", iterations = 10, ci = 0.9)
   expect_false(anyNA(boot$CI_low))
   expect_identical(unique(boot$CI), 0.9)
 
+  random <- estimate_grouplevel(model, type = "random", iterations = 10)
+  expect_identical(random$Coefficient, estimate_grouplevel(model, type = "random")$Coefficient)
+  expect_identical(attr(random, "iterations"), 10)
   expect_error(
-    estimate_grouplevel(model, type = "random", bootstrap = TRUE),
-    regex = "only available for"
+    estimate_grouplevel(model, type = "total", iterations = 1),
+    regex = "must be a whole number of at least 2"
   )
   expect_error(
     estimate_grouplevel(
       glm(mpg ~ hp, data = mtcars),
       type = "total",
-      bootstrap = TRUE
+      iterations = 10
     ),
     regex = "merMod"
   )

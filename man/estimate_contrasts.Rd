@@ -30,43 +30,13 @@ estimate_contrasts(model, ...)
 \arguments{
 \item{model}{A statistical model.}
 
-\item{...}{Other arguments passed, for instance, to \code{\link[insight:get_datagrid]{insight::get_datagrid()}},
-to functions from the \strong{emmeans} or \strong{marginaleffects} package, or to process
-Bayesian models via \code{\link[bayestestR:describe_posterior]{bayestestR::describe_posterior()}}. Examples:
-\itemize{
-\item \code{insight::get_datagrid()}: Arguments such as \code{length}, \code{digits} or \code{range}
-can be used to control the (number of) representative values. For integer
-variables, \code{protect_integers} modulates whether these should also be
-treated as numerics, i.e. values can have fractions or not.
-\item \strong{marginaleffects}: Internally used functions are \code{avg_predictions()} for
-means and contrasts, and \code{avg_slope()} for slopes. Therefore, arguments for
-instance like \code{vcov}, \code{equivalence}, \code{df}, \code{slope}, \code{hypothesis} or even
-\code{newdata} can be passed to those functions (note that \code{data} is supported
-as an alias for \code{newdata} for consistency across the \emph{easystats}
-ecosystem). A \code{weights} argument is passed to the \code{wts} argument in
-\code{avg_predictions()} or \code{avg_slopes()}, however, weights can only be applied
-when \code{estimate} is \code{"average"} or \code{"population"} (i.e. for those
-marginalization options that do not use data grids). Other arguments, such
-as \code{re.form} or \code{allow.new.levels}, may be passed to \code{predict()} (which is
-internally used by \emph{marginaleffects}) if supported by that model class.
-\item \strong{emmeans}: Internally used functions are \code{emmeans()} and \code{emtrends()}.
-Additional arguments can be passed to these functions.
-\item Bayesian models: For Bayesian models, parameters are cleaned using
-\code{bayestestR::describe_posterior()}, thus, arguments like, for example,
-\code{centrality}, \code{rope_range}, or \code{test} are passed to that function.
-\item Especially for \code{estimate_contrasts()} with integer focal predictors, for
-which contrasts should be calculated, use argument \code{integer_as_continuous}
-to set the maximum number of unique values in an integer predictor to treat
-that predictor as "discrete integer" or as numeric. For the first case,
-contrasts are calculated between values of the predictor, for the latter,
-contrasts of slopes are calculated. If the integer has more than
-\code{integer_as_continuous} unique values, it is treated as numeric. Defaults
-to \code{5}. Set to \code{TRUE} to always treat integer predictors as continuous.
-\item For count regression models that use an offset term, use \verb{offset = <value>}
-to fix the offset at a specific value. Or use \code{estimate = "average"} or
-\code{estimate = "population"} without specifying the \code{offset}, to average
-predictions over the distribution of the offset (if appropriate).
-}}
+\item{...}{Other arguments, see \code{...} in \code{\link[=estimate_means]{estimate_means()}}. In addition,
+\code{interaction} (e.g., \code{interaction = c(a = "trt.vs.ctrl", b = "trt.vs.ctrl")})
+computes interaction contrasts, i.e. contrasts of contrasts, with a contrast
+method for each variable in \code{contrast}; see the \code{interaction} argument of
+\code{\link[emmeans:contrast]{emmeans::contrast()}}. It is only available for \code{backend = "emmeans"}. If
+\code{interaction} is used with \code{backend = "marginaleffects"},
+\code{estimate_contrasts()} switches to the \code{emmeans} backend with a message.}
 
 \item{contrast}{A character vector indicating the name of the variable(s) for
 which to compute the contrasts, optionally including representative values or

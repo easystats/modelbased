@@ -1,11 +1,27 @@
 # modelbased (devel)
 
+## New functions
+
+* `estimate_dispersion()` and `estimate_zeroinflation()` estimate the dispersion
+  parameter and the zero-inflation probability of a model. They wrap
+  `estimate_means()` and choose `predict` from the model class (#136).
+
 ## Changes
 
-* `estimate_grouplevel(type = "total")` gains the arguments `bootstrap`,
-  `iterations`, `ci` and `use_u`. For *lme4* models, `bootstrap = TRUE` adds
-  standard errors and percentile confidence intervals of the group-level
-  coefficients from `lme4::bootMer()` (see easystats/parameters#894).
+* `estimate_grouplevel(type = "total")` accepts `iterations` for *lme4*
+  models. Set the number of samples to obtain standard errors and percentile
+  confidence intervals from a parametric bootstrap (easystats/parameters#894,
+  @M-Colley).
+
+* `estimate_contrasts()` switches to `backend = "emmeans"`, with a message, when
+  `interaction` is passed to `...`. Interaction contrasts (contrasts of
+  contrasts) are only available in emmeans. Before, the default backend raised
+  an error (#510).
+
+* Removed `author` and `date` from the metadata of the growth mixture model
+  vignette (easystats/easystats#378).
+
+* The package license changed from GPL-3 to MIT (#368).
 
 * `estimate_means()` accepts `predict = "prediction"` for linear models of class
   `lm`. It returns prediction intervals for a new observation, using

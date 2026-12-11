@@ -2097,3 +2097,24 @@ test_that("estimate_contrast, shortcut 'ratio' works", {
   expect_named(out, c("Level1", "Level2", "Ratio", "SE", "CI_low", "CI_high", "z", "p"))
   expect_equal(out$Ratio, 6.14634, tolerance = 1e-4)
 })
+
+test_that("estimate_contrasts() switches to emmeans for `interaction`", {
+  skip_if_not_installed("emmeans")
+  set.seed(1)
+  d <- expand.grid(
+    a = factor(c("n", "h")),
+    b = factor(c("L", "A", "H"), levels = c("L", "A", "H")),
+    c = factor(c("L", "A", "H"), levels = c("L", "A", "H")),
+    rep = 1:4
+  )
+  d$y <- rnorm(nrow(d)) + as.numeric(d$a) * as.numeric(d$b) * as.numeric(d$c)
+  m <- lm(y ~ a * b * c, data = d)
+  int <- c(a = "trt.vs.ctrl", b = "trt.vs.ctrl", c = "trt.vs.ctrl")
+  ref <- estimate_contrasts(m, c("a", "b", "c"), interaction = int, ref = 2, backend = "emmeans")
+  expect_message(
+    out <- estimate_contrasts(m, c("a", "b", "c"), interaction = int, ref = 2),
+    "emmeans"
+  )
+  expect_equal(out$Difference, ref$Difference, tolerance = 1e-6)
+  expect_identical(nrow(out), 4L)
+})
