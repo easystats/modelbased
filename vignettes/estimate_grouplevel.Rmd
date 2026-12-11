@@ -26,12 +26,8 @@ knitr::opts_chunk$set(
 )
 options(digits = 2)
 
-if (!requireNamespace("ggplot2", quietly = TRUE) ||
-  !requireNamespace("see", quietly = TRUE) ||
-  !requireNamespace("lme4", quietly = TRUE) ||
-  !requireNamespace("rtdists", quietly = TRUE) ||
-  !requireNamespace("marginaleffects", quietly = TRUE) ||
-  !requireNamespace("easystats", quietly = TRUE)) {
+pkgs <- c("easystats", "ggplot2", "lme4", "marginaleffects", "rtdists", "see")
+if (!all(vapply(pkgs, requireNamespace, FUN.VALUE = logical(1L), quietly = TRUE))) {
   knitr::opts_chunk$set(eval = FALSE)
 }
 
