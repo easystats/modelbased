@@ -33,7 +33,7 @@ Description: Implements a general interface for model-based estimations
     for a wide variety of models, used in the computation of
     marginal means, contrast analysis and predictions. For a list of supported models,
     see 'insight::supported_models()'.
-License: GPL-3
+License: MIT + file LICENSE
 URL: https://easystats.github.io/modelbased/
 BugReports: https://github.com/easystats/modelbased/issues
 Depends:
