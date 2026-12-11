@@ -1,7 +1,5 @@
 ---
 title: "An Introduction to Growth Mixture Models with brms and easystats"
-author: "The easystats team"
-date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{An Introduction to Growth Mixture Models with brms and easystats}
