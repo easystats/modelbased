@@ -2,6 +2,9 @@
 
 ## Changes
 
+* Removed `author` and `date` from the metadata of the growth mixture model
+  vignette (easystats/easystats#378).
+
 * The package license changed from GPL-3 to MIT (#368).
 
 * `estimate_means()` accepts `predict = "prediction"` for linear models of class
