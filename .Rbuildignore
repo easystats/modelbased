@@ -4,7 +4,6 @@
 ^\.Rproj\.user$
 ^\.travis.yml
 ^\_pkgdown.yml
-^LICENSE
 ^docs/.
 ^paper/.
 ^vignettes/d.
@@ -36,3 +35,4 @@
 ^\.lintr$
 ^tests/testthat/_snaps/.
 ^GEMINI\.md$
+^LICENSE\.md$
