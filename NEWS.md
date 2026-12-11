@@ -2,6 +2,11 @@
 
 ## Changes
 
+* `estimate_contrasts()` switches to `backend = "emmeans"`, with a message, when
+  `interaction` is passed to `...`. Interaction contrasts (contrasts of
+  contrasts) are only available in emmeans. Before, the default backend raised
+  an error (#510).
+
 * Removed `author` and `date` from the metadata of the growth mixture model
   vignette (easystats/easystats#378).
 
