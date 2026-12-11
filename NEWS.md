@@ -1,5 +1,11 @@
 # modelbased (devel)
 
+## New functions
+
+* `estimate_dispersion()` and `estimate_zeroinflation()` estimate the dispersion
+  parameter and the zero-inflation probability of a model. They wrap
+  `estimate_means()` and choose `predict` from the model class (#136).
+
 ## Changes
 
 * `estimate_contrasts()` switches to `backend = "emmeans"`, with a message, when
