@@ -1,3 +1,5 @@
+citation(auto = meta)
+
 bibentry(
   bibtype = "article",
   key = "modelbasedPackage",
