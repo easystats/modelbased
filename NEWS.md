@@ -2,6 +2,11 @@
 
 ## Changes
 
+* `estimate_contrasts()` switches to `backend = "emmeans"`, with a message, when
+  `interaction` is passed to `...`. Interaction contrasts (contrasts of
+  contrasts) are only available in emmeans. Before, the default backend raised
+  an error (#510).
+
 * `estimate_means()` accepts `predict = "prediction"` for linear models of class
   `lm`. It returns prediction intervals for a new observation, using
   `sqrt(SE^2 + sigma^2)` as standard error. Other models give an error (#146).
