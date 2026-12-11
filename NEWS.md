@@ -2,6 +2,8 @@
 
 ## Changes
 
+* The package license changed from GPL-3 to MIT (#368).
+
 * `estimate_means()` accepts `predict = "prediction"` for linear models of class
   `lm`. It returns prediction intervals for a new observation, using
   `sqrt(SE^2 + sigma^2)` as standard error. Other models give an error (#146).
