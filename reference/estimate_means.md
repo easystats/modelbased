@@ -472,6 +472,13 @@ model, `"link"` will give estimations expressed in log-odds
 (probabilities on logit scale) and `"response"` in terms of
 probabilities.
 
+In `estimate_means()`, for linear models of class `lm`,
+`predict = "prediction"` returns prediction intervals for a new
+observation at the focal values. The standard error is then
+`sqrt(SE^2 + sigma^2)`. This is only available with
+`estimate = "typical"` or `"specific"`, and an error is thrown for all
+other models.
+
 To predict distributional parameters (called "dpar" in other packages),
 for instance when using complex formulae in `brms` models, the `predict`
 argument can take the value of the parameter you want to estimate, for
@@ -500,6 +507,46 @@ to specify the assumed variance).
 
 In particular for mixed models, using `"response"` is recommended,
 because averaging across random effects groups is then more accurate.
+
+`bias_correction = TRUE` is passed via `...`. For mixed models, it
+switches to the link-scale approach, also if `predict = "response"`. It
+back-transforms the estimates and the confidence limits with
+`linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)` instead of
+`linkinv(eta)`, where `sigma^2` is a variance. For a log link, this is
+approximately `exp(eta + sigma^2 / 2)`. It changes the results only for
+non-identity links. The correction concerns the link function of the
+model. It does not apply to transformations of the response in the model
+formula, such as `log(y)`. Use the `transform` argument to
+back-transform such predictions.
+
+The correction applies to mixed models, where the back-transformed
+link-scale estimate differs from the population-averaged mean on the
+response scale because of random effects. For models without random
+effects (for instance a Poisson
+[`glm()`](https://rdrr.io/r/stats/glm.html)), the back-transformed
+estimate is already the mean. So no correction is applied, `predict` is
+not changed, and a message says so. Only if you set `sigma` or
+`residual_variance` explicitly, the correction is applied to such
+models, which is not recommended.
+
+For mixed models, `sigma^2` defaults to the total variance of the random
+effects, including observation-level random effects (via
+[`insight::get_variance()`](https://easystats.github.io/insight/reference/get_variance.html);
+for random slopes, the variance is averaged over the covariates). This
+follows the recommendation of the **emmeans** package, which uses the
+combined SD of all random-effect and over-dispersion components to
+estimate population-averaged means (see
+[`vignette("transformations", package = "emmeans")`](https://rvlenth.github.io/emmeans/articles/transformations.html),
+section "CBPP example"). Use `sigma` or `residual_variance` to set
+another value. `bias_correction` is off by default, because this
+variance is not clearly defined for all mixed models.
+
+With `backend = "marginaleffects"`, the link-scale estimate averages
+across the random-effect levels, so it includes the mean of the
+predicted random effects. For **lme4** models, set `re.form = NA` to
+apply the correction to the population-level prediction (random effects
+at zero). With the same variance, this reproduces the bias-adjusted
+estimates of **emmeans** (`bias.adjust = TRUE`).
 
 ## Finite mixture models
 

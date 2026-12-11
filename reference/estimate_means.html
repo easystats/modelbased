@@ -31,7 +31,7 @@ the specific considerations for mixed models.
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.12</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.13</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -482,6 +482,11 @@ the linear predictors. <code>"response"</code> (or <code>NULL</code>) will trans
 of the response variable. Thus for a logistic model, <code>"link"</code> will give
 estimations expressed in log-odds (probabilities on logit scale) and
 <code>"response"</code> in terms of probabilities.</p>
+<p>In <code>estimate_means()</code>, for linear models of class <code>lm</code>, <code>predict = "prediction"</code> returns prediction
+intervals for a new observation at the focal values. The standard error is
+then <code>sqrt(SE^2 + sigma^2)</code>. This is only available with
+<code>estimate = "typical"</code> or <code>"specific"</code>, and an error is thrown for all other
+models.</p>
 <p>To predict distributional parameters (called "dpar" in other packages), for
 instance when using complex formulae in <code>brms</code> models, the <code>predict</code> argument
 can take the value of the parameter you want to estimate, for instance
@@ -508,6 +513,38 @@ bias (and optionally pass a sensible value to <code>residual_variance</code> to 
 the assumed variance).</p>
 <p>In particular for mixed models, using <code>"response"</code> is recommended, because
 averaging across random effects groups is then more accurate.</p>
+<p><code>bias_correction = TRUE</code> is passed via <code>...</code>. For mixed models, it switches
+to the link-scale approach, also if <code>predict = "response"</code>. It
+back-transforms the estimates and the confidence limits with
+<code>linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)</code> instead of <code>linkinv(eta)</code>,
+where <code>sigma^2</code> is a variance. For a log link, this is approximately
+<code>exp(eta + sigma^2 / 2)</code>. It changes the results only for non-identity links.
+The correction concerns the link function of the model. It does not apply to
+transformations of the response in the model formula, such as <code>log(y)</code>. Use
+the <code>transform</code> argument to back-transform such predictions.</p>
+<p>The correction applies to mixed models, where the back-transformed
+link-scale estimate differs from the population-averaged mean on the
+response scale because of random effects. For models without random effects
+(for instance a Poisson <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm()</a></code>), the back-transformed estimate is already
+the mean. So no correction is applied, <code>predict</code> is not changed, and a
+message says so. Only if you set <code>sigma</code> or <code>residual_variance</code> explicitly,
+the correction is applied to such models, which is not recommended.</p>
+<p>For mixed models, <code>sigma^2</code> defaults to the total variance of the random
+effects, including observation-level random effects (via
+<code><a href="https://easystats.github.io/insight/reference/get_variance.html" class="external-link">insight::get_variance()</a></code>; for random slopes, the variance is averaged over
+the covariates). This follows the recommendation of the <strong>emmeans</strong> package,
+which uses the combined SD of all random-effect and over-dispersion
+components to estimate population-averaged means (see
+<code><a href="https://rvlenth.github.io/emmeans/articles/transformations.html" class="external-link">vignette("transformations", package = "emmeans")</a></code>, section "CBPP example").
+Use <code>sigma</code> or <code>residual_variance</code> to set another value.
+<code>bias_correction</code> is off by default, because this variance is not clearly
+defined for all mixed models.</p>
+<p>With <code>backend = "marginaleffects"</code>, the link-scale estimate averages across
+the random-effect levels, so it includes the mean of the predicted random
+effects. For <strong>lme4</strong> models, set <code>re.form = NA</code> to apply the correction to
+the population-level prediction (random effects at zero). With the same
+variance, this reproduces the bias-adjusted estimates of <strong>emmeans</strong>
+(<code>bias.adjust = TRUE</code>).</p>
 </div>
 
     </div>

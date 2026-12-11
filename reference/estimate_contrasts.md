@@ -754,6 +754,14 @@ model, `"link"` will give estimations expressed in log-odds
 (probabilities on logit scale) and `"response"` in terms of
 probabilities.
 
+In
+[`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md),
+for linear models of class `lm`, `predict = "prediction"` returns
+prediction intervals for a new observation at the focal values. The
+standard error is then `sqrt(SE^2 + sigma^2)`. This is only available
+with `estimate = "typical"` or `"specific"`, and an error is thrown for
+all other models.
+
 To predict distributional parameters (called "dpar" in other packages),
 for instance when using complex formulae in `brms` models, the `predict`
 argument can take the value of the parameter you want to estimate, for
@@ -782,6 +790,46 @@ to specify the assumed variance).
 
 In particular for mixed models, using `"response"` is recommended,
 because averaging across random effects groups is then more accurate.
+
+`bias_correction = TRUE` is passed via `...`. For mixed models, it
+switches to the link-scale approach, also if `predict = "response"`. It
+back-transforms the estimates and the confidence limits with
+`linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)` instead of
+`linkinv(eta)`, where `sigma^2` is a variance. For a log link, this is
+approximately `exp(eta + sigma^2 / 2)`. It changes the results only for
+non-identity links. The correction concerns the link function of the
+model. It does not apply to transformations of the response in the model
+formula, such as `log(y)`. Use the `transform` argument to
+back-transform such predictions.
+
+The correction applies to mixed models, where the back-transformed
+link-scale estimate differs from the population-averaged mean on the
+response scale because of random effects. For models without random
+effects (for instance a Poisson
+[`glm()`](https://rdrr.io/r/stats/glm.html)), the back-transformed
+estimate is already the mean. So no correction is applied, `predict` is
+not changed, and a message says so. Only if you set `sigma` or
+`residual_variance` explicitly, the correction is applied to such
+models, which is not recommended.
+
+For mixed models, `sigma^2` defaults to the total variance of the random
+effects, including observation-level random effects (via
+[`insight::get_variance()`](https://easystats.github.io/insight/reference/get_variance.html);
+for random slopes, the variance is averaged over the covariates). This
+follows the recommendation of the **emmeans** package, which uses the
+combined SD of all random-effect and over-dispersion components to
+estimate population-averaged means (see
+[`vignette("transformations", package = "emmeans")`](https://rvlenth.github.io/emmeans/articles/transformations.html),
+section "CBPP example"). Use `sigma` or `residual_variance` to set
+another value. `bias_correction` is off by default, because this
+variance is not clearly defined for all mixed models.
+
+With `backend = "marginaleffects"`, the link-scale estimate averages
+across the random-effect levels, so it includes the mean of the
+predicted random effects. For **lme4** models, set `re.form = NA` to
+apply the correction to the population-level prediction (random effects
+at zero). With the same variance, this reproduces the bias-adjusted
+estimates of **emmeans** (`bias.adjust = TRUE`).
 
 ## Uncertainty estimation (standard errors and confidence intervals)
 
@@ -1203,9 +1251,9 @@ estimate_contrasts(model)
 #> 
 #> Level1 | Level2 | Median |         95% CI |     pd |          ROPE | % in ROPE
 #> ------------------------------------------------------------------------------
-#> 6      | 4      |  -2.23 | [-5.90,  1.34] | 89.40% | [-0.10, 0.10] |     2.13%
-#> 8      | 4      |  -4.82 | [-8.43, -1.18] | 99.33% | [-0.10, 0.10] |        0%
-#> 8      | 6      |  -2.55 | [-5.35,  0.21] | 96.70% | [-0.10, 0.10] |     1.08%
+#> 6      | 4      |  -2.16 | [-5.69,  1.30] | 89.30% | [-0.10, 0.10] |     2.37%
+#> 8      | 4      |  -4.72 | [-8.25, -1.19] | 99.35% | [-0.10, 0.10] |        0%
+#> 8      | 6      |  -2.57 | [-5.28,  0.29] | 96.38% | [-0.10, 0.10] |     0.74%
 #> 
 #> Variable predicted: mpg
 #> Predictors contrasted: cyl
@@ -1217,18 +1265,18 @@ estimate_contrasts(model, by = "wt", length = 4)
 #> 
 #> Level1 | Level2 |   wt | Median |          95% CI |     pd |          ROPE | % in ROPE
 #> --------------------------------------------------------------------------------------
-#> 6      | 4      | 1.51 |  -6.05 | [-14.94,  3.33] | 89.90% | [-0.10, 0.10] |     0.89%
-#> 8      | 4      | 1.51 | -10.01 | [-15.18, -4.77] |   100% | [-0.10, 0.10] |        0%
-#> 8      | 6      | 1.51 |  -3.95 | [-14.47,  5.84] | 79.67% | [-0.10, 0.10] |     1.18%
-#> 6      | 4      | 2.82 |  -3.16 | [ -6.41,  0.25] | 96.53% | [-0.10, 0.10] |     0.95%
-#> 8      | 4      | 2.82 |  -6.05 | [ -9.35, -2.62] | 99.90% | [-0.10, 0.10] |        0%
-#> 8      | 6      | 2.82 |  -2.86 | [ -6.63,  0.64] | 94.75% | [-0.10, 0.10] |     1.16%
-#> 6      | 4      | 4.12 |  -0.22 | [ -8.12,  7.44] | 52.05% | [-0.10, 0.10] |     1.87%
-#> 8      | 4      | 4.12 |  -2.01 | [ -7.48,  3.29] | 77.53% | [-0.10, 0.10] |     1.95%
-#> 8      | 6      | 4.12 |  -1.80 | [ -7.61,  4.26] | 73.22% | [-0.10, 0.10] |     2.13%
-#> 6      | 4      | 5.42 |   2.75 | [-12.82, 17.23] | 63.82% | [-0.10, 0.10] |     0.97%
-#> 8      | 4      | 5.42 |   1.99 | [ -7.20, 10.88] | 67.45% | [-0.10, 0.10] |     1.61%
-#> 8      | 6      | 5.42 |  -0.62 | [-13.32, 12.49] | 54.65% | [-0.10, 0.10] |     1.42%
+#> 6      | 4      | 1.51 |  -5.99 | [-15.40,  3.03] | 90.22% | [-0.10, 0.10] |     0.79%
+#> 8      | 4      | 1.51 | -10.04 | [-15.07, -4.84] |   100% | [-0.10, 0.10] |        0%
+#> 8      | 6      | 1.51 |  -3.98 | [-13.92,  6.11] | 79.00% | [-0.10, 0.10] |     1.42%
+#> 6      | 4      | 2.82 |  -3.08 | [ -6.43,  0.22] | 96.80% | [-0.10, 0.10] |     0.61%
+#> 8      | 4      | 2.82 |  -5.97 | [ -9.14, -2.70] | 99.92% | [-0.10, 0.10] |        0%
+#> 8      | 6      | 2.82 |  -2.88 | [ -6.29,  0.80] | 94.55% | [-0.10, 0.10] |     1.08%
+#> 6      | 4      | 4.12 |  -0.02 | [ -7.76,  7.23] | 50.15% | [-0.10, 0.10] |     2.00%
+#> 8      | 4      | 4.12 |  -1.87 | [ -7.32,  3.49] | 75.95% | [-0.10, 0.10] |     2.74%
+#> 8      | 6      | 4.12 |  -1.74 | [ -7.67,  4.28] | 72.12% | [-0.10, 0.10] |     2.50%
+#> 6      | 4      | 5.42 |   2.86 | [-12.53, 17.26] | 65.10% | [-0.10, 0.10] |     0.89%
+#> 8      | 4      | 5.42 |   2.30 | [ -7.18, 11.09] | 68.40% | [-0.10, 0.10] |     1.82%
+#> 8      | 6      | 5.42 |  -0.66 | [-13.73, 12.39] | 53.35% | [-0.10, 0.10] |     1.03%
 #> 
 #> Variable predicted: mpg
 #> Predictors contrasted: cyl
@@ -1245,15 +1293,15 @@ estimate_contrasts(model, by = "Petal.Length = [sd]", test = "bf")
 #> 
 #> Level1     | Level2     |   BF | Petal.Length | Median |         95% CI
 #> -----------------------------------------------------------------------
-#> versicolor | setosa     | 1.00 |         1.99 |  -1.73 | [-2.09, -1.38]
-#> virginica  | setosa     | 1.00 |         1.99 |  -2.15 | [-2.68, -1.64]
-#> virginica  | versicolor | 1.00 |         1.99 |  -0.42 | [-0.63, -0.21]
-#> versicolor | setosa     | 1.00 |         3.76 |  -1.73 | [-2.09, -1.38]
-#> virginica  | setosa     | 1.00 |         3.76 |  -2.15 | [-2.68, -1.64]
-#> virginica  | versicolor | 1.00 |         3.76 |  -0.42 | [-0.63, -0.21]
-#> versicolor | setosa     | 1.00 |         5.52 |  -1.73 | [-2.09, -1.38]
-#> virginica  | setosa     | 1.00 |         5.52 |  -2.15 | [-2.68, -1.64]
-#> virginica  | versicolor | 1.00 |         5.52 |  -0.42 | [-0.63, -0.21]
+#> versicolor | setosa     | 1.00 |         1.99 |  -1.72 | [-2.08, -1.38]
+#> virginica  | setosa     | 1.00 |         1.99 |  -2.14 | [-2.67, -1.62]
+#> virginica  | versicolor | 1.00 |         1.99 |  -0.41 | [-0.62, -0.20]
+#> versicolor | setosa     | 1.00 |         3.76 |  -1.72 | [-2.08, -1.38]
+#> virginica  | setosa     | 1.00 |         3.76 |  -2.14 | [-2.67, -1.62]
+#> virginica  | versicolor | 1.00 |         3.76 |  -0.41 | [-0.62, -0.20]
+#> versicolor | setosa     | 1.00 |         5.52 |  -1.72 | [-2.08, -1.38]
+#> virginica  | setosa     | 1.00 |         5.52 |  -2.14 | [-2.67, -1.62]
+#> virginica  | versicolor | 1.00 |         5.52 |  -0.41 | [-0.62, -0.20]
 #> 
 #> Variable predicted: Sepal.Width
 #> Predictors contrasted: Species
