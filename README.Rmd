@@ -102,6 +102,8 @@ Access the package [**documentation**](https://easystats.github.io/modelbased/),
 * [How to use mixed models to estimate individuals' scores](https://easystats.github.io/modelbased/articles/estimate_grouplevel.html)
 * [Visualize effects and interactions](https://easystats.github.io/modelbased/articles/estimate_relation.html)
 
+Plotting functions are available through the [**see** package](https://easystats.github.io/see/articles/modelbased.html).
+
 ## Features
 
 The core idea behind the **modelbased** package is that statistical models often contain a lot more insights than what you get from simply looking at the model parameters. In many cases, like models with multiple interactions, non-linear effects, non-standard families, complex random effect structures, the parameters can be hard to interpret. This is where the **modelbased** package comes in.
