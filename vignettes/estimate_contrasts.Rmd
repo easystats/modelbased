@@ -48,6 +48,10 @@ omnibus tests (like ANOVAs) with specific pairwise comparisons.
 Let's start with the simple linear model from the previous tutorial:
 
 ```{r}
+#| fig.alt: >-
+#|   Point plot of the estimated mean Sepal.Width for setosa, versicolor and
+#|   virginica, with 95% confidence intervals as vertical bars. Setosa has
+#|   the highest mean.
 library(ggplot2)
 library(modelbased)
 data(iris)
@@ -89,6 +93,10 @@ We can visualize these means and pairwise contrasts together using a
 **lighthouse plot**:
 
 ```{r}
+#| fig.alt: >-
+#|   Lighthouse plot. Black points with 95% confidence intervals show the
+#|   estimated Sepal.Width mean per species. Grey beams between the species
+#|   show the confidence intervals of the pairwise differences.
 plot(contrasts, estimate_means(model, by = "Species")) +
   theme_minimal()
 ```
@@ -108,6 +116,10 @@ Using our interaction model above, we compute the species contrasts across 100
 equally spaced values of `Petal.Width` and visualize the resulting trajectories:
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of the pairwise species differences in Sepal.Width across
+#|   Petal.Width, with one colored line and 95% confidence ribbon per
+#|   contrast and a dashed reference line at 0.
 contrasts <- estimate_contrasts(
   model,
   contrast = "Species",

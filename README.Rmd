@@ -127,6 +127,10 @@ These functions are based on important statistical concepts, like [data grids](h
 Check-out the function [**documentation**](https://easystats.github.io/modelbased/reference/estimate_means.html) and [**this vignette**](https://easystats.github.io/modelbased/articles/estimate_means.html) for a detailed walkthrough on *marginal means*.
 
 ```{r}
+#| fig.alt: >-
+#|   Violin plots of Sepal.Width for the three iris species with jittered
+#|   points, estimated mean confidence intervals in white, and a black line
+#|   connecting the estimated means.
 library(modelbased)
 library(ggplot2)
 
@@ -158,6 +162,9 @@ ggplot(iris, aes(x = Species, y = Sepal.Width)) +
 You can also get a "quick" plot using the `plot()` function:
 
 ```{r}
+#| fig.alt: >-
+#|   Quick plot of the estimated mean Sepal.Width per iris species with
+#|   confidence intervals, drawn with plot() on the estimate_means output.
 plot(means)
 ```
 
@@ -181,6 +188,10 @@ contrasts
 
 
 ```{r, echo = FALSE}
+#| fig.alt: >-
+#|   Plot of pairwise contrasts between iris species in Sepal.Width with
+#|   confidence intervals, drawn over the estimated means per species, in
+#|   the modern theme.
 library(see)
 
 plot(contrasts, estimate_means(model, by = "Species")) +
@@ -207,6 +218,10 @@ print(difference, table_width = Inf)
 ```
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of the difference in Sepal.Width between species pairs
+#|   across Petal.Length, one colored line and confidence band per
+#|   contrast, with a dashed line at zero.
 # Recompute contrasts with a higher precision (for a smoother plot)
 contrasts <- estimate_contrasts(
   model,
@@ -241,6 +256,10 @@ ggplot(contrasts, aes(x = Petal.Length, y = Difference, )) +
 Check-out [**this vignette**](https://easystats.github.io/modelbased/articles/visualisation_matrix.html) for a detailed walkthrough on *visualisation matrices*.
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Length against Petal.Length with points filled
+#|   by Petal.Width and predicted lines at Petal.Width values from -1 to +1
+#|   SD, colored on a viridis scale.
 # 1. Fit model and get visualization matrix
 model <- lm(Sepal.Length ~ Petal.Length * Petal.Width, data = iris)
 
@@ -278,6 +297,10 @@ ggplot(iris, aes(x = Petal.Length, y = Sepal.Length)) +
 Check-out [**this vignette**](https://easystats.github.io/modelbased/articles/estimate_response.html) for a detailed walkthrough on *predictions*.
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of predicted against true Petal.Length for model 1 in
+#|   blue and model 2 in red, with a dashed diagonal identity line marking
+#|   perfect predictions.
 # Fit model 1 and predict the response variable
 model1 <- lm(Petal.Length ~ Sepal.Length, data = iris)
 pred1 <- estimate_expectation(model1)
@@ -313,6 +336,10 @@ ggplot(data = pred1, aes(x = Petal.Length, y = Predicted)) +
 See [**this vignette**](https://easystats.github.io/modelbased/articles/estimate_grouplevel.html) for more information.
 
 ```{r}
+#| fig.alt: >-
+#|   Horizontal point-range plot of group-level random effects with
+#|   confidence intervals for the three cyl groups, one panel per
+#|   parameter, with a dashed reference line at zero.
 library(lme4)
 
 model <- lmer(mpg ~ drat + (1 + drat | cyl), data = mtcars)
@@ -337,6 +364,10 @@ Check-out [**this vignette**](https://easystats.github.io/modelbased/articles/es
 
 <!-- TODO: currently fails with emmeans 1.8.0 //-->
 ```{r}
+#| fig.alt: >-
+#|   Two stacked plots. Top: predicted Sepal.Width across Petal.Length from
+#|   a GAM. Bottom: the estimated slope across Petal.Length with a dashed
+#|   line at zero.
 library(patchwork)
 
 # Fit a non-linear General Additive Model (GAM)
@@ -363,6 +394,10 @@ plot(estimate_relation(model, length = 200)) /
 - **Solution**: You can apply `describe_nonlinear()` on a predicted relationship that will return the different parts of increase and decrease.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Sepal.Width across Petal.Length from a
+#|   quadratic model, with a confidence ribbon and the original data points
+#|   overlaid.
 model <- lm(Sepal.Width ~ poly(Petal.Length, 2), data = iris)
 
 # 1. Visualize
@@ -394,6 +429,10 @@ Also referred to as **Johnson-Neyman intervals**, this plot shows how the effect
 For instance, the plot below shows that the effect of `hp` (the y-axis) is significantly negative only when `wt` is low (`< ~4`).
 
 ```{r}
+#| fig.alt: >-
+#|   Plot of the slope of hp across values of wt for the lm with an hp by
+#|   wt interaction, showing the confidence interval. The effect is
+#|   negative only at low wt.
 model <- lm(mpg ~ hp * wt, data = mtcars)
 
 slopes <- estimate_slopes(model, trend = "hp", by = "wt", length = 200)
@@ -408,6 +447,10 @@ Aside from plotting the coefficient of each random effect (as done [here](https:
 Let's model the reaction time with the number of days of sleep deprivation as fixed effect and the participants as random intercept.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Reaction time across Days, one line per Subject
+#|   from random intercepts, all parallel, with the confidence ribbon made
+#|   transparent.
 library(lme4)
 
 model <- lmer(Reaction ~ Days + (1 | Subject), data = sleepstudy)
@@ -420,6 +463,10 @@ plot(preds, ribbon = list(alpha = 0)) # Make CI ribbon transparent for clarity
 As we can see, each participant has a different "intercept" (starting point on the y-axis), but all their slopes are the same: this is because the only slope is the "general" one estimated across all participants by the fixed effect. Let's address that and allow the slope to vary for each participant too.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Reaction time across Days, one line per Subject
+#|   with random intercepts and slopes, so slopes differ between subjects,
+#|   with faint confidence ribbons.
 model <- lmer(Reaction ~ Days + (1 + Days | Subject), data = sleepstudy)
 
 preds <- estimate_relation(model, include_random = TRUE)
@@ -430,6 +477,10 @@ plot(preds, ribbon = list(alpha = 0.1))
 As we can see, the effect is now different for all participants. Let's plot, on top of that, the "fixed" effect estimated across all these individual effects.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Reaction time across Days per Subject, with the
+#|   fixed-effect prediction as a thick black line and its confidence band
+#|   drawn on top.
 fixed_pred <- estimate_relation(model) # This time, include_random is FALSE (default)
 
 plot(preds, ribbon = list(alpha = 0)) + # Previous plot
