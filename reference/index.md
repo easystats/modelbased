@@ -7,6 +7,9 @@
   : Describe the smooth term (for GAMs) or non-linear predictors
 - [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)
   : Estimate Marginal Contrasts
+- [`estimate_dispersion()`](https://easystats.github.io/modelbased/reference/estimate_dispersion.md)
+  [`estimate_zeroinflation()`](https://easystats.github.io/modelbased/reference/estimate_dispersion.md)
+  : Estimate the dispersion or zero-inflation component of a model
 - [`estimate_expectation()`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)
   [`estimate_link()`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)
   [`estimate_prediction()`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)

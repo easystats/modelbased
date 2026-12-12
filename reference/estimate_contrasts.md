@@ -56,57 +56,17 @@ estimate_contrasts(
 
 - ...:
 
-  Other arguments passed, for instance, to
-  [`insight::get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html),
-  to functions from the **emmeans** or **marginaleffects** package, or
-  to process Bayesian models via
-  [`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html).
-  Examples:
-
-  - [`insight::get_datagrid()`](https://easystats.github.io/insight/reference/get_datagrid.html):
-    Arguments such as `length`, `digits` or `range` can be used to
-    control the (number of) representative values. For integer
-    variables, `protect_integers` modulates whether these should also be
-    treated as numerics, i.e. values can have fractions or not.
-
-  - **marginaleffects**: Internally used functions are
-    `avg_predictions()` for means and contrasts, and `avg_slope()` for
-    slopes. Therefore, arguments for instance like `vcov`,
-    `equivalence`, `df`, `slope`, `hypothesis` or even `newdata` can be
-    passed to those functions (note that `data` is supported as an alias
-    for `newdata` for consistency across the *easystats* ecosystem). A
-    `weights` argument is passed to the `wts` argument in
-    `avg_predictions()` or `avg_slopes()`, however, weights can only be
-    applied when `estimate` is `"average"` or `"population"` (i.e. for
-    those marginalization options that do not use data grids). Other
-    arguments, such as `re.form` or `allow.new.levels`, may be passed to
-    [`predict()`](https://rdrr.io/r/stats/predict.html) (which is
-    internally used by *marginaleffects*) if supported by that model
-    class.
-
-  - **emmeans**: Internally used functions are `emmeans()` and
-    `emtrends()`. Additional arguments can be passed to these functions.
-
-  - Bayesian models: For Bayesian models, parameters are cleaned using
-    [`bayestestR::describe_posterior()`](https://easystats.github.io/bayestestR/reference/describe_posterior.html),
-    thus, arguments like, for example, `centrality`, `rope_range`, or
-    `test` are passed to that function.
-
-  - Especially for `estimate_contrasts()` with integer focal predictors,
-    for which contrasts should be calculated, use argument
-    `integer_as_continuous` to set the maximum number of unique values
-    in an integer predictor to treat that predictor as "discrete
-    integer" or as numeric. For the first case, contrasts are calculated
-    between values of the predictor, for the latter, contrasts of slopes
-    are calculated. If the integer has more than `integer_as_continuous`
-    unique values, it is treated as numeric. Defaults to `5`. Set to
-    `TRUE` to always treat integer predictors as continuous.
-
-  - For count regression models that use an offset term, use
-    `offset = <value>` to fix the offset at a specific value. Or use
-    `estimate = "average"` or `estimate = "population"` without
-    specifying the `offset`, to average predictions over the
-    distribution of the offset (if appropriate).
+  Other arguments, see `...` in
+  [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md).
+  In addition, `interaction` (e.g.,
+  `interaction = c(a = "trt.vs.ctrl", b = "trt.vs.ctrl")`) computes
+  interaction contrasts, i.e. contrasts of contrasts, with a contrast
+  method for each variable in `contrast`; see the `interaction` argument
+  of
+  [`emmeans::contrast()`](https://rvlenth.github.io/emmeans/reference/contrast.html).
+  It is only available for `backend = "emmeans"`. If `interaction` is
+  used with `backend = "marginaleffects"`, `estimate_contrasts()`
+  switches to the `emmeans` backend with a message.
 
 - contrast:
 
