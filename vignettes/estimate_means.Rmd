@@ -69,7 +69,7 @@ ggplot(iris, aes(x = Species, y = Sepal.Width, fill = Species)) +
   theme_modern()
 ```
 
-However, **raw (unadjusted) means** can be misleading when group sizes are unbalanced or when predictors covary with other variables in the dataset, creating a confounding influence on the group averages.
+However, **raw (unadjusted) means** ignore all other variables in the dataset. They are unbiased estimates of the group means. They can mislead when the groups differ in other variables that also relate to the outcome, for example a second factor with unequal group sizes per level, or a covariate. These variables then confound the group averages.
 
 **How can we account for other variables while estimating group means?**
 

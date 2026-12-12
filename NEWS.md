@@ -13,6 +13,10 @@
   contrasts) are only available in emmeans. Before, the default backend raised
   an error (#510).
 
+* The `estimate_means()` vignette states that raw means are unbiased estimates
+  of the group means. They mislead when groups differ in other variables that
+  relate to the outcome (easystats/bayestestR#630).
+
 * Removed `author` and `date` from the metadata of the growth mixture model
   vignette (easystats/easystats#378).
 
