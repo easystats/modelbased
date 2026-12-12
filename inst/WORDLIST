@@ -78,6 +78,7 @@ Wemrell
 Wiernik
 al
 analysing
+barthtot
 behaviour
 bootES
 brglm
@@ -90,11 +91,13 @@ coefficients’
 conditionspeed
 confounder
 coxme
+cyl
 d'être
 dat
 datagrid
 datawizard
 de
+dep
 diag
 doi
 dpar
@@ -128,6 +131,7 @@ loess
 marginaleffects
 mattansb
 meaned
+modelbased
 modelisation
 modelled
 modelling
@@ -136,14 +140,17 @@ nnet
 ol
 onwards
 partialled
+phq
 pre
 pscl
+relat
 rOpenSci
 raison
 residualized
 residualizes
 rootSolve
 rstanarm
+setosa
 spinoff
 ssmph
 summarises

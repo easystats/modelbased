@@ -155,6 +155,10 @@ d$class <- as.factor(d$Predicted)
 Now we can visualize the average QoL trajectories for each latent class. This is the most intuitive way to understand the results of a GMM.
 
 ```{r, fig.align='center', message=FALSE, warning=FALSE}
+#| fig.alt: >-
+#|   Scatter plot of QoL against time point (pre-op, 6 months, 12 months) with
+#|   jittered points and a linear fit with confidence band per latent class.
+#|   Class 1 starts lower and improves, class 2 stays high.
 ggplot(d, aes(x = as.numeric(time), y = QoL, color = class, fill = class)) +
   geom_smooth(method = "lm") +
   geom_point(alpha = 0.3, position = position_jitter(width = 0.1)) +

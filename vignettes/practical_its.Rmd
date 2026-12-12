@@ -93,6 +93,10 @@ dat$event <- factor(dat$event, labels = c("Pre-Event", "Post-Event"))
 First, let's visualize the data to see the intervention's effect. We can clearly see both the immediate jump at day 200 and the change in trend afterward.
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of simulated outcome against time in days, with a linear
+#|   regression line and band per period. The pre-event and post-event
+#|   lines differ in level and slope at the intervention on day 200.
 library(ggplot2)
 library(see)
 

@@ -57,6 +57,10 @@ parameters(model)
 The most straightforward way of representing this model is to plot the raw data points and add a regression line using `geom_smooth()` from **ggplot2**:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Width against Sepal.Length for the iris data
+#|   with a linear regression line and confidence band. The line slopes
+#|   downward.
 ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width)) +
   geom_point() +
   geom_smooth(method = "lm") +
@@ -82,6 +86,10 @@ vizdata
 Now that we have our *x* and *y* coordinates, we can overlay the regression line onto the raw data points:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Width against Sepal.Length for the iris data
+#|   with a red regression line drawn from predicted values at two
+#|   Sepal.Length points, matching the geom_smooth line.
 ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width)) +
   geom_point() +
   geom_line(data = vizdata, aes(y = Predicted), linewidth = 1, color = "red") +
@@ -106,6 +114,10 @@ Once we account for species differences, the relationship between `Sepal.Length`
 We can visualize this population-level fixed effect using the same workflow as above. Instead of base R's `predict()`, we use [`get_predicted()`](https://easystats.github.io/insight/reference/get_predicted.html) from **insight**, which automatically handles missing random-effects columns in `vizdata` (setting `re.form = NA`) and returns a clean prediction vector:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Width against Sepal.Length, points colored by
+#|   Species, with one black line for the mixed model fixed effect. The
+#|   line slopes upward.
 vizdata <- get_datagrid(iris["Sepal.Length"])
 vizdata$Predicted <- get_predicted(model, vizdata)
 
@@ -140,6 +152,10 @@ When more than one variable is specified in `by`, `get_datagrid()` generates all
 Let's visualize the separate regression lines for each level of `Species`:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Width against Sepal.Length colored by Species,
+#|   with one model-predicted line per species. The setosa line extends
+#|   beyond its observed Sepal.Length range.
 model <- lm(Sepal.Width ~ Sepal.Length * Species, data = iris)
 
 vizdata <- get_datagrid(iris, by = c("Sepal.Length", "Species"), length = 5)
@@ -157,6 +173,10 @@ ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width, color = Species)) +
 In the plot above, the regression lines are extrapolated beyond the observed range of `Sepal.Length` within each species (most noticeably for the red *setosa* line). Setting `preserve_range = TRUE` restricts each group's grid to its observed range in the original data (increasing `length` ensures smooth lines right up to the group boundaries):
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Width against Sepal.Length colored by Species,
+#|   with one predicted line per species. Each line is limited to the
+#|   observed Sepal.Length range of its species.
 vizdata <- get_datagrid(
   iris,
   by = c("Sepal.Length", "Species"),
@@ -192,6 +212,10 @@ vizdata$Predicted <- get_predicted(model, vizdata)
 We can then plot the resulting lines, coloring them by `Petal.Width`:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Length against Petal.Length, points colored by
+#|   Petal.Width on a viridis scale, with five predicted lines, one per
+#|   Petal.Width value.
 ggplot(iris, aes(x = Petal.Length, y = Sepal.Length, color = Petal.Width)) +
   geom_point() +
   geom_line(data = vizdata, aes(y = Predicted, group = Petal.Width), linewidth = 1) +
@@ -203,6 +227,10 @@ ggplot(iris, aes(x = Petal.Length, y = Sepal.Length, color = Petal.Width)) +
 Such plots often become easier to interpret when the moderator values are expressed in standard deviations from the mean:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Length against Petal.Length with points filled
+#|   by Petal.Width and predicted lines colored by Petal.Width in standard
+#|   deviations from the mean, on a viridis scale.
 vizdata$Petal.Width <- effectsize::format_standardize(
   vizdata$Petal.Width,
   reference = iris$Petal.Width
@@ -256,6 +284,10 @@ get_datagrid(model, length = 5, include_random = TRUE)
 In the numeric interaction plot above, the 5 equally spaced values of `Petal.Width` correspond to arbitrary fractions of standard deviations. If we instead want clean, standardized increments (such as $-1\text{ SD}$, the mean, and $+1\text{ SD}$, or steps from $-2\text{ SD}$ to $+2\text{ SD}$), we can use the `[sd]` shortcut (or `range = "sd"`) directly in `get_datagrid()` or `estimate_relation()`:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Length against Petal.Length with points filled
+#|   by Petal.Width and predicted lines for Petal.Width at -2 to +2
+#|   standard deviations from the mean, on a viridis scale.
 model <- lm(Sepal.Length ~ Petal.Length * Petal.Width, data = iris)
 
 vizdata <- estimate_relation(

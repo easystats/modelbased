@@ -245,6 +245,11 @@ Finally, we may want to have a clearer picture of how the different strata vary,
 The following code shows the predicted average quality of life scores for the different groups.
 
 ```{r}
+#| fig.alt: >-
+#|   Point plot of predicted quality of life with confidence intervals for
+#|   each combination of gender, employment status and age group, from the
+#|   null model. Employed men up to 40 score highest, unemployed women aged
+#|   65+ lowest.
 predictions <- estimate_means(
   m_null,
   by = c("gender", "employed", "age"),
@@ -306,6 +311,10 @@ In the MAIHDA framework, a specific measure of intersectionality is the _strata-
 We can easily compute the strata-level residuals using the `estimate_grouplevel()` function. **Important**: We need to calculate these residuals for the *intersectional interaction* (full) model, not for the *null* model.
 
 ```{r}
+#| fig.alt: >-
+#|   Horizontal point-range plot of strata-level residuals with confidence
+#|   intervals for each gender, employment and age stratum of the full
+#|   model. All residuals lie close to zero.
 strata_residuals <- estimate_grouplevel(m_full)
 
 strata_residuals

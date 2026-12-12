@@ -75,6 +75,9 @@ Let's move on to a more complex example with an interaction between a numeric an
 ### Predictions
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Sepal.Width across Sepal.Length with one colored line
+#|   and confidence band per Species. The slopes differ between species.
 m <- lm(Sepal.Width ~ Sepal.Length * Species, data = iris)
 pred <- estimate_means(m, c("Sepal.Length", "Species"))
 plot(pred)
@@ -85,6 +88,10 @@ plot(pred)
 We can see that the slope of `Sepal.Length` is different within each group of `Species`.
 
 ```{r echo=FALSE}
+#| fig.alt: >-
+#|   Same prediction lines by Species, with orange dashed horizontal and vertical
+#|   segments and a solid orange diagonal per line that show each slope. Title:
+#|   linear trend of Sepal.Length by Species.
 library(ggplot2)
 p <- plot(pred)
 dat <- as.data.frame(pred)
@@ -200,6 +207,9 @@ In the next example, we have `Petal.Width` as second interaction term, thus we s
 ### Predictions
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted Sepal.Width across Petal.Length as three lines with confidence
+#|   bands, for Petal.Width at the mean and one SD below and above the mean.
 m <- lm(Sepal.Width ~ Petal.Length * Petal.Width, data = iris)
 pred <- estimate_means(m, c("Petal.Length", "Petal.Width=[sd]"))
 plot(pred)
@@ -226,6 +236,9 @@ Another way to handle models with two numeric variables in an interaction is to 
 Let's look at an example. We first plot the predicted values of `Income` for `Murder` at different values of `Illiteracy`.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted Income across Murder with a line and confidence band for each
+#|   value of Illiteracy, shown as a continuous color gradient.
 states <- as.data.frame(state.x77)
 states$HSGrad <- states$`HS Grad`
 m_mod <- lm(Income ~ HSGrad + Murder * Illiteracy, data = states)
@@ -253,6 +266,10 @@ summary(slopes)
 Furthermore, it is possible to create a spotlight-plot.
 
 ```{r message=FALSE}
+#| fig.alt: >-
+#|   Spotlight plot of the slope of Murder on Income across values of Illiteracy,
+#|   with a confidence band. Colored regions mark where the slope is
+#|   significantly positive or negative or not significant.
 plot(slopes)
 ```
 
@@ -261,6 +278,10 @@ The results of the spotlight analysis suggest that values below `0.82` and above
 Here an example, using values from the three "ranges" of the Johnson-Neyman-Interval: the red and blue lines are significantly positive and negative associated with the outcome, while the green line is not significant.
 
 ```{r}
+#| fig.alt: >-
+#|   Three facet panels for Illiteracy 0.7, 1.5 and 2.8. Each shows predicted
+#|   Income across Murder with a line and confidence band, with slope direction
+#|   differing by panel.
 pr <- estimate_means(m_mod, c("Murder", "Illiteracy=c(0.7,1.5,2.8)"))
 plot(pr) + ggplot2::facet_wrap(~Illiteracy)
 ```

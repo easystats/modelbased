@@ -68,6 +68,10 @@ For the reaction time, we will start by removing all the incorrect responses, si
 
 
 ```{r}
+#| fig.alt: >-
+#|   Violin plots of reaction time for correct responses in the accuracy and
+#|   speed conditions, filled by condition. The speed condition shows shorter
+#|   reaction times.
 library(ggplot2)
 data_rt <- data_filter(data, error == 0)
 
@@ -102,6 +106,10 @@ As we can see, this difference is significant, and people have, **in general**, 
 Let's visualize the [marginal means](https://easystats.github.io/modelbased/articles/estimate_means.html) estimated by the model:
 
 ```{r}
+#| fig.alt: >-
+#|   Point plot of the model-based mean reaction time in the accuracy and
+#|   speed conditions with confidence intervals, over faint raw data points.
+#|   The speed condition is lower.
 means <- estimate_means(model_full, by = "condition", backend = "marginaleffects")
 
 plot(means, point = list(alpha = 0.1, width = 0.1)) +
@@ -135,6 +143,10 @@ Each of our participant (the **Level** column), numbered from 1 to 17, has two r
 We can easily visualize the random effects:
 
 ```{r}
+#| fig.alt: >-
+#|   Group-level estimates for each of the 17 participants with confidence
+#|   intervals, in one panel per parameter (intercept and condition effect),
+#|   with a dashed line at 0 marking the population-level effect.
 plot(random) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   theme_lucid()
@@ -187,6 +199,10 @@ data_sub
 Let's run a correlation between the model-based scores and the empirical scores.
 
 ```{r}
+#| fig.alt: >-
+#|   Correlation matrix plot of the empirical and model-based participant
+#|   scores. All correlations are strong, and the empirical scores match
+#|   their model-based counterparts almost perfectly.
 correlation(data_sub) |>
   summary(redundant = TRUE) |>
   cor_sort() |>
@@ -200,6 +216,10 @@ Then, the empirical scores for accuracy and condition, corresponding to the "raw
 Finally, we can observe that there is a strong and negative correlation (which is even more salient with model-based indices) between the RT in the accuracy condition and the effect of the speed condition:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of the participant intercepts against the condition effect,
+#|   with a linear regression line and confidence band. The relationship is
+#|   negative.
 ggplot(data_sub, aes(x = Intercept, y = conditionspeed)) +
   geom_point() +
   geom_smooth(method = "lm") +
@@ -261,6 +281,10 @@ parameters(model, effects = "fixed")
 The parameters suggest that in general, participants indeed make more errors in the speed condition as compared to the accuracy condition. We can visualize the average probability (i.e., the **marginal means**) of making errors in the two conditions.
 
 ```{r}
+#| fig.alt: >-
+#|   Point plot of the estimated probability of an error in the accuracy and
+#|   speed conditions with confidence intervals, without raw data. Errors are
+#|   more probable in the speed condition.
 plot(estimate_means(model, by = "condition"), show_data = FALSE)
 ```
 
@@ -268,6 +292,10 @@ plot(estimate_means(model, by = "condition"), show_data = FALSE)
 Similarly, we can extract the group-level effects, clean them (rename the columns, otherwise it will be the same names as for the RT model), and merge them with the previous ones.
 
 ```{r}
+#| fig.alt: >-
+#|   Group-level estimates for each of the 17 participants from the logistic
+#|   mixed model with confidence intervals, in one panel per parameter
+#|   (intercept and condition effect).
 random <- estimate_grouplevel(model)
 
 plot(random)

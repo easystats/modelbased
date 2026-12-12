@@ -162,12 +162,20 @@ The results table now shows us whether time has a moderating influence on our ef
 These temporal dynamics can be best understood visually using Estimated Marginal Means. The generated plots confirm the statistical results from the table very clearly.
 
 ```{r}
+#| fig.alt: >-
+#|   Lines of estimated QoL over time for phq4_within at its mean and plus or
+#|   minus one standard deviation. The lines run almost parallel, so the
+#|   within-effect does not change over time.
 estimate_means(mixed, c("time", "phq4_within=[sd]")) |> plot()
 ```
 
 In the first plot (*within-effects over time*), the lines for the different levels of `phq4_within` (mean as well as +/- one standard deviation) run almost parallel. The constant distance between the lines visualizes the lack of interaction: An acute increase in psychological symptoms (shifting to the blue line) depresses the quality of life uniformly across all time points.
 
 ```{r}
+#| fig.alt: >-
+#|   Lines of estimated QoL over time for phq4_between at its mean and plus or
+#|   minus one standard deviation. The lines diverge slightly, so the gap
+#|   between low and high baseline burden widens over time.
 estimate_means(mixed, c("time", "phq4_between=[sd]")) |> plot()
 ```
 

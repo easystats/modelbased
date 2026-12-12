@@ -95,6 +95,10 @@ m <- lm(QoL ~ time * education, data = qol_cancer)
 Before calculating inequality, let's visualize the estimated marginal means from our model. This plot shows how the average QoL changes over time for each education level. We can see clear gaps between the groups.
 
 ```{r}
+#| fig.alt: >-
+#|   Plot of estimated mean QoL at three time points, with confidence
+#|   intervals, for low, mid and high education. Higher education has higher
+#|   QoL, and the gaps appear to widen over time.
 # Get estimated marginal means for each combination of time and education
 p <- estimate_means(m, by = c("time", "education"))
 
@@ -217,6 +221,10 @@ A powerful application of these measures is to compare how inequality differs ac
 Let's randomly split our data into two groups based on patient `ID` to simulate comparing inequality between, for example, two different treatment centers or demographic groups.
 
 ```{r}
+#| fig.alt: >-
+#|   Two side-by-side plots of estimated mean QoL over time by education level,
+#|   one for Group 1 (ID below 100) and one for Group 2. The gap between
+#|   education levels appears larger in Group 1.
 # Split data and fit separate models
 m1 <- lm(QoL ~ time * education, data = data_filter(qol_cancer, ID < 100))
 m2 <- lm(QoL ~ time * education, data = data_filter(qol_cancer, ID >= 100))

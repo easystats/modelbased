@@ -45,6 +45,9 @@ Although the **modelbased** package does not focus on publication-ready plots, t
 The simplest case is possibly plotting one categorical predictor. Predicted values for each level and its confidence intervals are shown.
 
 ```{r}
+#| fig.alt: >-
+#|   Point and error bar plot of predicted neg_c_7 for each level of c172code
+#|   (education), with confidence intervals.
 library(modelbased)
 data(efc, package = "modelbased")
 efc <- datawizard::to_factor(efc, c("e16sex", "c172code", "e42dep"))
@@ -58,6 +61,8 @@ estimate_means(m, "c172code") |> plot()
 For numeric predictors, the range of predictions at different values of the focal predictor are plotted, the uncertainty is displayed as confidence band.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted neg_c_7 across barthtot with a confidence band.
 estimate_means(m, "barthtot") |> plot()
 ```
 
@@ -66,6 +71,9 @@ estimate_means(m, "barthtot") |> plot()
 For two categorical predictors, the first focal predictors is plotted along the x-axis, while the levels of the second predictor are mapped to different colors.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 by e16sex on the x-axis, with c172code levels mapped to
+#|   colors, shown as points with confidence intervals.
 m <- lm(neg_c_7 ~ e16sex * c172code + e42dep, data = efc)
 estimate_means(m, c("e16sex", "c172code")) |> plot()
 ```
@@ -75,6 +83,9 @@ estimate_means(m, c("e16sex", "c172code")) |> plot()
 For two predictors, where the first is numeric and the second categorical, range of predictions including confidence bands are shown, with the different levels of the second (categorical) predictor mapped to colors again.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 across barthtot as one line with confidence band per
+#|   c172code level, in different colors.
 m <- lm(neg_c_7 ~ barthtot * c172code + e42dep, data = efc)
 estimate_means(m, c("barthtot", "c172code")) |> plot()
 ```
@@ -82,6 +93,12 @@ estimate_means(m, c("barthtot", "c172code")) |> plot()
 In general, plots can be further modified using functions from the **ggplot2** package. Thereby, other themes, color scales, faceting and so on, can be applies.
 
 ```{r}
+#| fig.alt:
+#|   - "Same lines and bands by c172code with the modern theme and axis ticks."
+#|   - "Same predictions split into three facet panels, one for each c172code
+#|     level."
+#|   - "Same predictions with a Dark2 color palette for lines and confidence
+#|     bands."
 library(ggplot2)
 estimate_means(m, c("barthtot", "c172code")) |>
   plot() +
@@ -106,6 +123,9 @@ Focal predictors specified in `estimate_means()` are passed to `insight::get_dat
 I.e., by default, arguments `range = "range"` and `length = 10` in `insight::get_datagrid()`, and thus for numeric predictors, a _range_ of _length_ values is used to estimate predictions.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 for each c172code level on the x-axis, with colored points
+#|   for ten values of barthtot as a gradient scale.
 # by default, `range = "range"` and `length = 10`
 estimate_means(m, c("c172code", "barthtot")) |> plot()
 ```
@@ -113,18 +133,29 @@ estimate_means(m, c("c172code", "barthtot")) |> plot()
 That means that the `length` argument can be used to control how many values (lines) for the numeric predictors are chosen.
 
 ```{r}
+#| fig.alt: >-
+#|   Same plot as before with 20 values of barthtot, so there are more colored
+#|   points per c172code level.
 estimate_means(m, c("c172code", "barthtot"), length = 20) |> plot()
 ```
 
 Another option would be to use `range = "grid"`, in which case the mean and +/- one standard deviation around the mean are chosen as representative values for numeric predictors.
 
 ```{r}
+#| fig.alt: >-
+#|   Same plot with barthtot at its mean and one SD above and below, giving three
+#|   colored points per c172code level.
 estimate_means(m, c("c172code", "barthtot"), range = "grid") |> plot()
 ```
 
 It is also possible to specify representative values, at which the estimated marginal means of the outcome should be plotted. Again, consult the documentation at `?ìnsight::get_datagrid` for further details.
 
 ```{r}
+#| fig.alt:
+#|   - "Predicted neg_c_7 for two c172code levels at barthtot 30, 50 and 80,
+#|     shown as colored points with confidence intervals."
+#|   - "Predicted neg_c_7 for all c172code levels at the five-number summary
+#|     values of barthtot, shown as colored points with confidence intervals."
 estimate_means(
   m,
   c(
@@ -141,6 +172,10 @@ estimate_means(m, c("c172code", "barthtot = [fivenum]")) |> plot()
 The default plot-setting for three numeric predictors can be rather confusing.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 across c12hour, with lines and bands for ten values each
+#|   of barthtot and c160age. Colors and lines overlap, which makes the plot
+#|   confusing.
 m <- lm(neg_c_7 ~ c12hour * barthtot * c160age, data = efc)
 estimate_means(m, c("c12hour", "barthtot", "c160age")) |> plot()
 ```
@@ -148,6 +183,11 @@ estimate_means(m, c("c12hour", "barthtot", "c160age")) |> plot()
 Instead, it is recommended to use `length`, create a "reference grid", or again specify meaningful values directly in the `by` argument.
 
 ```{r}
+#| fig.alt:
+#|   - "Predicted neg_c_7 across c12hour, with colored lines by barthtot and
+#|     facet panels by c160age, using two values per moderator."
+#|   - "Same layout with barthtot and c160age each at the mean and one SD
+#|     below and above, using three values per moderator."
 estimate_means(m, c("c12hour", "barthtot", "c160age"), length = 2) |> plot()
 
 estimate_means(m, c("c12hour", "barthtot", "c160age"), range = "grid") |> plot()
@@ -158,6 +198,9 @@ estimate_means(m, c("c12hour", "barthtot", "c160age"), range = "grid") |> plot()
 Multiple categorical predictors are usually less problematic, since discrete color scales and faceting are used to distinguish between factor levels.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 by e16sex on the x-axis, with c172code mapped to color and
+#|   panels for each e42dep level, with confidence intervals.
 m <- lm(neg_c_7 ~ e16sex * c172code * e42dep, data = efc)
 estimate_means(m, c("e16sex", "c172code", "e42dep")) |> plot()
 ```
@@ -167,6 +210,9 @@ estimate_means(m, c("e16sex", "c172code", "e42dep")) |> plot()
 Remember that by default a range of ten values is chosen for numeric focal predictors. While this mostly works well for plotting linear relationships, plots may look less smooth for certain models that involve quadratic or cubic terms, or splines, or for instance if you have GAMs.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 across c12hour by e16sex, as two colored lines with bands.
+#|   The lines look angular because only ten values are used.
 m <- lm(neg_c_7 ~ e16sex * c12hour + e16sex * I(c12hour^2), data = efc)
 estimate_means(m, c("c12hour", "e16sex")) |> plot()
 ```
@@ -174,6 +220,9 @@ estimate_means(m, c("c12hour", "e16sex")) |> plot()
 In this case, simply increase the number of representative values by setting `length` to a higher number.
 
 ```{r}
+#| fig.alt: >-
+#|   Same plot with 200 values of c12hour, so both lines are smooth curves with
+#|   confidence bands.
 estimate_means(m, c("c12hour", "e16sex"), length = 200) |> plot()
 ```
 
@@ -182,6 +231,9 @@ estimate_means(m, c("c12hour", "e16sex"), length = 200) |> plot()
 It is possible to add a layer with the original data points to the plot using `show_data = TRUE`.
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of y against x with a regression line and confidence band of
+#|   predicted values from the linear model, with the raw data points shown.
 set.seed(1234)
 x <- rnorm(200)
 z <- rnorm(200)
@@ -200,12 +252,19 @@ Plotting partial residuals on top of the estimated marginal means allows detecti
 To add partial residuals to a plot, add `show_residuals = TRUE` to the `plot()` function call. Unlike plotting raw data, partial residuals are much better in detecting spurious patterns of relationships between predictors and outcome. In the above example, we have a non-linear relationship. The missed pattern is not obvious when looking at the raw data, however, it becomes more apparent when plotting the partial residuals.
 
 ```{r}
+#| fig.alt: >-
+#|   Plot of predicted y across x with partial residuals shown as points around
+#|   the line. The residuals show a non-linear pattern missed by the linear
+#|   model.
 plot(pr, show_residuals = TRUE)
 ```
 
 Data points will also be colored by groups automatically.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 by e16sex with raw data points colored by group, in three
+#|   facet panels, one per c172code level.
 m <- lm(neg_c_7 ~ e16sex * c172code, data = efc)
 emm <- estimate_means(m, c("e16sex", "c172code"))
 plot(
@@ -219,6 +278,9 @@ plot(
 For mixed models, data points can be "collapsed" (i.e. averaged over) grouping variables from the random effects. First, we show an example that includes all data points.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 by c161sex (male, female) with confidence intervals and
+#|   all raw data points shown.
 library(lme4)
 
 data(efc)
@@ -234,6 +296,9 @@ plot(me, show_data = TRUE)
 Next, we specify the `collapse_group` argument, to tell the `plot()` function to "average" data points over the random effects groups, represented by the `e15relat` variable.
 
 ```{r}
+#| fig.alt: >-
+#|   Same plot with data points averaged within each e15relat group, so each
+#|   point is a group mean.
 plot(me, show_data = TRUE, collapse_group = "e15relat")
 ```
 
