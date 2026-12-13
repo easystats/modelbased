@@ -836,9 +836,9 @@ estimate_means(
 #> 
 #> Species    | Predicted |       95% CI
 #> -------------------------------------
-#> setosa     |      1.43 | [1.37, 1.48]
-#> versicolor |      4.50 | [4.39, 4.64]
-#> virginica  |      5.61 | [5.47, 5.73]
+#> setosa     |      1.43 | [1.37, 1.49]
+#> versicolor |      4.50 | [4.37, 4.62]
+#> virginica  |      5.61 | [5.46, 5.71]
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
@@ -857,9 +857,9 @@ estimate_means(
 #> 
 #> Species    | Predicted |       95% CI
 #> -------------------------------------
-#> setosa     |      1.43 | [1.30, 1.56]
-#> versicolor |      4.50 | [4.36, 4.60]
-#> virginica  |      5.61 | [5.53, 5.70]
+#> setosa     |      1.43 | [1.33, 1.60]
+#> versicolor |      4.50 | [4.38, 4.66]
+#> virginica  |      5.61 | [5.51, 5.74]
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species
@@ -879,9 +879,9 @@ estimate_means(
 #> 
 #> Species    | Median |       95% CI |   pd | p (MAP)
 #> ---------------------------------------------------
-#> setosa     |   1.43 | [1.37, 1.49] | 100% |  < .001
-#> versicolor |   4.48 | [4.38, 4.58] | 100% |  < .001
-#> virginica  |   5.60 | [5.47, 5.73] | 100% |  < .001
+#> setosa     |   1.43 | [1.38, 1.48] | 100% |  < .001
+#> versicolor |   4.49 | [4.41, 4.57] | 100% |  < .001
+#> virginica  |   5.60 | [5.52, 5.74] | 100% |  < .001
 #> 
 #> Variable predicted: Petal.Length
 #> Predictors modulated: Species

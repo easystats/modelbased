@@ -13,7 +13,7 @@ which can be useful to add the random effects to the original data."><meta prope
 
     <a class="navbar-brand me-2" href="../index.html">modelbased</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -118,7 +118,14 @@ which can be useful to add the random effects to the original data.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">estimate_grouplevel</span><span class="op">(</span><span class="va">model</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Default S3 method</span></span>
-<span><span class="fu">estimate_grouplevel</span><span class="op">(</span><span class="va">model</span>, type <span class="op">=</span> <span class="st">"random"</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">estimate_grouplevel</span><span class="op">(</span></span>
+<span>  <span class="va">model</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"random"</span>,</span>
+<span>  iterations <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ci <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>  use_u <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'brmsfit'</span></span>
 <span><span class="fu">estimate_grouplevel</span><span class="op">(</span></span>
@@ -165,7 +172,9 @@ corresponding fixed effects, which internally relies on the <code><a href="https
 random effect in their group and model component. <code>type = "total"</code> does not
 return uncertainty indices (such as SE and CI) for models from <em>lme4</em> or
 <em>glmmTMB</em>, as the necessary information to compute them is not yet
-available. However, for Bayesian models, it is possible to compute them.</p></li>
+available. For <em>lme4</em> models, set <code>iterations</code> to obtain bootstrapped
+standard errors and intervals. For Bayesian models, it is possible to
+compute them.</p></li>
 <li><p>If <code>"marginal"</code> (experimental), it returns marginal group-level
 estimates. The random intercepts are computed using marginal means (see
 <code><a href="estimate_means.html">estimate_means()</a></code>), and the random slopes using marginal effects (see
@@ -184,6 +193,28 @@ expressed on the response scale rather than the link scale. Note that
 group-level estimates here are not technically "intercepts" or model
 parameters, but marginal average levels and effects.</p></li>
 </ul></dd>
+
+
+<dt id="arg-iterations">iterations<a class="anchor" aria-label="anchor" href="#arg-iterations"></a></dt>
+<dd><p>Number of parametric bootstrap samples for <code>type = "total"</code>
+with an <em>lme4</em> model. The default, <code>NULL</code>, skips the bootstrap. Set a whole
+number of at least 2 to obtain standard errors and percentile intervals
+for the group-level coefficients from <code><a href="https://rdrr.io/pkg/lme4/man/bootMer.html" class="external-link">lme4::bootMer()</a></code>. This can take
+long for large models or many iterations. For other types, this argument
+is forwarded to the estimation functions.</p></dd>
+
+
+<dt id="arg-ci">ci<a class="anchor" aria-label="anchor" href="#arg-ci"></a></dt>
+<dd><p>Confidence level of the intervals, between 0 and 1.</p></dd>
+
+
+<dt id="arg-use-u">use_u<a class="anchor" aria-label="anchor" href="#arg-use-u"></a></dt>
+<dd><p>Logical, passed to the <code>use.u</code> argument of <code><a href="https://rdrr.io/pkg/lme4/man/bootMer.html" class="external-link">lme4::bootMer()</a></code>
+when bootstrapping total coefficients. If <code>TRUE</code> (default), the bootstrap
+simulates responses conditional on the estimated random effects of the
+observed groups. The intervals then refer to the coefficients of these
+groups. If <code>FALSE</code>, new random effects are drawn for each sample, and the
+intervals also include the variation between groups.</p></dd>
 
 
 <dt id="arg-dispersion-test-diagnostic">dispersion, test, diagnostic<a class="anchor" aria-label="anchor" href="#arg-dispersion-test-diagnostic"></a></dt>
@@ -315,6 +346,18 @@ values vary across random factor levels.</p>
 <span class="r-in"><span><span class="va">r_mar</span> <span class="op">&lt;-</span> <span class="fu">estimate_grouplevel</span><span class="op">(</span><span class="va">model</span>, type <span class="op">=</span> <span class="st">"marginal"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">r_mar</span><span class="op">$</span><span class="va">Coefficient</span>, <span class="va">r_tot</span><span class="op">$</span><span class="va">Coefficient</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># overall coefficients with parametric bootstrap intervals (lme4 only)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">estimate_grouplevel</span><span class="op">(</span><span class="va">model</span>, type <span class="op">=</span> <span class="st">"total"</span>, iterations <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Group | Level | Parameter   | Coefficient |   SE |         95% CI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -----------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb  | 1     | (Intercept) |       30.18 | 1.45 | [28.20, 33.16]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb  | 2     | (Intercept) |       29.88 | 1.46 | [28.04, 33.03]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb  | 3     | (Intercept) |       29.45 | 1.91 | [24.88, 33.13]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb  | 4     | (Intercept) |       28.99 | 1.90 | [24.99, 32.97]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb  | 6     | (Intercept) |       29.87 | 1.59 | [27.39, 33.21]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb  | 8     | (Intercept) |       30.27 | 1.67 | [26.91, 33.47]</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

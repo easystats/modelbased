@@ -12,7 +12,14 @@ original data.
 estimate_grouplevel(model, ...)
 
 # Default S3 method
-estimate_grouplevel(model, type = "random", ...)
+estimate_grouplevel(
+  model,
+  type = "random",
+  iterations = NULL,
+  ci = 0.95,
+  use_u = TRUE,
+  ...
+)
 
 # S3 method for class 'brmsfit'
 estimate_grouplevel(
@@ -68,8 +75,9 @@ reshape_grouplevel(x, indices = "all", group = NULL, ...)
     their group and model component. `type = "total"` does not return
     uncertainty indices (such as SE and CI) for models from *lme4* or
     *glmmTMB*, as the necessary information to compute them is not yet
-    available. However, for Bayesian models, it is possible to compute
-    them.
+    available. For *lme4* models, set `iterations` to obtain
+    bootstrapped standard errors and intervals. For Bayesian models, it
+    is possible to compute them.
 
   - If `"marginal"` (experimental), it returns marginal group-level
     estimates. The random intercepts are computed using marginal means
@@ -92,6 +100,30 @@ reshape_grouplevel(x, indices = "all", group = NULL, ...)
     response scale rather than the link scale. Note that group-level
     estimates here are not technically "intercepts" or model parameters,
     but marginal average levels and effects.
+
+- iterations:
+
+  Number of parametric bootstrap samples for `type = "total"` with an
+  *lme4* model. The default, `NULL`, skips the bootstrap. Set a whole
+  number of at least 2 to obtain standard errors and percentile
+  intervals for the group-level coefficients from
+  [`lme4::bootMer()`](https://rdrr.io/pkg/lme4/man/bootMer.html). This
+  can take long for large models or many iterations. For other types,
+  this argument is forwarded to the estimation functions.
+
+- ci:
+
+  Confidence level of the intervals, between 0 and 1.
+
+- use_u:
+
+  Logical, passed to the `use.u` argument of
+  [`lme4::bootMer()`](https://rdrr.io/pkg/lme4/man/bootMer.html) when
+  bootstrapping total coefficients. If `TRUE` (default), the bootstrap
+  simulates responses conditional on the estimated random effects of the
+  observed groups. The intervals then refer to the coefficients of these
+  groups. If `FALSE`, new random effects are drawn for each sample, and
+  the intervals also include the variation between groups.
 
 - dispersion, test, diagnostic:
 
@@ -236,4 +268,16 @@ cor(r_tot$Coefficient, random$Coefficient) # r = 1 (just a scale difference)
 r_mar <- estimate_grouplevel(model, type = "marginal")
 cor(r_mar$Coefficient, r_tot$Coefficient)
 #> [1] 1
+
+# overall coefficients with parametric bootstrap intervals (lme4 only)
+set.seed(1)
+estimate_grouplevel(model, type = "total", iterations = 50)
+#> Group | Level | Parameter   | Coefficient |   SE |         95% CI
+#> -----------------------------------------------------------------
+#> carb  | 1     | (Intercept) |       30.18 | 1.45 | [28.20, 33.16]
+#> carb  | 2     | (Intercept) |       29.88 | 1.46 | [28.04, 33.03]
+#> carb  | 3     | (Intercept) |       29.45 | 1.91 | [24.88, 33.13]
+#> carb  | 4     | (Intercept) |       28.99 | 1.90 | [24.99, 32.97]
+#> carb  | 6     | (Intercept) |       29.87 | 1.59 | [27.39, 33.21]
+#> carb  | 8     | (Intercept) |       30.27 | 1.67 | [26.91, 33.47]
 ```
