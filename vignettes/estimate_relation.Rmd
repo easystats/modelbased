@@ -49,6 +49,9 @@ head(visualization_data)
 
 
 ```{r}
+#| fig.alt: >-
+#|   Red regression line of predicted Sepal.Length across Sepal.Width, with a
+#|   confidence band. The line slopes downward slightly.
 library(ggplot2)
 plot(visualization_data, line = list(color = "red")) +
   theme_minimal()
@@ -59,6 +62,9 @@ plot(visualization_data, line = list(color = "red")) +
 ### Polynomial
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Sepal.Length across Sepal.Width from a second
+#|   degree polynomial model, shown as a curve with a confidence band.
 lm(Sepal.Length ~ poly(Sepal.Width, 2), data = iris) |>
   modelbased::estimate_relation(length = 50) |>
   plot()
@@ -67,6 +73,10 @@ lm(Sepal.Length ~ poly(Sepal.Width, 2), data = iris) |>
 ### Additive Models
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Sepal.Length across Sepal.Width from a
+#|   generalized additive model, shown as a smooth curve with a confidence
+#|   band.
 library(mgcv)
 
 mgcv::gam(Sepal.Length ~ s(Sepal.Width), data = iris) |>

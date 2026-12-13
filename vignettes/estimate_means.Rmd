@@ -61,6 +61,9 @@ iris |>
 We can also visualize the distribution with a plot:
 
 ```{r eval=all(successfully_loaded[c("easystats", "ggplot2")])}
+#| fig.alt: >-
+#|   Violin plots of Sepal.Width for setosa, versicolor and virginica with
+#|   jittered raw points, filled by species. Setosa has the highest values.
 library(ggplot2)
 
 ggplot(iris, aes(x = Species, y = Sepal.Width, fill = Species)) +
@@ -90,6 +93,10 @@ Note that the means computed here are identical to the raw means above, because 
 We can overlay these model-based means and their **95% confidence intervals (CI)** onto the previous plot:
 
 ```{r eval=all(successfully_loaded[c("easystats", "marginaleffects", "ggplot2")])}
+#| fig.alt: >-
+#|   Violin plots of Sepal.Width per species with jittered points, overlaid
+#|   with a black line and points showing the model-based means and their 95%
+#|   confidence intervals.
 p <- ggplot(iris, aes(x = Species, y = Sepal.Width, fill = Species)) +
   geom_violin(alpha = 0.4) +
   geom_jitter(width = 0.05, alpha = 0.5) +
@@ -107,6 +114,10 @@ p
 Note that **modelbased** also provides built-in plotting methods (via the **see** package) for quick visual checks:
 
 ```{r eval=all(successfully_loaded[c("easystats", "marginaleffects", "ggplot2")])}
+#| fig.alt: >-
+#|   Point plot of the model-based mean Sepal.Width for each species with 95%
+#|   confidence intervals, drawn with the built-in plot method. Setosa has
+#|   the highest mean.
 plot(means)
 ```
 
@@ -124,6 +135,10 @@ means_complex
 Let's add the adjusted means from this multivariable model (in purple) to our previous plot to see how accounting for `Petal.Width` changes the estimated group averages:
 
 ```{r eval=all(successfully_loaded[c("easystats", "marginaleffects", "ggplot2")])}
+#| fig.alt: >-
+#|   The previous violin plot with the adjusted means from the model with
+#|   Petal.Width in purple, plus 95% confidence intervals. The species
+#|   differences are larger than in the unadjusted means.
 p +
   geom_line(data = means_complex, aes(y = Mean, group = 1), color = "purple", linewidth = 0.8) +
   geom_pointrange(

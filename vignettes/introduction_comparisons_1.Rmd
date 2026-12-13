@@ -82,6 +82,9 @@ model_parameters(model1)
 Let us look at the adjusted predictions.
 
 ```{r}
+#| fig.alt: >-
+#|   Point plot of the predicted outcome at episode levels 1, 2 and 3 with
+#|   confidence intervals. Level 2 has the highest prediction.
 my_predictions <- estimate_means(model1, "episode")
 my_predictions
 
@@ -95,6 +98,10 @@ We now see that, for instance, the predicted _outcome_ when `espisode = 2` is 0.
 We could now ask whether the predicted outcome for `episode = 1` is significantly different from the predicted outcome at `episode = 2`.
 
 ```{r echo=FALSE}
+#| fig.alt: >-
+#|   Point plot of predicted outcome by episode level with confidence
+#|   intervals. A double-headed arrow links levels 1 and 2 under the title
+#|   asking whether they differ.
 p <- plot(my_predictions, pointrange = list(position = position_dodge(width = 0.4)))
 line_data <- as.data.frame(my_predictions)[1:2, ]
 p + annotate(
@@ -138,6 +145,10 @@ model_parameters(model2)
 First, we look at the predicted values of _outcome_ for all combinations of the involved interaction term.
 
 ```{r}
+#| fig.alt: >-
+#|   Point plot of the predicted outcome by episode level (1 to 3), with
+#|   colored, dodged points for the control and treatment groups, each with
+#|   confidence intervals.
 my_predictions <- estimate_means(model2, by = c("episode", "grp"))
 my_predictions
 
@@ -149,6 +160,10 @@ plot(my_predictions)
 We could now ask whether the predicted outcome for `episode = 2` is significantly different depending on the level of `grp`? In other words, do the groups `treatment` and `control` differ when `episode = 2`?
 
 ```{r echo=FALSE}
+#| fig.alt: >-
+#|   Predicted outcome by episode level and group, with confidence intervals.
+#|   A double-headed arrow links the control and treatment points at episode
+#|   2 under the title asking whether they differ.
 p <- plot(my_predictions, pointrange = list(position = position_dodge(width = 0.4)))
 line_data <- as.data.frame(my_predictions)[3:4, 1:3]
 line_data$group_col <- "control"
@@ -213,6 +228,10 @@ We can repeat the steps shown above to test any combination of group levels for 
 For instance, we could now ask whether the predicted outcome for `episode = 1` in the `treatment` group is significantly different from the predicted outcome for `episode = 3` in the `control` group.
 
 ```{r echo=FALSE}
+#| fig.alt: >-
+#|   Predicted outcome by episode level and group with confidence intervals.
+#|   A double-headed arrow links episode 1 in the treatment group to episode
+#|   3 in the control group.
 p <- plot(my_predictions)
 line_data <- as.data.frame(my_predictions)[c(2, 5), 1:3]
 line_data$group_col <- "treatment"
@@ -255,6 +274,10 @@ estimate_contrasts(
 The `comparison` argument also allows us to compare difference-in-differences (aka _interaction contrasts_). For example, is the difference between two episode levels in one group significantly different from the difference of the same two episode levels in the other group?
 
 ```{r echo=FALSE}
+#| fig.alt: >-
+#|   Predicted outcome by group with colored points per episode level. Orange
+#|   arrows mark the episode differences within each group and a magenta
+#|   arrow links them, showing a difference-in-differences.
 my_predictions <- estimate_means(model2, c("grp", "episode"))
 p <- plot(my_predictions, pointrange = list(position = position_dodge(width = 0.4)))
 line_data <- as.data.frame(my_predictions)[, 1:3, ]

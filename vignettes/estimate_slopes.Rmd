@@ -57,6 +57,10 @@ Let's fit a linear model with an interaction between a continuous predictor
 relationships:
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Sepal.Length against Petal.Length, with one line
+#|   and confidence band per species. The lines rise for all three species,
+#|   more steeply for versicolor and virginica.
 library(ggplot2)
 library(parameters)
 library(performance)
@@ -106,6 +110,9 @@ If we instead want the conditional slope of `Petal.Length` separately within
 each species, we specify `by = "Species"`:
 
 ```{r}
+#| fig.alt: >-
+#|   Point plot of the slope of Petal.Length for each of the three species
+#|   with confidence intervals. All slopes are positive.
 slopes <- estimate_slopes(model, trend = "Petal.Length", by = "Species")
 
 slopes
@@ -131,6 +138,10 @@ on fuel efficiency (`mpg`) weakens as vehicle weight (`wt`) increases, and is
 statistically significant only for lighter cars (`wt < 3.68`):
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of the slope of hp on mpg across values of wt, with a
+#|   confidence band, a dashed red line at 0, and significance shown by
+#|   color. The negative slope weakens as wt increases.
 model <- lm(mpg ~ hp * wt, data = mtcars)
 
 slopes <- estimate_slopes(model, trend = "hp", by = "wt")
@@ -150,6 +161,9 @@ Consider the following GAM modeling `Sepal.Width` as a smooth function of
 `Petal.Length`:
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted Sepal.Width across Petal.Length from the GAM,
+#|   shown as a smooth non-linear curve with a confidence band.
 # Fit a non-linear Generalized Additive Model (GAM)
 model <- mgcv::gam(Sepal.Width ~ s(Petal.Length), data = iris)
 
@@ -177,6 +191,10 @@ To quantify the local rate of change along the curve, we can compute the
 of `Petal.Length` values using `estimate_slopes()`:
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of the GAM derivative, the slope of Petal.Length at each
+#|   Petal.Length, with a confidence band and a dashed red line at 0. It is
+#|   negative between about 2.0 and 3.15 and positive between 3.74 and 4.28.
 # Compute derivative along the smooth curve
 deriv <- estimate_slopes(
   model,

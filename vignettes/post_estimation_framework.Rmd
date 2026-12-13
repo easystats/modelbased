@@ -74,6 +74,11 @@ This vignette illustrates a two-step framework for statistical modeling, which w
 2. **Post-Estimation**: With the model fitted, we step away from the mechanics of estimation and query our "prediction machine". Utilizing `modelbased` functions, we interrogate the model using specific predictors of interest, define exact evaluation points, and specify target populations. This post-estimation process allows us to translate confusing coefficients into clear, substantive quantities that directly address our initial research questions.
 
 ```{r, echo=FALSE, out.width = "700px", fig.align="center"}
+#| fig.alt: >-
+#|   Flowchart with two boxes joined by a 'Prediction Machine' arrow. Step 1
+#|   sets up the model and estimand: research question, predictors chosen with
+#|   DAGs, output read as conditional effects. Step 2 is post-estimation with
+#|   modelbased.
 knitr::include_graphics("../man/figures/from-model-to-meaning-final.png")
 ```
 
@@ -86,6 +91,10 @@ Before setting up any statistical model, researchers must explicitly spell out t
 ---
 
 ```{r, echo=FALSE, out.width = "650px", fig.align="center", fig.cap = '"Just control for everything in the DAG", they said. The cognitive overload of searching for an estimand without a clear post-estimation strategy'}
+#| fig.alt: >-
+#|   Comic illustration of a startled scientist in a lab coat dropping a
+#|   collapsing tower of blocks labeled time, stigma, age and sex, under the
+#|   title 'Know your estimand!' and warnings about cognitive overload.
 knitr::include_graphics("../man/figures/know_your_estimand.jpg")
 ```
 
@@ -129,12 +138,20 @@ To answer our overarching research question - Does perceived stigmatization pred
 This is an often-neglected, yet crucial step in data analysis. Depending on your research question, it may be necessary to "control for a confounder" to reduce bias. However, in other situations, that exact same variable might act not as a confounder, but as a mediator - which dictates that it should be omitted from the model [@rohrer_models_2026] (again, depending on your research question: if you are interested in *direct* or *indirect* effects, including a mediator can be meaningful, and a DAG will also help here to find the correct model).
 
 ```{r fig1-dag, echo=FALSE, out.width = "500px", fig.align="center", fig.cap="Figure 1: Variable Roles in a Directed Acyclic Graph (DAG)"}
+#| fig.alt: >-
+#|   Diagram of variable roles around exposure A and outcome Y with an arrow
+#|   from A to Y. Instrument points to A, risk factor to Y, confounder to both,
+#|   mediator lies between them, and collider receives arrows from both.
 knitr::include_graphics("../man/figures/DAG_summary.png")
 ```
 
 Here is the DAG checking the theoretical structure of our variables before proceeding to the actual modeling step. If we omitted a necessary confounder, or accidentally included a collider, this diagnostic check will alert us.
 
 ```{r fig2-own-dag, fig.cap="Figure 2: DAG of our theoretical causal assumptions"}
+#| fig.alt: >-
+#|   Directed acyclic graph of the assumed causal structure: sex, age and
+#|   education point to symptoms_unreal and phq15, education depends on age,
+#|   and symptoms_unreal points to phq15. Adjusted variables are marked.
 # Define and check the theoretical causal structure using a Directed Acyclic
 # Graph (DAG). We specify our outcome, exposure, and the covariates we plan
 # to adjust for.
@@ -234,6 +251,10 @@ Conditioning on covariates means holding all other variables at specific values,
 ---
 
 ```{r, echo=FALSE, out.width = "650px", fig.align="center", fig.cap = "The Cognitive Overload of Conditional Effects"}
+#| fig.alt: >-
+#|   Meme image of a hooded man with a raised hand and the caption 'These are
+#|   not the effects you are looking for', used to illustrate that regression
+#|   coefficients are conditional effects.
 knitr::include_graphics("../man/figures/these_are_not_the_effects.jpg")
 ```
 
@@ -285,6 +306,10 @@ result <- plot(emm) +
 </details>
 
 ```{r, echo=FALSE, fig.cap="Figure 3: Estimated Marginal Means of PHQ-15 by Stigma Groups"}
+#| fig.alt: >-
+#|   Point plot with 95% confidence intervals of estimated PHQ-15 scores for
+#|   the two groups of people who believe their symptoms are unreal: (strongly)
+#|   agree and (strongly) disagree.
 plot(result)
 ```
 
@@ -320,6 +345,10 @@ result <- plot(emm) +
 </details>
 
 ```{r, echo=FALSE, fig.cap="Figure 4: Estimated Marginal Means of PHQ-15 by Stigma Groups Across Time"}
+#| fig.alt: >-
+#|   Estimated PHQ-15 scores over three time points, shown with confidence
+#|   intervals for the (strongly) agree and (strongly) disagree stigma groups,
+#|   colored by group, so the two trajectories can be compared.
 plot(result)
 ```
 
@@ -414,6 +443,10 @@ result <- plot(emm, numeric_as_discrete = FALSE) +
 </details>
 
 ```{r, echo=FALSE, fig.cap="Figure 5: Comparison of Trends in PHQ-15 by Stigma Groups"}
+#| fig.alt: >-
+#|   Estimated PHQ-15 trajectories over time for both stigma groups with
+#|   confidence bands. Annotations give each group's slope and a box reports
+#|   the difference in slopes with its 95% CI and p-value.
 plot(result)
 ```
 
@@ -516,6 +549,10 @@ result <- plot(emm) +
 </details>
 
 ```{r, echo=FALSE, fig.cap="Figure 6: Interaction Contrasts - Evaluating the Change in Group Differences Over Time"}
+#| fig.alt: >-
+#|   Estimated PHQ-15 trajectories for both stigma groups. Yellow arrows mark
+#|   the group gap at time 0 and time 2 with their differences, and a dashed
+#|   curved arrow labels the difference of differences and its p-value.
 plot(result)
 ```
 
@@ -645,6 +682,10 @@ result <- suppressWarnings(
 </details>
 
 ```{r fig-7-clusters, warning=FALSE, echo=FALSE, fig.width = 9, fig.height = 7.5, fig.cap="Figure 7: Interaction Contrasts - Exploring Heterogeneity Across Disease Groups"}
+#| fig.alt: >-
+#|   Faceted plot with one panel per disease group of estimated PHQ-15 scores
+#|   at time 0 and 2 for both stigma groups. Yellow arrows and labels show the
+#|   group gap and the change in gap, with p-values, in each panel.
 suppressWarnings(plot(result))
 ```
 
@@ -655,6 +696,10 @@ The actual empirical insight of a study rarely emerges from simply reading off r
 ---
 
 ```{r, echo=FALSE, out.width = "680px", fig.align="center"}
+#| fig.alt: >-
+#|   Illustration of a scientist in a lab coat standing on a pile of books and
+#|   old computers, raising a flag that shows the DAG of variable roles, with a
+#|   cheering crowd behind and a banner reading 'Replicate!'.
 knitr::include_graphics("../man/figures/vive_modelisation.jpg")
 ```
 

@@ -67,6 +67,9 @@ predicted data (on top of the identity line, representing the perfect
 relationship).
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of the model predicted Petal.Length against the observed
+#|   Petal.Length, with a dashed identity line for perfect prediction.
 library(ggplot2)
 
 pred_data$Petal.Length <- iris$Petal.Length
@@ -93,6 +96,10 @@ We could now plot the second observations, based on a more complex model, as a
 red overlay to the previous points:
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted against observed Petal.Length. Grey points from the simple
+#|   model and red points from the model with Species lie around a dashed
+#|   identity line, the red points closer.
 pred_data |>
   ggplot() +
   geom_line(aes(x = Petal.Length, y = Petal.Length), linetype = "dashed") +
@@ -117,6 +124,10 @@ We will do that to visualise the relationship between the response
 (`Petal.Length`) and the predictors (`Sepal.Length` and `Species`).
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species,
+#|   with a regression line and a wide confidence ribbon per species from the
+#|   model predictions.
 predicted <- estimate_expectation(model, data = "grid")
 
 iris |>
@@ -143,6 +154,10 @@ data, whereas `estimate_relation()` is more relevant in the context of visualiza
 and plotting.
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species,
+#|   with a regression line and a narrower confidence ribbon per species,
+#|   showing the link uncertainty.
 predicted <- estimate_relation(model)
 
 iris |>
@@ -161,6 +176,10 @@ directly related to the shape of the posterior distribution. Thus, showing
 different CI levels (for instance, 69\%, 89\% and 99\%).
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species.
+#|   Each species has a regression line with nested ribbons for the 69%, 89%
+#|   and 99% confidence intervals.
 predicted <- estimate_relation(model, ci = c(0.69, 0.89, 0.99))
 
 iris |>
@@ -194,6 +213,10 @@ Instead (or in addition to) representing confidence intervals, one can also repr
 
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species.
+#|   Each species has a bold regression line over 100 faint lines from
+#|   individual posterior draws.
 # Keep only 100 draws (keeping all the draws is slower)
 predicted <- estimate_relation(model, keep_iterations = TRUE, iterations = 100)
 
@@ -213,6 +236,10 @@ iris |>
 Note that it is also possible to obtain similar plots without Bayesian models, by **bootstrapping** the predictions. This can be done by setting the iterations argument to some number (e.g., 50).
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species.
+#|   Each species has a bold regression line over 50 faint lines from
+#|   bootstrapped predictions.
 model <- lm(Petal.Length ~ Sepal.Length * Species, data = iris)
 
 # Bootstrap with n=50 iterations

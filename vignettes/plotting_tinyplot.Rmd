@@ -61,6 +61,9 @@ This vignette provides a quick overview with different examples that show how to
 The simplest case is possibly plotting one categorical predictor. Predicted values for each level and its confidence intervals are shown.
 
 ```{r}
+#| fig.alt: >-
+#|   Point and error bar plot of predicted neg_c_7 for each level of c172code
+#|   (education), with confidence intervals, drawn with tinyplot.
 library(modelbased)
 library(tinyplot)
 tinytheme("classic", palette.qualitative = "Tableau 10")
@@ -75,6 +78,9 @@ estimate_means(m, "c172code") |> plt()
 In general, plots can be further modified using functions or arguments from the **tinyplot** package.
 
 ```{r}
+#| fig.alt: >-
+#|   Horizontal error bar plot of predicted neg_c_7 by c172code level, with a
+#|   dashed line connecting the point estimates.
 estimate_means(m, "c172code") |>
   plt(type = "errorbar", flip = TRUE)
 plt_add(type = "l", lty = 2)
@@ -83,6 +89,9 @@ plt_add(type = "l", lty = 2)
 **Pro-tip:** You can pass a labeling function to wrap long axis labels. Here we use one from the `scales` package.
 
 ```{r}
+#| fig.alt: >-
+#|   Horizontal point and error bar plot of predicted neg_c_7 by c172code level
+#|   with wrapped axis labels.
 estimate_means(m, "c172code") |>
   plt(xaxl = scales::label_wrap(20), flip = TRUE)
 ```
@@ -92,6 +101,8 @@ estimate_means(m, "c172code") |>
 For numeric predictors, the range of predictions at different values of the focal predictor are plotted, the uncertainty is displayed as confidence band.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted neg_c_7 across barthtot with a confidence band.
 estimate_means(m, "barthtot") |> plt()
 ```
 
@@ -100,6 +111,9 @@ estimate_means(m, "barthtot") |> plt()
 For two categorical predictors, the first focal predictors is plotted along the x-axis, while the levels of the second predictor are mapped to different colors.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 by e16sex on the x-axis with c172code levels in different
+#|   colors, shown as points with confidence intervals.
 m <- lm(neg_c_7 ~ e16sex * c172code + e42dep, data = efc)
 estimate_means(m, c("e16sex", "c172code")) |> plt()
 ```
@@ -107,6 +121,9 @@ estimate_means(m, c("e16sex", "c172code")) |> plt()
 Again, you can layer on top of this plot using standard **tinyplot** functions and arguments.
 
 ```{r}
+#| fig.alt: >-
+#|   Same plot with a dashed line connecting the predictions within each c172code
+#|   level.
 estimate_means(m, c("e16sex", "c172code")) |> plt()
 plt_add(type = "l", lty = 2)
 ```
@@ -116,6 +133,9 @@ plt_add(type = "l", lty = 2)
 For two predictors, where the first is numeric and the second categorical, range of predictions including confidence bands are shown, with the different levels of the second (categorical) predictor mapped to colors again.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 across barthtot as one line with confidence band per
+#|   c172code level, in different colors.
 m <- lm(neg_c_7 ~ barthtot * c172code + e42dep, data = efc)
 estimate_means(m, c("barthtot", "c172code")) |> plt()
 ```
@@ -123,6 +143,9 @@ estimate_means(m, c("barthtot", "c172code")) |> plt()
 One potentially useful customization for these numeric * categorical cases is mapping predictive groups by facets (in addition to, or instead of colors). Below we make an additional tweak by wrapping the facet names, since these are rather long.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 across barthtot in one facet panel per c172code level,
+#|   with wrapped panel titles, a line and a confidence band each, and no legend.
 estimate_means(m, c("barthtot", "c172code")) |>
   within({
     c172code = gsub(" of education$", "\nof education", c172code)
@@ -139,6 +162,9 @@ Focal predictors specified in `estimate_means()` are passed to `insight::get_dat
 I.e., by default, arguments `range = "range"` and `length = 10` in `insight::get_datagrid()`, and thus for numeric predictors, a _range_ of _length_ values is used to estimate predictions.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 for each c172code level on the x-axis, with colored points
+#|   for ten values of barthtot as a gradient scale.
 # by default, `range = "range"` and `length = 10`
 estimate_means(m, c("c172code", "barthtot")) |> plt()
 ```
@@ -146,18 +172,29 @@ estimate_means(m, c("c172code", "barthtot")) |> plt()
 That means that the `length` argument can be used to control how many values (lines) for the numeric predictors are chosen.
 
 ```{r}
+#| fig.alt: >-
+#|   Same plot with 20 values of barthtot, so there are more colored points per
+#|   c172code level.
 estimate_means(m, c("c172code", "barthtot"), length = 20) |> plt()
 ```
 
 Another option would be to use `range = "grid"`, in which case the mean and +/- one standard deviation around the mean are chosen as representative values for numeric predictors.
 
 ```{r}
+#| fig.alt: >-
+#|   Same plot with barthtot at its mean and one SD above and below, giving three
+#|   colored points per c172code level.
 estimate_means(m, c("c172code", "barthtot"), range = "grid") |> plt()
 ```
 
 It is also possible to specify representative values, at which the estimated marginal means of the outcome should be plotted. Again, consult the documentation at `?insight::get_datagrid` for further details.
 
 ```{r}
+#| fig.alt:
+#|   - "Predicted neg_c_7 for two c172code levels at barthtot 30, 50 and 80,
+#|     shown as colored points with confidence intervals."
+#|   - "Predicted neg_c_7 for all c172code levels at the five-number summary
+#|     values of barthtot, with colored points and confidence intervals."
 estimate_means(
   m,
   c(
@@ -172,6 +209,9 @@ One aesthetic issue in the preceding plots is the fact that the middle x-axis ca
 text and/or flipping the plot.
 
 ```{r}
+#| fig.alt: >-
+#|   Horizontal plot of predicted neg_c_7 by c172code level at the five-number
+#|   summary values of barthtot, with wrapped axis labels so all categories show.
 estimate_means(m, c("c172code", "barthtot = [fivenum]")) |>
   plt(xaxl = scales::label_wrap(20), flip = TRUE)
 ```
@@ -181,6 +221,10 @@ estimate_means(m, c("c172code", "barthtot = [fivenum]")) |>
 The default plot-setting for three numeric predictors can be rather confusing.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 across c12hour, with lines and bands for ten values each
+#|   of barthtot and c160age. Colors and lines overlap, which makes the plot
+#|   confusing.
 m <- lm(neg_c_7 ~ c12hour * barthtot * c160age, data = efc)
 estimate_means(m, c("c12hour", "barthtot", "c160age")) |> plt()
 ```
@@ -188,6 +232,12 @@ estimate_means(m, c("c12hour", "barthtot", "c160age")) |> plt()
 Instead, it is recommended to use `length`, create a "reference grid", or again specify meaningful values directly in the `by` argument. Note that this will have the ancillary effect of generating facets by the third variable (here: "cs160age", i.e. carer age).
 
 ```{r}
+#| fig.alt:
+#|   - "Predicted neg_c_7 across c12hour, with colored lines by barthtot and
+#|     facets by c160age (two values each). Title: Effect of care on elder
+#|     outcomes."
+#|   - "Same layout with barthtot and c160age at the mean and one SD below and
+#|     above. Title: Effect of care on elder outcomes."
 estimate_means(m, c("c12hour", "barthtot", "c160age"), length = 2) |>
   plt(
     main = "Effect of care on elder outcomes",
@@ -205,6 +255,9 @@ estimate_means(m, c("c12hour", "barthtot", "c160age"), range = "grid") |>
 Multiple categorical predictors are usually less problematic, since discrete color scales and faceting are used to distinguish between factor levels.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 by e16sex on the x-axis, with c172code in colors and
+#|   panels for each e42dep level, with confidence intervals.
 m <- lm(neg_c_7 ~ e16sex * c172code * e42dep, data = efc)
 estimate_means(m, c("e16sex", "c172code", "e42dep")) |> plt()
 ```
@@ -212,6 +265,9 @@ estimate_means(m, c("e16sex", "c172code", "e42dep")) |> plt()
 Again, though we can improve the final aesthetic with a few tweaks.
 
 ```{r}
+#| fig.alt: >-
+#|   Same three-way plot with reduced dodging and the clean2 theme, so points and
+#|   intervals are easier to separate.
 estimate_means(m, c("e16sex", "c172code", "e42dep")) |>
   plt(dodge = 0.02, theme = "clean2")
 ```
@@ -221,6 +277,9 @@ estimate_means(m, c("e16sex", "c172code", "e42dep")) |>
 Remember that by default a range of ten values is chosen for numeric focal predictors. While this mostly works well for plotting linear relationships, plots may look less smooth for certain models that involve quadratic or cubic terms, or splines, or for instance if you have GAMs.
 
 ```{r}
+#| fig.alt: >-
+#|   Predicted neg_c_7 across c12hour by e16sex, as two colored lines with bands.
+#|   The lines look angular because only ten values are used.
 tinytheme("classic", palette.qualitative = "Tableau 10")
 m <- lm(neg_c_7 ~ e16sex * c12hour + e16sex * I(c12hour^2), data = efc)
 estimate_means(m, c("c12hour", "e16sex")) |> plt()
@@ -229,6 +288,9 @@ estimate_means(m, c("c12hour", "e16sex")) |> plt()
 In this case, simply increase the number of representative values by setting `length` to a higher number.
 
 ```{r}
+#| fig.alt: >-
+#|   Same plot with 200 values of c12hour, so both lines are smooth curves with
+#|   confidence bands.
 estimate_means(m, c("c12hour", "e16sex"), length = 200) |> plt()
 ```
 

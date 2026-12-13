@@ -44,6 +44,10 @@ linear models"* (aka, linear regressions). And thus, one can only wonder why
 these different tests have not been yet replaced by a unified model.
 
 ```{r echo=FALSE, fig.align='center', out.width="50%"}
+#| fig.alt: >-
+#|   Overview graphic from the easystats project showing that common statistical
+#|   tests such as t-tests, ANOVAs and correlations are all special cases of
+#|   regression models.
 knitr::include_graphics("https://github.com/easystats/easystats/raw/main/hextools/modelbased/allregressions.png")
 ```
 
@@ -162,6 +166,9 @@ parameters(posthoc)
 ```
 
 ```{r}
+#| fig.alt: >-
+#|   Boxplots of RT by Category (Low, Middle, High), with separate boxes filled
+#|   by Condition (A and B), based on the participant-level summarized data.
 data_anova |>
   ggplot(aes(x = Category, y = RT, fill = Condition)) +
   geom_boxplot() +
@@ -181,6 +188,10 @@ of significance (which are abstract).
 We can use `geom_smooth()`, which can fit non-linear relationships in an empirical way, to give us an idea of the shape of the relationships.
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of RT against Experimental_Variable with jittered points
+#|   colored by Condition and one loess smoothing line per Condition, without
+#|   confidence bands.
 data |>
   data_group(c("Participant", "Condition")) |>
   ggplot(aes(x = Experimental_Variable, y = RT, color = Condition)) +

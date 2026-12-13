@@ -196,6 +196,11 @@ estimate_contrasts(
  However, we have not properly modelled the longitudinal nature of our data. Since patients' quality of life (QoL) was measured at three distinct time points, allowing for an examination of treatment effects over time, we need to include an interaction between `treatment` and `time`. This revealed a substantially greater increase in QoL over time within the treatment group. In such more complex modeling scenarios, g-computation becomes particularly advantageous.
 
 ```{r fig.width = 6, fig.height = 4.5, out.width = "90%", out.height = "90%"}
+#| fig.alt: >-
+#|   Plot of estimated mean QoL at each time point for the control and
+#|   treatment groups, with confidence intervals, from the IPW-weighted model
+#|   with a treatment by time interaction. The treatment group improves more
+#|   over time.
 # interaction terms involved
 m3 <- glmmTMB::glmmTMB(
   QoL ~ treatment * time + education + hospital + age + phq4 + (1 | ID),
