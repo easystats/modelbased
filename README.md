@@ -133,6 +133,8 @@ check-out these vignettes:
 - [Visualize effects and
   interactions](https://easystats.github.io/modelbased/articles/estimate_relation.html)
 
+Plotting functions are available through the [**see** package](https://easystats.github.io/see/articles/modelbased.html).
+
 ## Features
 
 The core idea behind the **modelbased** package is that statistical
