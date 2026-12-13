@@ -10,7 +10,14 @@
 \usage{
 estimate_grouplevel(model, ...)
 
-\method{estimate_grouplevel}{default}(model, type = "random", ...)
+\method{estimate_grouplevel}{default}(
+  model,
+  type = "random",
+  iterations = NULL,
+  ci = 0.95,
+  use_u = TRUE,
+  ...
+)
 
 \method{estimate_grouplevel}{brmsfit}(
   model,
@@ -48,7 +55,9 @@ corresponding fixed effects, which internally relies on the \code{coef()} method
 random effect in their group and model component. \code{type = "total"} does not
 return uncertainty indices (such as SE and CI) for models from \emph{lme4} or
 \emph{glmmTMB}, as the necessary information to compute them is not yet
-available. However, for Bayesian models, it is possible to compute them.
+available. For \emph{lme4} models, set \code{iterations} to obtain bootstrapped
+standard errors and intervals. For Bayesian models, it is possible to
+compute them.
 \item If \code{"marginal"} (experimental), it returns marginal group-level
 estimates. The random intercepts are computed using marginal means (see
 \code{\link[=estimate_means]{estimate_means()}}), and the random slopes using marginal effects (see
@@ -67,6 +76,22 @@ expressed on the response scale rather than the link scale. Note that
 group-level estimates here are not technically "intercepts" or model
 parameters, but marginal average levels and effects.
 }}
+
+\item{iterations}{Number of parametric bootstrap samples for \code{type = "total"}
+with an \emph{lme4} model. The default, \code{NULL}, skips the bootstrap. Set a whole
+number of at least 2 to obtain standard errors and percentile intervals
+for the group-level coefficients from \code{lme4::bootMer()}. This can take
+long for large models or many iterations. For other types, this argument
+is forwarded to the estimation functions.}
+
+\item{ci}{Confidence level of the intervals, between 0 and 1.}
+
+\item{use_u}{Logical, passed to the \code{use.u} argument of \code{lme4::bootMer()}
+when bootstrapping total coefficients. If \code{TRUE} (default), the bootstrap
+simulates responses conditional on the estimated random effects of the
+observed groups. The intervals then refer to the coefficients of these
+groups. If \code{FALSE}, new random effects are drawn for each sample, and the
+intervals also include the variation between groups.}
 
 \item{dispersion, test, diagnostic}{Arguments passed to
 \code{\link[parameters:model_parameters]{parameters::model_parameters()}} for Bayesian models. By default, it won't
@@ -191,5 +216,9 @@ cor(r_tot$Coefficient, random$Coefficient) # r = 1 (just a scale difference)
 # marginal coefficients
 r_mar <- estimate_grouplevel(model, type = "marginal")
 cor(r_mar$Coefficient, r_tot$Coefficient)
+
+# overall coefficients with parametric bootstrap intervals (lme4 only)
+set.seed(1)
+estimate_grouplevel(model, type = "total", iterations = 50)
 \dontshow{\}) # examplesIf}
 }

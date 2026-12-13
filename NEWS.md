@@ -8,6 +8,11 @@
 
 ## Changes
 
+* `estimate_grouplevel(type = "total")` accepts `iterations` for *lme4*
+  models. Set the number of samples to obtain standard errors and percentile
+  confidence intervals from a parametric bootstrap (easystats/parameters#894,
+  @M-Colley).
+
 * `estimate_contrasts()` switches to `backend = "emmeans"`, with a message, when
   `interaction` is passed to `...`. Interaction contrasts (contrasts of
   contrasts) are only available in emmeans. Before, the default backend raised
