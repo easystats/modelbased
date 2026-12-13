@@ -99,7 +99,7 @@ test_that("estimate_means, bootstrapped, ci_method", {
     iterations = 20,
     method = "boot",
     ci_method = "noarm"
-  ))
+  ), regexp = "Invalid option")
 })
 
 

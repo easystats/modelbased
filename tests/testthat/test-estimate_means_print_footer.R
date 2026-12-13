@@ -50,7 +50,7 @@ test_that("estimate_means - print footer for estimate types and re.form", {
   )
 
   # check warnings
-  expect_warning(estimate_means(model, c("sex", "bill_dep"), estimate = "average"))
+  expect_warning(estimate_means(model, c("sex", "bill_dep"), estimate = "average"), regexp = "numeric focal")
   expect_no_warning(estimate_means(
     model,
     c("sex", "bill_dep"),
@@ -80,7 +80,7 @@ test_that("estimate_means - print footer for estimate types and re.form", {
   )
 
   # check warnings
-  expect_warning(estimate_means(model, "bill_dep", estimate = "average"))
+  expect_warning(estimate_means(model, "bill_dep", estimate = "average"), regexp = "numeric focal")
   expect_no_warning(estimate_means(
     model,
     "bill_dep",
