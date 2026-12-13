@@ -31,7 +31,6 @@ if (!requireNamespace("parameters", quietly = TRUE) ||
   !requireNamespace("see", quietly = TRUE) ||
   !requireNamespace("ggplot2", quietly = TRUE) ||
   !requireNamespace("lme4", quietly = TRUE) ||
-  !requireNamespace("effectsize", quietly = TRUE) ||
   !requireNamespace("gamm4", quietly = TRUE) ||
   getRversion() < "4.1.0") {
   knitr::opts_chunk$set(eval = FALSE)
@@ -231,7 +230,7 @@ Such plots often become easier to interpret when the moderator values are expres
 #|   Scatter plot of Sepal.Length against Petal.Length with points filled
 #|   by Petal.Width and predicted lines colored by Petal.Width in standard
 #|   deviations from the mean, on a viridis scale.
-vizdata$Petal.Width <- effectsize::format_standardize(
+vizdata$Petal.Width <- modelbased::format_standardize(
   vizdata$Petal.Width,
   reference = iris$Petal.Width
 )
@@ -297,7 +296,7 @@ vizdata <- estimate_relation(
   length = c(10, 5)
 )
 
-vizdata$Petal.Width <- effectsize::format_standardize(
+vizdata$Petal.Width <- modelbased::format_standardize(
   vizdata$Petal.Width,
   reference = iris$Petal.Width
 )

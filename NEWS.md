@@ -2,6 +2,16 @@
 
 ## New functions
 
+* `format_standardize()` moves from *effectsize* to *modelbased*, the only
+  easystats package that uses it (#760). Compared with
+  `effectsize::format_standardize()`:
+  - `protect_integers` is passed to `insight::format_value()`, so whole numbers
+    are printed without decimals by default (`"+1 SD"` instead of `"+1.0 SD"`).
+  - Missing values in `x` remain `NA`. Before, they gave an error, or the label
+    `"+ SD"` when `reference` was supplied.
+  - If `reference` is supplied, `x` is always standardized. Before, `x` was left
+    unchanged when it had the same values as `reference`.
+
 * `estimate_dispersion()` and `estimate_zeroinflation()` estimate the dispersion
   parameter and the zero-inflation probability of a model. They wrap
   `estimate_means()` and choose `predict` from the model class (#136).

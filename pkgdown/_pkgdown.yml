@@ -13,6 +13,7 @@ reference:
       - starts_with("visualisation_")
       - collapse_by_group
       - residualize_over_grid
+      - format_standardize
   - title: "Missing Data"
     contents:
       - starts_with("pool_")

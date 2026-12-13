@@ -275,7 +275,7 @@ vizdata <- unstandardize(vizdata, select = "Petal.Width")
 vizdata <- modelbased::estimate_expectation(vizdata)
 
 # 5. Express Petal.Width as z-score ("-1 SD", "+2 SD", etc.)
-vizdata$Petal.Width <- effectsize::format_standardize(vizdata$Petal.Width, reference = iris$Petal.Width)
+vizdata$Petal.Width <- modelbased::format_standardize(vizdata$Petal.Width, reference = iris$Petal.Width)
 
 # 6. Plot
 ggplot(iris, aes(x = Petal.Length, y = Sepal.Length)) +
