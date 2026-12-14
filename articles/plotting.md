@@ -31,7 +31,9 @@ Predicted values for each level and its confidence intervals are shown.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``e16sex`` ``+`` ``c172code`` ``+`` ``barthtot``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"c172code"``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-1-1.png)
+![Point and error bar plot of predicted neg_c_7 for each level of
+c172code (education), with confidence
+intervals.](plotting_files/figure-html/unnamed-chunk-1-1.png)
 
 ## One predictor - numeric
 
@@ -42,7 +44,8 @@ confidence band.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"barthtot"``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-2-1.png)
+![Line plot of predicted neg_c_7 across barthtot with a confidence
+band.](plotting_files/figure-html/unnamed-chunk-2-1.png)
 
 ## Two predictors - categorical
 
@@ -54,7 +57,9 @@ different colors.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``e16sex`` ``*`` ``c172code`` ``+`` ``e42dep``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"e16sex"``, ``"c172code"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-3-1.png)
+![Predicted neg_c_7 by e16sex on the x-axis, with c172code levels mapped
+to colors, shown as points with confidence
+intervals.](plotting_files/figure-html/unnamed-chunk-3-1.png)
 
 ## Two predictors - numeric \* categorical
 
@@ -67,7 +72,9 @@ to colors again.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``barthtot`` ``*`` ``c172code`` ``+`` ``e42dep``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"barthtot"``, ``"c172code"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-4-1.png)
+![Predicted neg_c_7 across barthtot as one line with confidence band per
+c172code level, in different
+colors.](plotting_files/figure-html/unnamed-chunk-4-1.png)
 
 In general, plots can be further modified using functions from the
 **ggplot2** package. Thereby, other themes, color scales, faceting and
@@ -79,7 +86,8 @@ so on, can be applies.
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`` ``+`\
 `  ``see``::`[`theme_modern`](https://easystats.github.io/see/reference/theme_modern.html)`(``show.ticks ``=`` ``TRUE``)`
 
-![](plotting_files/figure-html/unnamed-chunk-5-1.png)
+![Same lines and bands by c172code with the modern theme and axis
+ticks.](plotting_files/figure-html/unnamed-chunk-5-1.png)
 
 \
 \
@@ -87,7 +95,8 @@ so on, can be applies.
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`` ``+`\
 `  `[`facet_grid`](https://ggplot2.tidyverse.org/reference/facet_grid.html)`(``~``c172code``)`
 
-![](plotting_files/figure-html/unnamed-chunk-5-2.png)
+![Same predictions split into three facet panels, one for each c172code
+level.](plotting_files/figure-html/unnamed-chunk-5-2.png)
 
 \
 \
@@ -96,7 +105,8 @@ so on, can be applies.
 `  `[`scale_color_brewer`](https://ggplot2.tidyverse.org/reference/scale_brewer.html)`(``palette ``=`` ``"Dark2"``)`` ``+`\
 `  `[`scale_fill_brewer`](https://ggplot2.tidyverse.org/reference/scale_brewer.html)`(``palette ``=`` ``"Dark2"``)`
 
-![](plotting_files/figure-html/unnamed-chunk-5-3.png)
+![Same predictions with a Dark2 color palette for lines and confidence
+bands.](plotting_files/figure-html/unnamed-chunk-5-3.png)
 
 ## Two predictors - categorical \* numeric
 
@@ -122,7 +132,9 @@ estimate predictions.
 `` # by default, `range = "range"` and `length = 10` ``\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-6-1.png)
+![Predicted neg_c_7 for each c172code level on the x-axis, with colored
+points for ten values of barthtot as a gradient
+scale.](plotting_files/figure-html/unnamed-chunk-6-1.png)
 
 That means that the `length` argument can be used to control how many
 values (lines) for the numeric predictors are chosen.
@@ -130,7 +142,9 @@ values (lines) for the numeric predictors are chosen.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot"``)``, length ``=`` ``20``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-7-1.png)
+![Same plot as before with 20 values of barthtot, so there are more
+colored points per c172code
+level.](plotting_files/figure-html/unnamed-chunk-7-1.png)
 
 Another option would be to use `range = "grid"`, in which case the mean
 and +/- one standard deviation around the mean are chosen as
@@ -139,7 +153,9 @@ representative values for numeric predictors.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot"``)``, range ``=`` ``"grid"``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-8-1.png)
+![Same plot with barthtot at its mean and one SD above and below, giving
+three colored points per c172code
+level.](plotting_files/figure-html/unnamed-chunk-8-1.png)
 
 It is also possible to specify representative values, at which the
 estimated marginal means of the outcome should be plotted. Again,
@@ -155,13 +171,17 @@ details.
 `  ``)`\
 `)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-9-1.png)
+![Predicted neg_c_7 for two c172code levels at barthtot 30, 50 and 80,
+shown as colored points with confidence
+intervals.](plotting_files/figure-html/unnamed-chunk-9-1.png)
 
 \
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot = [fivenum]"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-9-2.png)
+![Predicted neg_c_7 for all c172code levels at the five-number summary
+values of barthtot, shown as colored points with confidence
+intervals.](plotting_files/figure-html/unnamed-chunk-9-2.png)
 
 ## Three numeric predictors
 
@@ -172,7 +192,9 @@ confusing.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``c12hour`` ``*`` ``barthtot`` ``*`` ``c160age``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"barthtot"``, ``"c160age"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-10-1.png)
+![Predicted neg_c_7 across c12hour, with lines and bands for ten values
+each of barthtot and c160age. Colors and lines overlap, which makes the
+plot confusing.](plotting_files/figure-html/unnamed-chunk-10-1.png)
 
 Instead, it is recommended to use `length`, create a “reference grid”,
 or again specify meaningful values directly in the `by` argument.
@@ -180,13 +202,17 @@ or again specify meaningful values directly in the `by` argument.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"barthtot"``, ``"c160age"``)``, length ``=`` ``2``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-11-1.png)
+![Predicted neg_c_7 across c12hour, with colored lines by barthtot and
+facet panels by c160age, using two values per
+moderator.](plotting_files/figure-html/unnamed-chunk-11-1.png)
 
 \
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"barthtot"``, ``"c160age"``)``, range ``=`` ``"grid"``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-11-2.png)
+![Same layout with barthtot and c160age each at the mean and one SD
+below and above, using three values per
+moderator.](plotting_files/figure-html/unnamed-chunk-11-2.png)
 
 ## Three categorical predictors
 
@@ -198,7 +224,9 @@ factor levels.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``e16sex`` ``*`` ``c172code`` ``*`` ``e42dep``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"e16sex"``, ``"c172code"``, ``"e42dep"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-12-1.png)
+![Predicted neg_c_7 by e16sex on the x-axis, with c172code mapped to
+color and panels for each e42dep level, with confidence
+intervals.](plotting_files/figure-html/unnamed-chunk-12-1.png)
 
 ## Smooth plots
 
@@ -212,7 +240,9 @@ have GAMs.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``e16sex`` ``*`` ``c12hour`` ``+`` ``e16sex`` ``*`` `[`I`](https://rdrr.io/r/base/AsIs.html)`(``c12hour``^``2``)``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"e16sex"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-13-1.png)
+![Predicted neg_c_7 across c12hour by e16sex, as two colored lines with
+bands. The lines look angular because only ten values are
+used.](plotting_files/figure-html/unnamed-chunk-13-1.png)
 
 In this case, simply increase the number of representative values by
 setting `length` to a higher number.
@@ -220,7 +250,9 @@ setting `length` to a higher number.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"e16sex"``)``, length ``=`` ``200``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](plotting_files/figure-html/unnamed-chunk-14-1.png)
+![Same plot with 200 values of c12hour, so both lines are smooth curves
+with confidence
+bands.](plotting_files/figure-html/unnamed-chunk-14-1.png)
 
 ## Adding raw data points or partial residuals to the plot
 
@@ -240,7 +272,9 @@ using `show_data = TRUE`.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``pr``, show_data ``=`` ``TRUE``)`
 
-![](plotting_files/figure-html/unnamed-chunk-15-1.png)
+![Scatter plot of y against x with a regression line and confidence band
+of predicted values from the linear model, with the raw data points
+shown.](plotting_files/figure-html/unnamed-chunk-15-1.png)
 
 Plotting partial residuals on top of the estimated marginal means allows
 detecting missed modeling, like unmodelled non-linear relationships or
@@ -259,7 +293,9 @@ apparent when plotting the partial residuals.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``pr``, show_residuals ``=`` ``TRUE``)`
 
-![](plotting_files/figure-html/unnamed-chunk-16-1.png)
+![Plot of predicted y across x with partial residuals shown as points
+around the line. The residuals show a non-linear pattern missed by the
+linear model.](plotting_files/figure-html/unnamed-chunk-16-1.png)
 
 Data points will also be colored by groups automatically.
 
@@ -272,7 +308,9 @@ Data points will also be colored by groups automatically.
 `  point ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``size ``=`` ``2``)`` ``# adjust point geoms, increase size`\
 `)`` ``+`` `[`facet_wrap`](https://ggplot2.tidyverse.org/reference/facet_wrap.html)`(``~``c172code``)`` ``# facet panels (group by category)`
 
-![](plotting_files/figure-html/unnamed-chunk-17-1.png)
+![Predicted neg_c_7 by e16sex with raw data points colored by group, in
+three facet panels, one per c172code
+level.](plotting_files/figure-html/unnamed-chunk-17-1.png)
 
 For mixed models, data points can be “collapsed” (i.e. averaged over)
 grouping variables from the random effects. First, we show an example
@@ -290,7 +328,9 @@ that includes all data points.
 `me`` ``<-`` `[`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, ``"c161sex"``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``me``, show_data ``=`` ``TRUE``)`
 
-![](plotting_files/figure-html/unnamed-chunk-18-1.png)
+![Predicted neg_c_7 by c161sex (male, female) with confidence intervals
+and all raw data points
+shown.](plotting_files/figure-html/unnamed-chunk-18-1.png)
 
 Next, we specify the `collapse_group` argument, to tell the
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) function to
@@ -300,4 +340,6 @@ Next, we specify the `collapse_group` argument, to tell the
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``me``, show_data ``=`` ``TRUE``, collapse_group ``=`` ``"e15relat"``)`
 
-![](plotting_files/figure-html/unnamed-chunk-19-1.png)
+![Same plot with data points averaged within each e15relat group, so
+each point is a group
+mean.](plotting_files/figure-html/unnamed-chunk-19-1.png)

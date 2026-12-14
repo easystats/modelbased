@@ -188,11 +188,13 @@ statistics. For instance, <strong>what is the mean
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_violin.html" class="external-link">geom_violin</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html" class="external-link">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.05</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://easystats.github.io/see/reference/theme_modern.html" class="external-link">theme_modern</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="estimate_means_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="100%"></p>
-<p>However, <strong>raw (unadjusted) means</strong> can be misleading
-when group sizes are unbalanced or when predictors covary with other
-variables in the dataset, creating a confounding influence on the group
-averages.</p>
+<p><img src="estimate_means_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="Violin plots of Sepal.Width for setosa, versicolor and virginica with jittered raw points, filled by species. Setosa has the highest values." width="100%"></p>
+<p>However, <strong>raw (unadjusted) means</strong> ignore all other
+variables in the dataset. They are unbiased estimates of the group
+means. They can mislead when the groups differ in other variables that
+also relate to the outcome, for example a second factor with unequal
+group sizes per level, or a covariate. These variables then confound the
+group averages.</p>
 <p><strong>How can we account for other variables while estimating group
 means?</strong></p>
 </div>
@@ -242,13 +244,13 @@ confidence intervals (CI)</strong> onto the previous plot:</p>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://easystats.github.io/see/reference/theme_modern.html" class="external-link">theme_modern</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">p</span></span></code></pre></div>
-<p><img src="estimate_means_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="estimate_means_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="Violin plots of Sepal.Width per species with jittered points, overlaid with a black line and points showing the model-based means and their 95% confidence intervals." width="100%"></p>
 <p>Note that <strong>modelbased</strong> also provides built-in plotting
 methods (via the <strong>see</strong> package) for quick visual
 checks:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">means</span><span class="op">)</span></span></code></pre></div>
-<p><img src="estimate_means_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="estimate_means_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="Point plot of the model-based mean Sepal.Width for each species with 95% confidence intervals, drawn with the built-in plot method. Setosa has the highest mean." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="complex-models">Complex Models<a class="anchor" aria-label="anchor" href="#complex-models"></a>
@@ -288,7 +290,7 @@ purple) to our previous plot to see how accounting for
 <span>    size <span class="op">=</span> <span class="fl">0.8</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"purple"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="estimate_means_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="estimate_means_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="The previous violin plot with the adjusted means from the model with Petal.Width in purple, plus 95% confidence intervals. The species differences are larger than in the unadjusted means." width="100%"></p>
 <p>After controlling for <code>Petal.Width</code>, the differences in
 <code>Sepal.Width</code> between the three species become even more
 pronounced!</p>

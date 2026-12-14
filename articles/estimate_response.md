@@ -55,7 +55,9 @@ representing the perfect relationship).
 `  `[`ylab`](https://ggplot2.tidyverse.org/reference/labs.html)`(``"Petal.Length (predicted)"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_response_files/figure-html/unnamed-chunk-4-1.png)
+![Scatter plot of the model predicted Petal.Length against the observed
+Petal.Length, with a dashed identity line for perfect
+prediction.](estimate_response_files/figure-html/unnamed-chunk-4-1.png)
 
 It seems like our model does not perform too bad. What if we added
 information about the `Species` in the model?
@@ -77,7 +79,10 @@ model, as a red overlay to the previous points:
 `  `[`ylab`](https://ggplot2.tidyverse.org/reference/labs.html)`(``"Petal.Length (predicted)"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_response_files/figure-html/unnamed-chunk-6-1.png)
+![Predicted against observed Petal.Length. Grey points from the simple
+model and red points from the model with Species lie around a dashed
+identity line, the red points
+closer.](estimate_response_files/figure-html/unnamed-chunk-6-1.png)
 
 The new model generated much more accurate predictions (closer from the
 underlying regression line).
@@ -104,7 +109,10 @@ We will do that to visualise the relationship between the response
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``predicted``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``, color ``=`` ``Species``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_response_files/figure-html/unnamed-chunk-7-1.png)
+![Scatter plot of Petal.Length against Sepal.Length colored by Species,
+with a regression line and a wide confidence ribbon per species from the
+model
+predictions.](estimate_response_files/figure-html/unnamed-chunk-7-1.png)
 
 However, you might notice that the **Credible Interval (CI) bands are
 quite big**. This is where
@@ -138,7 +146,10 @@ is more relevant in the context of visualization and plotting.
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``predicted``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``, color ``=`` ``Species``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_response_files/figure-html/unnamed-chunk-8-1.png)
+![Scatter plot of Petal.Length against Sepal.Length colored by Species,
+with a regression line and a narrower confidence ribbon per species,
+showing the link
+uncertainty.](estimate_response_files/figure-html/unnamed-chunk-8-1.png)
 
 ## Different CI levels
 
@@ -160,7 +171,10 @@ and 99%).
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``predicted``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``, color ``=`` ``Species``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_response_files/figure-html/unnamed-chunk-9-1.png)
+![Scatter plot of Petal.Length against Sepal.Length colored by Species.
+Each species has a regression line with nested ribbons for the 69%, 89%
+and 99% confidence
+intervals.](estimate_response_files/figure-html/unnamed-chunk-9-1.png)
 
 ## Adding individual iterations
 
@@ -201,7 +215,10 @@ data. It is a nice insight into the “true” underlying probabilities.
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``predicted``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``, color ``=`` ``Species``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_response_files/figure-html/unnamed-chunk-11-1.png)
+![Scatter plot of Petal.Length against Sepal.Length colored by Species.
+Each species has a bold regression line over 100 faint lines from
+individual posterior
+draws.](estimate_response_files/figure-html/unnamed-chunk-11-1.png)
 
 Note that it is also possible to obtain similar plots without Bayesian
 models, by **bootstrapping** the predictions. This can be done by
@@ -225,6 +242,9 @@ setting the iterations argument to some number (e.g., 50).
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`\
 `p`
 
-![](estimate_response_files/figure-html/unnamed-chunk-12-1.png)
+![Scatter plot of Petal.Length against Sepal.Length colored by Species.
+Each species has a bold regression line over 50 faint lines from
+bootstrapped
+predictions.](estimate_response_files/figure-html/unnamed-chunk-12-1.png)
 
 ## References

@@ -38,7 +38,10 @@ predicted relationships:
 [`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](estimate_slopes_files/figure-html/unnamed-chunk-2-1.png)
+![Line plot of predicted Sepal.Length against Petal.Length, with one
+line and confidence band per species. The lines rise for all three
+species, more steeply for versicolor and
+virginica.](estimate_slopes_files/figure-html/unnamed-chunk-2-1.png)
 
 Visually, the slope of `Petal.Length` appears positive across all three
 species, though somewhat steeper for *versicolor* and *virginica* than
@@ -73,7 +76,7 @@ interaction model:
 \
 `model2`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Petal.Length`` ``+`` ``Species``, data ``=`` ``iris``)`\
 \
-[`test_performance`](https://easystats.github.io/performance/reference/test_performance.html)`(``model``, ``model2``)`
+[`test_performance`](https://rdrr.io/pkg/performance/man/test_performance.html)`(``model``, ``model2``)`
 
     > Name   | Model |    BF | df | df_diff | Criterion | Chi2 |     p
     > ----------------------------------------------------------------
@@ -128,7 +131,9 @@ within each species, we specify `by = "Species"`:
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``slopes``)`
 
-![](estimate_slopes_files/figure-html/unnamed-chunk-6-1.png)
+![Point plot of the slope of Petal.Length for each of the three species
+with confidence intervals. All slopes are
+positive.](estimate_slopes_files/figure-html/unnamed-chunk-6-1.png)
 
 ## Interactions between two continuous variables
 
@@ -159,7 +164,10 @@ increases, and is statistically significant only for lighter cars
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``, color ``=`` ``"red"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_slopes_files/figure-html/unnamed-chunk-7-1.png)
+![Line plot of the slope of hp on mpg across values of wt, with a
+confidence band, a dashed red line at 0, and significance shown by
+color. The negative slope weakens as wt
+increases.](estimate_slopes_files/figure-html/unnamed-chunk-7-1.png)
 
 ## Describing and reporting non-linear relationships (e.g., in GAMs)
 
@@ -177,7 +185,9 @@ of `Petal.Length`:
 [`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model``, length ``=`` ``50``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](estimate_slopes_files/figure-html/unnamed-chunk-8-1.png)
+![Line plot of predicted Sepal.Width across Petal.Length from the GAM,
+shown as a smooth non-linear curve with a confidence
+band.](estimate_slopes_files/figure-html/unnamed-chunk-8-1.png)
 
 The GAM captures the non-linear relationship between the two variables
 (when ignoring `Species`).
@@ -224,7 +234,10 @@ a grid of `Petal.Length` values using
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``, color ``=`` ``"red"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_slopes_files/figure-html/unnamed-chunk-10-1.png)
+![Line plot of the GAM derivative, the slope of Petal.Length at each
+Petal.Length, with a confidence band and a dashed red line at 0. It is
+negative between about 2.0 and 3.15 and positive between 3.74 and
+4.28.](estimate_slopes_files/figure-html/unnamed-chunk-10-1.png)
 
 This plot shows the instantaneous slope of the fitted curve at each
 point along `Petal.Length`. There is a statistically significant

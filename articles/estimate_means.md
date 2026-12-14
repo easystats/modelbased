@@ -47,11 +47,15 @@ We can also visualize the distribution with a plot:
 `  `[`geom_jitter`](https://ggplot2.tidyverse.org/reference/geom_jitter.html)`(``width ``=`` ``0.05``, alpha ``=`` ``0.5``)`` ``+`\
 `  `[`theme_modern`](https://easystats.github.io/see/reference/theme_modern.html)`(``)`
 
-![](estimate_means_files/figure-html/unnamed-chunk-3-1.png)
+![Violin plots of Sepal.Width for setosa, versicolor and virginica with
+jittered raw points, filled by species. Setosa has the highest
+values.](estimate_means_files/figure-html/unnamed-chunk-3-1.png)
 
-However, **raw (unadjusted) means** can be misleading when group sizes
-are unbalanced or when predictors covary with other variables in the
-dataset, creating a confounding influence on the group averages.
+However, **raw (unadjusted) means** ignore all other variables in the
+dataset. They are unbiased estimates of the group means. They can
+mislead when the groups differ in other variables that also relate to
+the outcome, for example a second factor with unequal group sizes per
+level, or a covariate. These variables then confound the group averages.
 
 **How can we account for other variables while estimating group means?**
 
@@ -106,7 +110,10 @@ intervals (CI)** onto the previous plot:
 `  `[`theme_modern`](https://easystats.github.io/see/reference/theme_modern.html)`(``)`\
 `p`
 
-![](estimate_means_files/figure-html/unnamed-chunk-5-1.png)
+![Violin plots of Sepal.Width per species with jittered points, overlaid
+with a black line and points showing the model-based means and their 95%
+confidence
+intervals.](estimate_means_files/figure-html/unnamed-chunk-5-1.png)
 
 Note that **modelbased** also provides built-in plotting methods (via
 the **see** package) for quick visual checks:
@@ -114,7 +121,10 @@ the **see** package) for quick visual checks:
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``means``)`
 
-![](estimate_means_files/figure-html/unnamed-chunk-6-1.png)
+![Point plot of the model-based mean Sepal.Width for each species with
+95% confidence intervals, drawn with the built-in plot method. Setosa
+has the highest
+mean.](estimate_means_files/figure-html/unnamed-chunk-6-1.png)
 
 ## Complex Models
 
@@ -160,7 +170,10 @@ estimated group averages:
 `    color ``=`` ``"purple"`\
 `  ``)`
 
-![](estimate_means_files/figure-html/unnamed-chunk-8-1.png)
+![The previous violin plot with the adjusted means from the model with
+Petal.Width in purple, plus 95% confidence intervals. The species
+differences are larger than in the unadjusted
+means.](estimate_means_files/figure-html/unnamed-chunk-8-1.png)
 
 After controlling for `Petal.Width`, the differences in `Sepal.Width`
 between the three species become even more pronounced!

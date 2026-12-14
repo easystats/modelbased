@@ -52,7 +52,10 @@ stimulus category.
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``data ``=`` ``data_rt``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``reaction_time``, x ``=`` ``condition``, fill ``=`` ``condition``)``)`` ``+`\
 `  `[`geom_violin`](https://ggplot2.tidyverse.org/reference/geom_violin.html)`(``)`
 
-![](estimate_grouplevel_files/figure-html/unnamed-chunk-3-1.png)
+![Violin plots of reaction time for correct responses in the accuracy
+and speed conditions, filled by condition. The speed condition shows
+shorter reaction
+times.](estimate_grouplevel_files/figure-html/unnamed-chunk-3-1.png)
 
 The descriptive visualisation indeed seems to suggest that people are
 slower in the **accuracy** condition as compared to the **speed**
@@ -112,7 +115,10 @@ estimated by the model:
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``means``, point ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``alpha ``=`` ``0.1``, width ``=`` ``0.1``)``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_grouplevel_files/figure-html/unnamed-chunk-6-1.png)
+![Point plot of the model-based mean reaction time in the accuracy and
+speed conditions with confidence intervals, over faint raw data points.
+The speed condition is
+lower.](estimate_grouplevel_files/figure-html/unnamed-chunk-6-1.png)
 
 Now, what’s up with the **random effects**. In the formula, we specified
 random intercepts (i.e., the right part of the bar `|` symbol) for `id`
@@ -204,7 +210,10 @@ We can easily visualize the random effects:
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``)`` ``+`\
 `  `[`theme_lucid`](https://easystats.github.io/see/reference/theme_lucid.html)`(``)`
 
-![](estimate_grouplevel_files/figure-html/unnamed-chunk-9-1.png)
+![Group-level estimates for each of the 17 participants with confidence
+intervals, in one panel per parameter (intercept and condition effect),
+with a dashed line at 0 marking the population-level
+effect.](estimate_grouplevel_files/figure-html/unnamed-chunk-9-1.png)
 
 *Note: we need to use `hline` to effectively add a `vline` at 0 because
 the coordinates are flipped in the plot.*
@@ -327,7 +336,10 @@ scores.
 `  ``cor_sort``(``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](estimate_grouplevel_files/figure-html/unnamed-chunk-14-1.png)
+![Correlation matrix plot of the empirical and model-based participant
+scores. All correlations are strong, and the empirical scores match
+their model-based counterparts almost
+perfectly.](estimate_grouplevel_files/figure-html/unnamed-chunk-14-1.png)
 
 First thing to notice is that **everything is significantly and strongly
 correlated**!.
@@ -350,7 +362,10 @@ the accuracy condition and the effect of the speed condition:
 `  `[`geom_smooth`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)`(``method ``=`` ``"lm"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_grouplevel_files/figure-html/unnamed-chunk-15-1.png)
+![Scatter plot of the participant intercepts against the condition
+effect, with a linear regression line and confidence band. The
+relationship is
+negative.](estimate_grouplevel_files/figure-html/unnamed-chunk-15-1.png)
 
 The slower they are in the accuracy condition, the bigger the difference
 with the speed condition.
@@ -442,7 +457,10 @@ making errors in the two conditions.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, by ``=`` ``"condition"``)``, show_data ``=`` ``FALSE``)`
 
-![](estimate_grouplevel_files/figure-html/unnamed-chunk-20-1.png)
+![Point plot of the estimated probability of an error in the accuracy
+and speed conditions with confidence intervals, without raw data. Errors
+are more probable in the speed
+condition.](estimate_grouplevel_files/figure-html/unnamed-chunk-20-1.png)
 
 Similarly, we can extract the group-level effects, clean them (rename
 the columns, otherwise it will be the same names as for the RT model),
@@ -453,6 +471,9 @@ and merge them with the previous ones.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``random``)`
 
-![](estimate_grouplevel_files/figure-html/unnamed-chunk-21-1.png)
+![Group-level estimates for each of the 17 participants from the
+logistic mixed model with confidence intervals, in one panel per
+parameter (intercept and condition
+effect).](estimate_grouplevel_files/figure-html/unnamed-chunk-21-1.png)
 
 ## References

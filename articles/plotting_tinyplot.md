@@ -35,7 +35,9 @@ Predicted values for each level and its confidence intervals are shown.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``e16sex`` ``+`` ``c172code`` ``+`` ``barthtot``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"c172code"``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-2-1.png)
+![Point and error bar plot of predicted neg_c_7 for each level of
+c172code (education), with confidence intervals, drawn with
+tinyplot.](plotting_tinyplot_files/figure-html/unnamed-chunk-2-1.png)
 
 In general, plots can be further modified using functions or arguments
 from the **tinyplot** package.
@@ -45,7 +47,9 @@ from the **tinyplot** package.
 `  `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``type ``=`` ``"errorbar"``, flip ``=`` ``TRUE``)`\
 [`plt_add`](https://grantmcdermott.com/tinyplot/man/tinyplot_add.html)`(``type ``=`` ``"l"``, lty ``=`` ``2``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-3-1.png)
+![Horizontal error bar plot of predicted neg_c_7 by c172code level, with
+a dashed line connecting the point
+estimates.](plotting_tinyplot_files/figure-html/unnamed-chunk-3-1.png)
 
 **Pro-tip:** You can pass a labeling function to wrap long axis labels.
 Here we use one from the `scales` package.
@@ -54,7 +58,9 @@ Here we use one from the `scales` package.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"c172code"``)`` ``|>`\
 `  `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``xaxl ``=`` ``scales``::`[`label_wrap`](https://scales.r-lib.org/reference/label_wrap.html)`(``20``)``, flip ``=`` ``TRUE``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-4-1.png)
+![Horizontal point and error bar plot of predicted neg_c_7 by c172code
+level with wrapped axis
+labels.](plotting_tinyplot_files/figure-html/unnamed-chunk-4-1.png)
 
 ## One predictor - numeric
 
@@ -65,7 +71,8 @@ confidence band.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, ``"barthtot"``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-5-1.png)
+![Line plot of predicted neg_c_7 across barthtot with a confidence
+band.](plotting_tinyplot_files/figure-html/unnamed-chunk-5-1.png)
 
 ## Two predictors - categorical
 
@@ -77,7 +84,9 @@ different colors.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``e16sex`` ``*`` ``c172code`` ``+`` ``e42dep``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"e16sex"``, ``"c172code"``)``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-6-1.png)
+![Predicted neg_c_7 by e16sex on the x-axis with c172code levels in
+different colors, shown as points with confidence
+intervals.](plotting_tinyplot_files/figure-html/unnamed-chunk-6-1.png)
 
 Again, you can layer on top of this plot using standard **tinyplot**
 functions and arguments.
@@ -86,7 +95,9 @@ functions and arguments.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"e16sex"``, ``"c172code"``)``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`\
 [`plt_add`](https://grantmcdermott.com/tinyplot/man/tinyplot_add.html)`(``type ``=`` ``"l"``, lty ``=`` ``2``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-7-1.png)
+![Same plot with a dashed line connecting the predictions within each
+c172code
+level.](plotting_tinyplot_files/figure-html/unnamed-chunk-7-1.png)
 
 ## Two predictors - numeric \* categorical
 
@@ -99,7 +110,9 @@ to colors again.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``barthtot`` ``*`` ``c172code`` ``+`` ``e42dep``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"barthtot"``, ``"c172code"``)``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-8-1.png)
+![Predicted neg_c_7 across barthtot as one line with confidence band per
+c172code level, in different
+colors.](plotting_tinyplot_files/figure-html/unnamed-chunk-8-1.png)
 
 One potentially useful customization for these numeric \* categorical
 cases is mapping predictive groups by facets (in addition to, or instead
@@ -113,7 +126,9 @@ names, since these are rather long.
 `  ``}``)`` ``|>`\
 `  `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``facet ``=`` ``"by"``, legend ``=`` ``FALSE``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-9-1.png)
+![Predicted neg_c_7 across barthtot in one facet panel per c172code
+level, with wrapped panel titles, a line and a confidence band each, and
+no legend.](plotting_tinyplot_files/figure-html/unnamed-chunk-9-1.png)
 
 ## Two predictors - categorical \* numeric
 
@@ -139,7 +154,9 @@ estimate predictions.
 `` # by default, `range = "range"` and `length = 10` ``\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot"``)``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-10-1.png)
+![Predicted neg_c_7 for each c172code level on the x-axis, with colored
+points for ten values of barthtot as a gradient
+scale.](plotting_tinyplot_files/figure-html/unnamed-chunk-10-1.png)
 
 That means that the `length` argument can be used to control how many
 values (lines) for the numeric predictors are chosen.
@@ -147,7 +164,9 @@ values (lines) for the numeric predictors are chosen.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot"``)``, length ``=`` ``20``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-11-1.png)
+![Same plot with 20 values of barthtot, so there are more colored points
+per c172code
+level.](plotting_tinyplot_files/figure-html/unnamed-chunk-11-1.png)
 
 Another option would be to use `range = "grid"`, in which case the mean
 and +/- one standard deviation around the mean are chosen as
@@ -156,7 +175,9 @@ representative values for numeric predictors.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot"``)``, range ``=`` ``"grid"``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-12-1.png)
+![Same plot with barthtot at its mean and one SD above and below, giving
+three colored points per c172code
+level.](plotting_tinyplot_files/figure-html/unnamed-chunk-12-1.png)
 
 It is also possible to specify representative values, at which the
 estimated marginal means of the outcome should be plotted. Again,
@@ -173,12 +194,16 @@ for further details.
 `  ``)`\
 `)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-13-1.png)
+![Predicted neg_c_7 for two c172code levels at barthtot 30, 50 and 80,
+shown as colored points with confidence
+intervals.](plotting_tinyplot_files/figure-html/unnamed-chunk-13-1.png)
 
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot = [fivenum]"``)``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-13-2.png)
+![Predicted neg_c_7 for all c172code levels at the five-number summary
+values of barthtot, with colored points and confidence
+intervals.](plotting_tinyplot_files/figure-html/unnamed-chunk-13-2.png)
 
 One aesthetic issue in the preceding plots is the fact that the middle
 x-axis category is missing (hidden) due to space limitations. Again,
@@ -192,7 +217,10 @@ function that wraps the text and/or flipping the plot.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c172code"``, ``"barthtot = [fivenum]"``)``)`` ``|>`\
 `  `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``xaxl ``=`` ``scales``::`[`label_wrap`](https://scales.r-lib.org/reference/label_wrap.html)`(``20``)``, flip ``=`` ``TRUE``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-14-1.png)
+![Horizontal plot of predicted neg_c_7 by c172code level at the
+five-number summary values of barthtot, with wrapped axis labels so all
+categories
+show.](plotting_tinyplot_files/figure-html/unnamed-chunk-14-1.png)
 
 ## Three numeric predictors
 
@@ -203,7 +231,10 @@ confusing.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``c12hour`` ``*`` ``barthtot`` ``*`` ``c160age``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"barthtot"``, ``"c160age"``)``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-15-1.png)
+![Predicted neg_c_7 across c12hour, with lines and bands for ten values
+each of barthtot and c160age. Colors and lines overlap, which makes the
+plot
+confusing.](plotting_tinyplot_files/figure-html/unnamed-chunk-15-1.png)
 
 Instead, it is recommended to use `length`, create a “reference grid”,
 or again specify meaningful values directly in the `by` argument. Note
@@ -217,7 +248,9 @@ third variable (here: “cs160age”, i.e. carer age).
 `    sub ``=`` ``"Facets denote representative carer ages"`\
 `  ``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-16-1.png)
+![Predicted neg_c_7 across c12hour, with colored lines by barthtot and
+facets by c160age (two values each). Title: Effect of care on elder
+outcomes.](plotting_tinyplot_files/figure-html/unnamed-chunk-16-1.png)
 
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"barthtot"``, ``"c160age"``)``, range ``=`` ``"grid"``)`` ``|>`\
@@ -226,7 +259,9 @@ third variable (here: “cs160age”, i.e. carer age).
 `    sub ``=`` ``"Facets denote representative carer ages (mean +/- 1 SD)"`\
 `  ``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-16-2.png)
+![Same layout with barthtot and c160age at the mean and one SD below and
+above. Title: Effect of care on elder
+outcomes.](plotting_tinyplot_files/figure-html/unnamed-chunk-16-2.png)
 
 ## Three categorical predictors
 
@@ -238,7 +273,9 @@ factor levels.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``e16sex`` ``*`` ``c172code`` ``*`` ``e42dep``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"e16sex"``, ``"c172code"``, ``"e42dep"``)``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-17-1.png)
+![Predicted neg_c_7 by e16sex on the x-axis, with c172code in colors and
+panels for each e42dep level, with confidence
+intervals.](plotting_tinyplot_files/figure-html/unnamed-chunk-17-1.png)
 
 Again, though we can improve the final aesthetic with a few tweaks.
 
@@ -246,7 +283,9 @@ Again, though we can improve the final aesthetic with a few tweaks.
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"e16sex"``, ``"c172code"``, ``"e42dep"``)``)`` ``|>`\
 `  `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``dodge ``=`` ``0.02``, theme ``=`` ``"clean2"``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-18-1.png)
+![Same three-way plot with reduced dodging and the clean2 theme, so
+points and intervals are easier to
+separate.](plotting_tinyplot_files/figure-html/unnamed-chunk-18-1.png)
 
 ## Smooth plots
 
@@ -261,7 +300,9 @@ have GAMs.
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``neg_c_7`` ``~`` ``e16sex`` ``*`` ``c12hour`` ``+`` ``e16sex`` ``*`` `[`I`](https://rdrr.io/r/base/AsIs.html)`(``c12hour``^``2``)``, data ``=`` ``efc``)`\
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"e16sex"``)``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-19-1.png)
+![Predicted neg_c_7 across c12hour by e16sex, as two colored lines with
+bands. The lines look angular because only ten values are
+used.](plotting_tinyplot_files/figure-html/unnamed-chunk-19-1.png)
 
 In this case, simply increase the number of representative values by
 setting `length` to a higher number.
@@ -269,7 +310,9 @@ setting `length` to a higher number.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"c12hour"``, ``"e16sex"``)``, length ``=`` ``200``)`` ``|>`` `[`plt`](https://grantmcdermott.com/tinyplot/man/tinyplot.html)`(``)`
 
-![](plotting_tinyplot_files/figure-html/unnamed-chunk-20-1.png)
+![Same plot with 200 values of c12hour, so both lines are smooth curves
+with confidence
+bands.](plotting_tinyplot_files/figure-html/unnamed-chunk-20-1.png)
 
 \
 `# reset theme`\

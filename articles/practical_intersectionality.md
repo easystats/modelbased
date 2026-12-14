@@ -175,7 +175,7 @@ intersectional model.
 `#> SD (Intercept: gender:employed:age) |        1.03 | [0.56, 1.89]`\
 `#> SD (Residual)                       |        5.23 | [4.99, 5.48]`\
 \
-[`icc`](https://easystats.github.io/performance/reference/icc.html)`(``m_null``)`\
+[`icc`](https://rdrr.io/pkg/performance/man/icc.html)`(``m_null``)`\
 `#> # Intraclass Correlation Coefficient`\
 `#> `\
 `#>     Adjusted ICC: 0.038`\
@@ -242,11 +242,11 @@ variance explained by the grouping factors (random effects), we expect
 the ICC for the above models to be lower.
 
 \
-[`icc`](https://easystats.github.io/performance/reference/icc.html)`(``m_gender``)``$``ICC_adjusted`\
+[`icc`](https://rdrr.io/pkg/performance/man/icc.html)`(``m_gender``)``$``ICC_adjusted`\
 `#> [1] 0.02583979`\
-[`icc`](https://easystats.github.io/performance/reference/icc.html)`(``m_employment``)``$``ICC_adjusted`\
+[`icc`](https://rdrr.io/pkg/performance/man/icc.html)`(``m_employment``)``$``ICC_adjusted`\
 `#> [1] 0.02341412`\
-[`icc`](https://easystats.github.io/performance/reference/icc.html)`(``m_age``)``$``ICC_adjusted`\
+[`icc`](https://rdrr.io/pkg/performance/man/icc.html)`(``m_age``)``$``ICC_adjusted`\
 `#> [1] 0.00461901`
 
 Indeed, the ICC correlates with the fixed effects coefficients, i.e. the
@@ -358,7 +358,11 @@ for the different groups.
 `)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``predictions``)`
 
-![](practical_intersectionality_files/figure-html/unnamed-chunk-12-1.png)
+![Point plot of predicted quality of life with confidence intervals for
+each combination of gender, employment status and age group, from the
+null model. Employed men up to 40 score highest, unemployed women aged
+65+
+lowest.](practical_intersectionality_files/figure-html/unnamed-chunk-12-1.png)
 
 According to these results, employed male family carers, who are not
 older than 40 years, show on average the highest quality of life. On the
@@ -511,7 +515,10 @@ function. **Important**: We need to calculate these residuals for the
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``strata_residuals``)`
 
-![](practical_intersectionality_files/figure-html/unnamed-chunk-17-1.png)
+![Horizontal point-range plot of strata-level residuals with confidence
+intervals for each gender, employment and age stratum of the full model.
+All residuals lie close to
+zero.](practical_intersectionality_files/figure-html/unnamed-chunk-17-1.png)
 
 As expected (because the PCV is 1, indicating we found no multiplicative
 effects), all strata-level residuals are close to zero.

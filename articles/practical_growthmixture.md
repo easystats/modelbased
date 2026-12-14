@@ -176,7 +176,10 @@ This is the most intuitive way to understand the results of a GMM.
 `  `[`scale_color_material`](https://easystats.github.io/see/reference/scale_color_material.html)`(``)`` ``+`\
 `  `[`scale_fill_material`](https://easystats.github.io/see/reference/scale_color_material.html)`(``)`
 
-![](practical_growthmixture_files/figure-html/unnamed-chunk-9-1.png)
+![Scatter plot of QoL against time point (pre-op, 6 months, 12 months)
+with jittered points and a linear fit with confidence band per latent
+class. Class 1 starts lower and improves, class 2 stays
+high.](practical_growthmixture_files/figure-html/unnamed-chunk-9-1.png)
 
 The plot clearly reveals two distinct groups:
 

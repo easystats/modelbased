@@ -37,7 +37,9 @@ from **ggplot2**:
 `  `[`geom_smooth`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)`(``method ``=`` ``"lm"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](visualisation_matrix_files/figure-html/unnamed-chunk-3-1.png)
+![Scatter plot of Sepal.Width against Sepal.Length for the iris data
+with a linear regression line and confidence band. The line slopes
+downward.](visualisation_matrix_files/figure-html/unnamed-chunk-3-1.png)
 
 But how can we access the underlying values of this regression line
 directly? One option is to select representative values of the predictor
@@ -95,7 +97,10 @@ regression line onto the raw data points:
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``)``, linewidth ``=`` ``1``, color ``=`` ``"red"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](visualisation_matrix_files/figure-html/unnamed-chunk-6-1.png)
+![Scatter plot of Sepal.Width against Sepal.Length for the iris data
+with a red regression line drawn from predicted values at two
+Sepal.Length points, matching the geom_smooth
+line.](visualisation_matrix_files/figure-html/unnamed-chunk-6-1.png)
 
 This reproduces the regression line from
 [`geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html).
@@ -150,7 +155,10 @@ prediction vector:
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](visualisation_matrix_files/figure-html/unnamed-chunk-8-1.png)
+![Scatter plot of Sepal.Width against Sepal.Length, points colored by
+Species, with one black line for the mixed model fixed effect. The line
+slopes
+upward.](visualisation_matrix_files/figure-html/unnamed-chunk-8-1.png)
 
 ## Fixed variables
 
@@ -256,7 +264,10 @@ Let’s visualize the separate regression lines for each level of
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](visualisation_matrix_files/figure-html/unnamed-chunk-11-1.png)
+![Scatter plot of Sepal.Width against Sepal.Length colored by Species,
+with one model-predicted line per species. The setosa line extends
+beyond its observed Sepal.Length
+range.](visualisation_matrix_files/figure-html/unnamed-chunk-11-1.png)
 
 ## Preserve range
 
@@ -281,7 +292,10 @@ each group’s grid to its observed range in the original data (increasing
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``vizdata``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``y ``=`` ``Predicted``)``, linewidth ``=`` ``1``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](visualisation_matrix_files/figure-html/unnamed-chunk-12-1.png)
+![Scatter plot of Sepal.Width against Sepal.Length colored by Species,
+with one predicted line per species. Each line is limited to the
+observed Sepal.Length range of its
+species.](visualisation_matrix_files/figure-html/unnamed-chunk-12-1.png)
 
 ## Visualising an interaction between two numeric variables
 
@@ -319,7 +333,10 @@ We can then plot the resulting lines, coloring them by `Petal.Width`:
 `  `[`scale_color_viridis_c`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](visualisation_matrix_files/figure-html/unnamed-chunk-15-1.png)
+![Scatter plot of Sepal.Length against Petal.Length, points colored by
+Petal.Width on a viridis scale, with five predicted lines, one per
+Petal.Width
+value.](visualisation_matrix_files/figure-html/unnamed-chunk-15-1.png)
 
 Such plots often become easier to interpret when the moderator values
 are expressed in standard deviations from the mean:
@@ -338,7 +355,10 @@ are expressed in standard deviations from the mean:
 `  `[`scale_fill_viridis_c`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``guide ``=`` ``"none"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](visualisation_matrix_files/figure-html/unnamed-chunk-16-1.png)
+![Scatter plot of Sepal.Length against Petal.Length with points filled
+by Petal.Width and predicted lines colored by Petal.Width in standard
+deviations from the mean, on a viridis
+scale.](visualisation_matrix_files/figure-html/unnamed-chunk-16-1.png)
 
 As `Petal.Width` increases (toward yellow), the slope between
 `Petal.Length` and `Sepal.Length` becomes steeper. (In this dataset,
@@ -454,4 +474,7 @@ or
 `  `[`scale_fill_viridis_c`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``guide ``=`` ``"none"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](visualisation_matrix_files/figure-html/unnamed-chunk-21-1.png)
+![Scatter plot of Sepal.Length against Petal.Length with points filled
+by Petal.Width and predicted lines for Petal.Width at -2 to +2 standard
+deviations from the mean, on a viridis
+scale.](visualisation_matrix_files/figure-html/unnamed-chunk-21-1.png)

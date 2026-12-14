@@ -30,7 +30,10 @@ the following dataset:
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``data``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x``, ``y``)``)`` ``+`\
 `  `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-2-1.png)
+![Scatter plot of y against x for 1000 simulated observations. The
+points form a cloud with a clear positive linear relationship
+(correlation about
+0.85).](derivatives_files/figure-html/unnamed-chunk-2-1.png)
 
 Upon visualizing the data, some people might say: “well, the most
 straightforward thing to do is to run a **correlation analysis**” (they
@@ -68,7 +71,9 @@ parameters.
 `modelbased``::`[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model_lm``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-5-1.png)
+![Line plot of predicted y across x from the linear model. A straight
+rising line with a narrow confidence band, with a slope of about 12.75
+per unit of x.](derivatives_files/figure-html/unnamed-chunk-5-1.png)
 
 \
 `parameters``::`[`parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model_lm``)`
@@ -107,7 +112,10 @@ which we want to estimate the (non-necessarily linear) relationship.
 `modelbased``::`[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model_gam``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``line ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``color ``=`` ``"blue"``)``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-6-1.png)
+![Line plot of predicted y across x from the GAM, drawn as a blue line
+with a confidence band. The curve is nearly identical to the straight
+line from the linear
+model.](derivatives_files/figure-html/unnamed-chunk-6-1.png)
 
 \
 `parameters``::`[`parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model_gam``)`
@@ -147,7 +155,10 @@ might remember from your math class in high school that derivatives are
 basically the *pattern of the slope of a pattern*
 _((pattern-ception much)).
 
-![](../reference/figures/derivative.png)
+![Two stacked plots. The upper plot shows a non-linear curve of y
+against x. The lower plot shows its first derivative, which peaks where
+the curve is steepest and decreases to 0
+afterwards.](../reference/figures/derivative.png)
 
 In the figure above, the above plot shows a non-linear relationship
 between the variables, and the below-plot shows its **1st order
@@ -182,7 +193,9 @@ course of** (“at”) itself.
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``deriv``)`` ``+`` ``# add a dashed line at 0 to show absence of effect`\
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-8-1.png)
+![Line plot of the slope of x across values of x for the linear model,
+with a confidence band and a dashed horizontal line at 0. The slope is
+constant at 12.75.](derivatives_files/figure-html/unnamed-chunk-8-1.png)
 
 \
 [`summary`](https://rdrr.io/r/base/summary.html)`(``deriv``)`
@@ -218,7 +231,10 @@ Such as GAMs. Lets’ to the same for our GAM model:
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``deriv``, line ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``color ``=`` ``"blue"``)``)`` ``+`\
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-9-1.png)
+![Blue line plot of the slope of x across values of x for the GAM, with
+a confidence band and a dashed line at 0. The slope is constant,
+matching the linear
+model.](derivatives_files/figure-html/unnamed-chunk-9-1.png)
 
 \
 [`summary`](https://rdrr.io/r/base/summary.html)`(``deriv``)`
@@ -255,7 +271,9 @@ regression**, that we could use to model the following data:
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``data``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x``, ``y2``)``)`` ``+`\
 `  `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-10-1.png)
+![Scatter plot of y2 against x for the simulated data. The points follow
+a U shape, since y2 is the square of x plus random
+noise.](derivatives_files/figure-html/unnamed-chunk-10-1.png)
 
 Let us fit a polynomial regression:
 
@@ -266,7 +284,9 @@ Let us fit a polynomial regression:
 `modelbased``::`[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model_poly``, length ``=`` ``30``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-11-1.png)
+![Line plot of predicted y2 across x from the polynomial regression. The
+curve is U shaped and has a confidence
+band.](derivatives_files/figure-html/unnamed-chunk-11-1.png)
 
 \
 `parameters``::`[`parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model_poly``)`
@@ -291,7 +311,10 @@ slope” at every point of the curve.
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``deriv``)`` ``+`\
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-12-1.png)
+![Line plot of the slope of x across values of x for the polynomial
+model, with a confidence band and a dashed line at 0. The slope rises
+linearly from negative to positive, crossing 0 at x =
+0.](derivatives_files/figure-html/unnamed-chunk-12-1.png)
 
 \
 [`summary`](https://rdrr.io/r/base/summary.html)`(``deriv``)`
@@ -326,7 +349,9 @@ bother with polynomials at all when GAMs can do the trick?**
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``modelbased``::`[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model_gam2``, length ``=`` ``100``)``, line ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``color ``=`` ``"blue"``)``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-13-1.png)
+![Blue line plot of predicted y2 across x from the GAM, showing a U
+shaped curve with a confidence
+band.](derivatives_files/figure-html/unnamed-chunk-13-1.png)
 
 \
 `# Increase precision`\
@@ -335,7 +360,9 @@ bother with polynomials at all when GAMs can do the trick?**
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``deriv``, line ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``color ``=`` ``"blue"``)``)`` ``+`\
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-13-2.png)
+![Blue line plot of the GAM slope of x across values of x with a dashed
+line at 0. The slope goes from negative to positive and is flat around x
+= 0.](derivatives_files/figure-html/unnamed-chunk-13-2.png)
 
 \
 [`summary`](https://rdrr.io/r/base/summary.html)`(``deriv``)`
@@ -365,7 +392,9 @@ What about *3rd-degree-type* relationships? It works the same way:
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``modelbased``::`[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``model_gam3``, length ``=`` ``100``)``, line ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``color ``=`` ``"blue"``)``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-14-1.png)
+![Blue line plot of predicted y3 across x from the GAM, showing an S
+shaped cubic curve with a confidence
+band.](derivatives_files/figure-html/unnamed-chunk-14-1.png)
 
 \
 `deriv`` ``<-`` ``modelbased``::`[`estimate_slopes`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)`(``model_gam3``, trend ``=`` ``"x"``, by ``=`` ``"x"``, length ``=`` ``100``)`\
@@ -373,7 +402,9 @@ What about *3rd-degree-type* relationships? It works the same way:
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``deriv``, line ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``color ``=`` ``"blue"``)``)`` ``+`\
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``)`
 
-![](derivatives_files/figure-html/unnamed-chunk-14-2.png)
+![Blue line plot of the GAM slope of x across values of x with a dashed
+line at 0. The slope is positive at both ends and near 0 around the
+middle.](derivatives_files/figure-html/unnamed-chunk-14-2.png)
 
 Again, the GAM nicely recovered the shape of the relationship.
 

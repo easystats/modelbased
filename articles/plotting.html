@@ -172,7 +172,7 @@ shown.</p>
 <span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">neg_c_7</span> <span class="op">~</span> <span class="va">e16sex</span> <span class="op">+</span> <span class="va">c172code</span> <span class="op">+</span> <span class="va">barthtot</span>, data <span class="op">=</span> <span class="va">efc</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="st">"c172code"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-1-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-1-1.png" class="r-plt" alt="Point and error bar plot of predicted neg_c_7 for each level of c172code (education), with confidence intervals." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="one-predictor---numeric">One predictor - numeric<a class="anchor" aria-label="anchor" href="#one-predictor---numeric"></a>
@@ -182,7 +182,7 @@ of the focal predictor are plotted, the uncertainty is displayed as
 confidence band.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="st">"barthtot"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="Line plot of predicted neg_c_7 across barthtot with a confidence band." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="two-predictors---categorical">Two predictors - categorical<a class="anchor" aria-label="anchor" href="#two-predictors---categorical"></a>
@@ -193,7 +193,7 @@ different colors.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">neg_c_7</span> <span class="op">~</span> <span class="va">e16sex</span> <span class="op">*</span> <span class="va">c172code</span> <span class="op">+</span> <span class="va">e42dep</span>, data <span class="op">=</span> <span class="va">efc</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"e16sex"</span>, <span class="st">"c172code"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="Predicted neg_c_7 by e16sex on the x-axis, with c172code levels mapped to colors, shown as points with confidence intervals." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="two-predictors---numeric-categorical">Two predictors - numeric * categorical<a class="anchor" aria-label="anchor" href="#two-predictors---numeric-categorical"></a>
@@ -205,7 +205,7 @@ to colors again.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">neg_c_7</span> <span class="op">~</span> <span class="va">barthtot</span> <span class="op">*</span> <span class="va">c172code</span> <span class="op">+</span> <span class="va">e42dep</span>, data <span class="op">=</span> <span class="va">efc</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"barthtot"</span>, <span class="st">"c172code"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="Predicted neg_c_7 across barthtot as one line with confidence band per c172code level, in different colors." width="100%"></p>
 <p>In general, plots can be further modified using functions from the
 <strong>ggplot2</strong> package. Thereby, other themes, color scales,
 faceting and so on, can be applies.</p>
@@ -214,20 +214,20 @@ faceting and so on, can be applies.</p>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"barthtot"</span>, <span class="st">"c172code"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">see</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/see/reference/theme_modern.html" class="external-link">theme_modern</a></span><span class="op">(</span>show.ticks <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="Same lines and bands by c172code with the modern theme and axis ticks." width="100%"></p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"barthtot"</span>, <span class="st">"c172code"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid</a></span><span class="op">(</span><span class="op">~</span><span class="va">c172code</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-5-2.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-5-2.png" class="r-plt" alt="Same predictions split into three facet panels, one for each c172code level." width="100%"></p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"barthtot"</span>, <span class="st">"c172code"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html" class="external-link">scale_color_brewer</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"Dark2"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html" class="external-link">scale_fill_brewer</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"Dark2"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-5-3.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-5-3.png" class="r-plt" alt="Same predictions with a Dark2 color palette for lines and confidence bands." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="two-predictors---categorical-numeric">Two predictors - categorical * numeric<a class="anchor" aria-label="anchor" href="#two-predictors---categorical-numeric"></a>
@@ -248,19 +248,19 @@ is used to estimate predictions.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># by default, `range = "range"` and `length = 10`</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c172code"</span>, <span class="st">"barthtot"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="Predicted neg_c_7 for each c172code level on the x-axis, with colored points for ten values of barthtot as a gradient scale." width="100%"></p>
 <p>That means that the <code>length</code> argument can be used to
 control how many values (lines) for the numeric predictors are
 chosen.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c172code"</span>, <span class="st">"barthtot"</span><span class="op">)</span>, length <span class="op">=</span> <span class="fl">20</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Same plot as before with 20 values of barthtot, so there are more colored points per c172code level." width="100%"></p>
 <p>Another option would be to use <code>range = "grid"</code>, in which
 case the mean and +/- one standard deviation around the mean are chosen
 as representative values for numeric predictors.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c172code"</span>, <span class="st">"barthtot"</span><span class="op">)</span>, range <span class="op">=</span> <span class="st">"grid"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Same plot with barthtot at its mean and one SD above and below, giving three colored points per c172code level." width="100%"></p>
 <p>It is also possible to specify representative values, at which the
 estimated marginal means of the outcome should be plotted. Again,
 consult the documentation at <code>?ìnsight::get_datagrid</code> for
@@ -273,11 +273,11 @@ further details.</p>
 <span>    <span class="st">"barthtot = c(30, 50, 80)"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="Predicted neg_c_7 for two c172code levels at barthtot 30, 50 and 80, shown as colored points with confidence intervals." width="100%"></p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c172code"</span>, <span class="st">"barthtot = [fivenum]"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-9-2.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-9-2.png" class="r-plt" alt="Predicted neg_c_7 for all c172code levels at the five-number summary values of barthtot, shown as colored points with confidence intervals." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="three-numeric-predictors">Three numeric predictors<a class="anchor" aria-label="anchor" href="#three-numeric-predictors"></a>
@@ -287,17 +287,17 @@ confusing.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">neg_c_7</span> <span class="op">~</span> <span class="va">c12hour</span> <span class="op">*</span> <span class="va">barthtot</span> <span class="op">*</span> <span class="va">c160age</span>, data <span class="op">=</span> <span class="va">efc</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c12hour"</span>, <span class="st">"barthtot"</span>, <span class="st">"c160age"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="Predicted neg_c_7 across c12hour, with lines and bands for ten values each of barthtot and c160age. Colors and lines overlap, which makes the plot confusing." width="100%"></p>
 <p>Instead, it is recommended to use <code>length</code>, create a
 “reference grid”, or again specify meaningful values directly in the
 <code>by</code> argument.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c12hour"</span>, <span class="st">"barthtot"</span>, <span class="st">"c160age"</span><span class="op">)</span>, length <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="Predicted neg_c_7 across c12hour, with colored lines by barthtot and facet panels by c160age, using two values per moderator." width="100%"></p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c12hour"</span>, <span class="st">"barthtot"</span>, <span class="st">"c160age"</span><span class="op">)</span>, range <span class="op">=</span> <span class="st">"grid"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-11-2.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-11-2.png" class="r-plt" alt="Same layout with barthtot and c160age each at the mean and one SD below and above, using three values per moderator." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="three-categorical-predictors">Three categorical predictors<a class="anchor" aria-label="anchor" href="#three-categorical-predictors"></a>
@@ -308,7 +308,7 @@ factor levels.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">neg_c_7</span> <span class="op">~</span> <span class="va">e16sex</span> <span class="op">*</span> <span class="va">c172code</span> <span class="op">*</span> <span class="va">e42dep</span>, data <span class="op">=</span> <span class="va">efc</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"e16sex"</span>, <span class="st">"c172code"</span>, <span class="st">"e42dep"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="Predicted neg_c_7 by e16sex on the x-axis, with c172code mapped to color and panels for each e42dep level, with confidence intervals." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="smooth-plots">Smooth plots<a class="anchor" aria-label="anchor" href="#smooth-plots"></a>
@@ -321,12 +321,12 @@ have GAMs.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">neg_c_7</span> <span class="op">~</span> <span class="va">e16sex</span> <span class="op">*</span> <span class="va">c12hour</span> <span class="op">+</span> <span class="va">e16sex</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I</a></span><span class="op">(</span><span class="va">c12hour</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">efc</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c12hour"</span>, <span class="st">"e16sex"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="Predicted neg_c_7 across c12hour by e16sex, as two colored lines with bands. The lines look angular because only ten values are used." width="100%"></p>
 <p>In this case, simply increase the number of representative values by
 setting <code>length</code> to a higher number.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"c12hour"</span>, <span class="st">"e16sex"</span><span class="op">)</span>, length <span class="op">=</span> <span class="fl">200</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="Same plot with 200 values of c12hour, so both lines are smooth curves with confidence bands." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="adding-raw-data-points-or-partial-residuals-to-the-plot">Adding raw data points or partial residuals to the plot<a class="anchor" aria-label="anchor" href="#adding-raw-data-points-or-partial-residuals-to-the-plot"></a>
@@ -345,7 +345,7 @@ plot using <code>show_data = TRUE</code>.</p>
 <span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">m</span>, <span class="st">"x"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">pr</span>, show_data <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="Scatter plot of y against x with a regression line and confidence band of predicted values from the linear model, with the raw data points shown." width="100%"></p>
 <p>Plotting partial residuals on top of the estimated marginal means
 allows detecting missed modeling, like unmodelled non-linear
 relationships or unmodelled interactions. In a nutshell, it allows
@@ -361,7 +361,7 @@ missed pattern is not obvious when looking at the raw data, however, it
 becomes more apparent when plotting the partial residuals.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">pr</span>, show_residuals <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="Plot of predicted y across x with partial residuals shown as points around the line. The residuals show a non-linear pattern missed by the linear model." width="100%"></p>
 <p>Data points will also be colored by groups automatically.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">neg_c_7</span> <span class="op">~</span> <span class="va">e16sex</span> <span class="op">*</span> <span class="va">c172code</span>, data <span class="op">=</span> <span class="va">efc</span><span class="op">)</span></span>
@@ -371,7 +371,7 @@ becomes more apparent when plotting the partial residuals.</p>
 <span>  show_data <span class="op">=</span> <span class="cn">TRUE</span>, <span class="co"># show data points</span></span>
 <span>  point <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="co"># adjust point geoms, increase size</span></span>
 <span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">c172code</span><span class="op">)</span> <span class="co"># facet panels (group by category)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="Predicted neg_c_7 by e16sex with raw data points colored by group, in three facet panels, one per c172code level." width="100%"></p>
 <p>For mixed models, data points can be “collapsed” (i.e. averaged over)
 grouping variables from the random effects. First, we show an example
 that includes all data points.</p>
@@ -386,14 +386,14 @@ that includes all data points.</p>
 <span></span>
 <span><span class="va">me</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model</span>, <span class="st">"c161sex"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">me</span>, show_data <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="Predicted neg_c_7 by c161sex (male, female) with confidence intervals and all raw data points shown." width="100%"></p>
 <p>Next, we specify the <code>collapse_group</code> argument, to tell
 the <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> function to “average” data points over the
 random effects groups, represented by the <code>e15relat</code>
 variable.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">me</span>, show_data <span class="op">=</span> <span class="cn">TRUE</span>, collapse_group <span class="op">=</span> <span class="st">"e15relat"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="plotting_files/figure-html/unnamed-chunk-19-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="plotting_files/figure-html/unnamed-chunk-19-1.png" class="r-plt" alt="Same plot with data points averaged within each e15relat group, so each point is a group mean." width="100%"></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

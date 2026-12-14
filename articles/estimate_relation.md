@@ -41,7 +41,9 @@ expected predictions (read
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``visualization_data``, line ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``color ``=`` ``"red"``)``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_relation_files/figure-html/unnamed-chunk-3-1.png)
+![Red regression line of predicted Sepal.Length across Sepal.Width, with
+a confidence band. The line slopes downward
+slightly.](estimate_relation_files/figure-html/unnamed-chunk-3-1.png)
 
 ## More complex regressions
 
@@ -52,7 +54,9 @@ expected predictions (read
 `  ``modelbased``::`[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``length ``=`` ``50``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](estimate_relation_files/figure-html/unnamed-chunk-4-1.png)
+![Line plot of predicted Sepal.Length across Sepal.Width from a second
+degree polynomial model, shown as a curve with a confidence
+band.](estimate_relation_files/figure-html/unnamed-chunk-4-1.png)
 
 ### Additive Models
 
@@ -68,6 +72,8 @@ expected predictions (read
 `  ``modelbased``::`[`estimate_relation`](https://easystats.github.io/modelbased/reference/estimate_expectation.md)`(``length ``=`` ``50``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](estimate_relation_files/figure-html/unnamed-chunk-5-1.png)
+![Line plot of predicted Sepal.Length across Sepal.Width from a
+generalized additive model, shown as a smooth curve with a confidence
+band.](estimate_relation_files/figure-html/unnamed-chunk-5-1.png)
 
 ## References

@@ -83,14 +83,19 @@ numeric and categorical variable.
 `pred`` ``<-`` `[`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Sepal.Length"``, ``"Species"``)``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``pred``)`
 
-![](introduction_comparisons_3_files/figure-html/unnamed-chunk-4-1.png)
+![Line plot of predicted Sepal.Width across Sepal.Length with one
+colored line and confidence band per Species. The slopes differ between
+species.](introduction_comparisons_3_files/figure-html/unnamed-chunk-4-1.png)
 
 #### Slopes by group
 
 We can see that the slope of `Sepal.Length` is different within each
 group of `Species`.
 
-![](introduction_comparisons_3_files/figure-html/unnamed-chunk-5-1.png)
+![Same prediction lines by Species, with orange dashed horizontal and
+vertical segments and a solid orange diagonal per line that show each
+slope. Title: linear trend of Sepal.Length by
+Species.](introduction_comparisons_3_files/figure-html/unnamed-chunk-5-1.png)
 
 Since we don’t want to do pairwise comparisons, we still use
 [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)
@@ -228,7 +233,10 @@ mean (0.44).
 `pred`` ``<-`` `[`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Petal.Length"``, ``"Petal.Width=[sd]"``)``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``pred``)`
 
-![](introduction_comparisons_3_files/figure-html/unnamed-chunk-10-1.png)
+![Predicted Sepal.Width across Petal.Length as three lines with
+confidence bands, for Petal.Width at the mean and one SD below and above
+the
+mean.](introduction_comparisons_3_files/figure-html/unnamed-chunk-10-1.png)
 
 First, we want to see at which value of `Petal.Width` the slopes of
 `Petal.Length` are significant. We do no pairwise comparison for now,
@@ -290,7 +298,9 @@ for `Murder` at different values of `Illiteracy`.
 `pr`` ``<-`` `[`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m_mod``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Murder"``, ``"Illiteracy"``)``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``pr``)`
 
-![](introduction_comparisons_3_files/figure-html/unnamed-chunk-13-1.png)
+![Predicted Income across Murder with a line and confidence band for
+each value of Illiteracy, shown as a continuous color
+gradient.](introduction_comparisons_3_files/figure-html/unnamed-chunk-13-1.png)
 
 It’s difficult to say at which values from `Illiteracy`, the association
 between `Murder` and `Income` might be statistically significant. We
@@ -349,7 +359,10 @@ Furthermore, it is possible to create a spotlight-plot.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``slopes``)`
 
-![](introduction_comparisons_3_files/figure-html/unnamed-chunk-16-1.png)
+![Spotlight plot of the slope of Murder on Income across values of
+Illiteracy, with a confidence band. Colored regions mark where the slope
+is significantly positive or negative or not
+significant.](introduction_comparisons_3_files/figure-html/unnamed-chunk-16-1.png)
 
 The results of the spotlight analysis suggest that values below `0.82`
 and above `2.57` are significantly different from zero, while values in
@@ -368,7 +381,10 @@ is not significant.
 `pr`` ``<-`` `[`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``m_mod``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Murder"``, ``"Illiteracy=c(0.7,1.5,2.8)"``)``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``pr``)`` ``+`` ``ggplot2``::`[`facet_wrap`](https://ggplot2.tidyverse.org/reference/facet_wrap.html)`(``~``Illiteracy``)`
 
-![](introduction_comparisons_3_files/figure-html/unnamed-chunk-17-1.png)
+![Three facet panels for Illiteracy 0.7, 1.5 and 2.8. Each shows
+predicted Income across Murder with a line and confidence band, with
+slope direction differing by
+panel.](introduction_comparisons_3_files/figure-html/unnamed-chunk-17-1.png)
 
 #### P-value adjustment
 

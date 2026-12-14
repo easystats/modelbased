@@ -26,7 +26,10 @@ Let’s start with the simple linear model from the previous tutorial:
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``means``, point ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``width ``=`` ``0.1``)``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_contrasts_files/figure-html/unnamed-chunk-2-1.png)
+![Point plot of the estimated mean Sepal.Width for setosa, versicolor
+and virginica, with 95% confidence intervals as vertical bars. Setosa
+has the highest
+mean.](estimate_contrasts_files/figure-html/unnamed-chunk-2-1.png)
 
 We can compute all pairwise differences using
 [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md):
@@ -91,7 +94,10 @@ We can visualize these means and pairwise contrasts together using a
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``contrasts``, `[`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``model``, by ``=`` ``"Species"``)``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](estimate_contrasts_files/figure-html/unnamed-chunk-5-1.png)
+![Lighthouse plot. Black points with 95% confidence intervals show the
+estimated Sepal.Width mean per species. Grey beams between the species
+show the confidence intervals of the pairwise
+differences.](estimate_contrasts_files/figure-html/unnamed-chunk-5-1.png)
 
 The black points and vertical bars show the estimated means and their
 95% confidence intervals, while the grey shaded beams show the 95%
@@ -130,7 +136,10 @@ visualize the resulting trajectories:
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`` ``+`\
 `  `[`ylab`](https://ggplot2.tidyverse.org/reference/labs.html)`(``"Difference"``)`
 
-![](estimate_contrasts_files/figure-html/unnamed-chunk-6-1.png)
+![Line plot of the pairwise species differences in Sepal.Width across
+Petal.Width, with one colored line and 95% confidence ribbon per
+contrast and a dashed reference line at
+0.](estimate_contrasts_files/figure-html/unnamed-chunk-6-1.png)
 
 As `Petal.Width` increases, the difference between *virginica* and
 *versicolor* (blue line) reverses direction—from slightly positive at

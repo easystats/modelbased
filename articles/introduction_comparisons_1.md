@@ -95,7 +95,9 @@ Let us look at the adjusted predictions.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``my_predictions``)`
 
-![](introduction_comparisons_1_files/figure-html/unnamed-chunk-2-1.png)
+![Point plot of the predicted outcome at episode levels 1, 2 and 3 with
+confidence intervals. Level 2 has the highest
+prediction.](introduction_comparisons_1_files/figure-html/unnamed-chunk-2-1.png)
 
 We now see that, for instance, the predicted *outcome* when
 `espisode = 2` is 0.2.
@@ -105,7 +107,10 @@ We now see that, for instance, the predicted *outcome* when
 We could now ask whether the predicted outcome for `episode = 1` is
 significantly different from the predicted outcome at `episode = 2`.
 
-![](introduction_comparisons_1_files/figure-html/unnamed-chunk-3-1.png)
+![Point plot of predicted outcome by episode level with confidence
+intervals. A double-headed arrow links levels 1 and 2 under the title
+asking whether they
+differ.](introduction_comparisons_1_files/figure-html/unnamed-chunk-3-1.png)
 
 To do this, we use the
 [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)
@@ -198,7 +203,10 @@ of the involved interaction term.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``my_predictions``)`
 
-![](introduction_comparisons_1_files/figure-html/unnamed-chunk-7-1.png)
+![Point plot of the predicted outcome by episode level (1 to 3), with
+colored, dodged points for the control and treatment groups, each with
+confidence
+intervals.](introduction_comparisons_1_files/figure-html/unnamed-chunk-7-1.png)
 
 #### Pairwise comparisons
 
@@ -206,7 +214,10 @@ We could now ask whether the predicted outcome for `episode = 2` is
 significantly different depending on the level of `grp`? In other words,
 do the groups `treatment` and `control` differ when `episode = 2`?
 
-![](introduction_comparisons_1_files/figure-html/unnamed-chunk-8-1.png)
+![Predicted outcome by episode level and group, with confidence
+intervals. A double-headed arrow links the control and treatment points
+at episode 2 under the title asking whether they
+differ.](introduction_comparisons_1_files/figure-html/unnamed-chunk-8-1.png)
 
 Again, to answer this question, we calculate all pairwise comparisons,
 i.e. the comparison (or test for differences) between all combinations
@@ -337,7 +348,10 @@ For instance, we could now ask whether the predicted outcome for
 `episode = 1` in the `treatment` group is significantly different from
 the predicted outcome for `episode = 3` in the `control` group.
 
-![](introduction_comparisons_1_files/figure-html/unnamed-chunk-13-1.png)
+![Predicted outcome by episode level and group with confidence
+intervals. A double-headed arrow links episode 1 in the treatment group
+to episode 3 in the control
+group.](introduction_comparisons_1_files/figure-html/unnamed-chunk-13-1.png)
 
 The contrast we are interested in is between `episode = 1` in the
 `treatment` group and `episode = 3` in the `control` group. These are
@@ -412,7 +426,10 @@ the difference between two episode levels in one group significantly
 different from the difference of the same two episode levels in the
 other group?
 
-![](introduction_comparisons_1_files/figure-html/unnamed-chunk-17-1.png)
+![Predicted outcome by group with colored points per episode level.
+Orange arrows mark the episode differences within each group and a
+magenta arrow links them, showing a
+difference-in-differences.](introduction_comparisons_1_files/figure-html/unnamed-chunk-17-1.png)
 
 As a reminder, we look at the table of predictions again:
 

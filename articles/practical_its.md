@@ -82,7 +82,10 @@ afterward.
 `  `[`theme_modern`](https://easystats.github.io/see/reference/theme_modern.html)`(``show.ticks ``=`` ``TRUE``)`` ``+`\
 `  `[`scale_color_flat`](https://easystats.github.io/see/reference/scale_color_flat.html)`(``)`
 
-![](practical_its_files/figure-html/unnamed-chunk-4-1.png)
+![Scatter plot of simulated outcome against time in days, with a linear
+regression line and band per period. The pre-event and post-event lines
+differ in level and slope at the intervention on day
+200.](practical_its_files/figure-html/unnamed-chunk-4-1.png)
 
 ## Modeling the Time Series
 

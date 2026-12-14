@@ -178,7 +178,7 @@ the raw data points and add a regression line using
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="Scatter plot of Sepal.Width against Sepal.Length for the iris data with a linear regression line and confidence band. The line slopes downward." width="100%"></p>
 <p>But how can we access the underlying values of this regression line
 directly? One option is to select representative values of the predictor
 (<code>Sepal.Length</code>) and <strong>predict</strong> the response
@@ -225,7 +225,7 @@ overlay the regression line onto the raw data points:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">vizdata</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Predicted</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">1</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="Scatter plot of Sepal.Width against Sepal.Length for the iris data with a red regression line drawn from predicted values at two Sepal.Length points, matching the geom_smooth line." width="100%"></p>
 <p>This reproduces the regression line from <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth()</a></code>.
 So when is creating a data grid manually particularly useful?</p>
 </div>
@@ -273,7 +273,7 @@ random-effects columns in <code>vizdata</code> (setting
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">Species</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">vizdata</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Predicted</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Scatter plot of Sepal.Width against Sepal.Length, points colored by Species, with one black line for the mixed model fixed effect. The line slopes upward." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="fixed-variables">Fixed variables<a class="anchor" aria-label="anchor" href="#fixed-variables"></a>
@@ -371,7 +371,7 @@ predictor and a factor.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">vizdata</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Predicted</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="Scatter plot of Sepal.Width against Sepal.Length colored by Species, with one model-predicted line per species. The setosa line extends beyond its observed Sepal.Length range." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="preserve-range">Preserve range<a class="anchor" aria-label="anchor" href="#preserve-range"></a>
@@ -396,7 +396,7 @@ ensures smooth lines right up to the group boundaries):</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">vizdata</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Predicted</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="Scatter plot of Sepal.Width against Sepal.Length colored by Species, with one predicted line per species. Each line is limited to the observed Sepal.Length range of its species." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="visualising-an-interaction-between-two-numeric-variables">Visualising an interaction between two numeric variables<a class="anchor" aria-label="anchor" href="#visualising-an-interaction-between-two-numeric-variables"></a>
@@ -430,7 +430,7 @@ accepts a vector with one value per focal variable:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">vizdata</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">Predicted</span>, group <span class="op">=</span> <span class="va">Petal.Width</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html" class="external-link">scale_color_viridis_c</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="Scatter plot of Sepal.Length against Petal.Length, points colored by Petal.Width on a viridis scale, with five predicted lines, one per Petal.Width value." width="100%"></p>
 <p>Such plots often become easier to interpret when the moderator values
 are expressed in standard deviations from the mean:</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
@@ -446,7 +446,7 @@ are expressed in standard deviations from the mean:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html" class="external-link">scale_color_viridis_d</a></span><span class="op">(</span>direction <span class="op">=</span> <span class="op">-</span><span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html" class="external-link">scale_fill_viridis_c</a></span><span class="op">(</span>guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="Scatter plot of Sepal.Length against Petal.Length with points filled by Petal.Width and predicted lines colored by Petal.Width in standard deviations from the mean, on a viridis scale." width="100%"></p>
 <p>As <code>Petal.Width</code> increases (toward yellow), the slope
 between <code>Petal.Length</code> and <code>Sepal.Length</code> becomes
 steeper. (In this dataset, this pattern largely reflects differences
@@ -550,7 +550,7 @@ deviations. If we instead want clean, standardized increments (such as
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html" class="external-link">scale_color_viridis_d</a></span><span class="op">(</span>direction <span class="op">=</span> <span class="op">-</span><span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html" class="external-link">scale_fill_viridis_c</a></span><span class="op">(</span>guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-21-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="visualisation_matrix_files/figure-html/unnamed-chunk-21-1.png" class="r-plt" alt="Scatter plot of Sepal.Length against Petal.Length with points filled by Petal.Width and predicted lines for Petal.Width at -2 to +2 standard deviations from the mean, on a viridis scale." width="100%"></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

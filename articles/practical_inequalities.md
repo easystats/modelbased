@@ -86,7 +86,10 @@ time for each education level. We can see clear gaps between the groups.
 `# Plot the means`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``p``)`
 
-![](practical_inequalities_files/figure-html/unnamed-chunk-5-1.png)
+![Plot of estimated mean QoL at three time points, with confidence
+intervals, for low, mid and high education. Higher education has higher
+QoL, and the gaps appear to widen over
+time.](practical_inequalities_files/figure-html/unnamed-chunk-5-1.png)
 
 The plot shows that individuals with higher education report a higher
 QoL, and these gaps appear to widen over time. Our inequality measures
@@ -326,7 +329,10 @@ treatment centers or demographic groups.
 `# Show plots side-by-side`\
 `p1`` ``+`` ``p2`
 
-![](practical_inequalities_files/figure-html/unnamed-chunk-14-1.png)
+![Two side-by-side plots of estimated mean QoL over time by education
+level, one for Group 1 (ID below 100) and one for Group 2. The gap
+between education levels appears larger in Group
+1.](practical_inequalities_files/figure-html/unnamed-chunk-14-1.png)
 
 The visual gap between education levels appears larger in Group 1. Let’s
 confirm this by calculating the absolute inequality for each group.

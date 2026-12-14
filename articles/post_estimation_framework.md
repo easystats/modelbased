@@ -59,7 +59,10 @@ which we call the *modelisation approach* (derived from the French
     to translate confusing coefficients into clear, substantive
     quantities that directly address our initial research questions.
 
-![](../reference/figures/from-model-to-meaning-final.png)
+![Flowchart with two boxes joined by a 'Prediction Machine' arrow. Step
+1 sets up the model and estimand: research question, predictors chosen
+with DAGs, output read as conditional effects. Step 2 is post-estimation
+with modelbased.](../reference/figures/from-model-to-meaning-final.png)
 
 ## Step 1: Setup the Model
 
@@ -77,9 +80,10 @@ which target population we want to generalize our results (*unit*)
 
 ------------------------------------------------------------------------
 
-!["Just control for everything in the DAG", they said. The cognitive
-overload of searching for an estimand without a clear post-estimation
-strategy](../reference/figures/know_your_estimand.jpg)
+![Comic illustration of a startled scientist in a lab coat dropping a
+collapsing tower of blocks labeled time, stigma, age and sex, under the
+title 'Know your estimand!' and warnings about cognitive
+overload.](../reference/figures/know_your_estimand.jpg)
 
 “Just control for everything in the DAG”, they said. The cognitive
 overload of searching for an estimand without a clear post-estimation
@@ -166,8 +170,10 @@ are interested in *direct* or *indirect* effects, including a mediator
 can be meaningful, and a DAG will also help here to find the correct
 model).
 
-![Figure 1: Variable Roles in a Directed Acyclic Graph
-(DAG)](../reference/figures/DAG_summary.png)
+![Diagram of variable roles around exposure A and outcome Y with an
+arrow from A to Y. Instrument points to A, risk factor to Y, confounder
+to both, mediator lies between them, and collider receives arrows from
+both.](../reference/figures/DAG_summary.png)
 
 Figure 1: Variable Roles in a Directed Acyclic Graph (DAG)
 
@@ -180,7 +186,7 @@ will alert us.
 `# Define and check the theoretical causal structure using a Directed Acyclic`\
 `# Graph (DAG). We specify our outcome, exposure, and the covariates we plan`\
 `# to adjust for.`\
-`dag`` ``<-`` `[`check_dag`](https://easystats.github.io/performance/reference/check_dag.html)`(`\
+`dag`` ``<-`` `[`check_dag`](https://rdrr.io/pkg/performance/man/check_dag.html)`(`\
 `  ``phq15`` ``~`` ``symptoms_unreal`` ``+`` ``sex`` ``+`` ``age`` ``+`` ``education``,`\
 `  ``symptoms_unreal`` ``~`` ``sex`` ``+`` ``age`` ``+`` ``education``,`\
 `  ``education`` ``~`` ``age``,`\
@@ -193,8 +199,10 @@ will alert us.
 `# Visualize the DAG to confirm our adjustment strategy`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``dag``, which ``=`` ``"current"``)`` ``+`` `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``title ``=`` ``NULL``)`
 
-![Figure 2: DAG of our theoretical causal
-assumptions](post_estimation_framework_files/figure-html/fig2-own-dag-1.png)
+![Directed acyclic graph of the assumed causal structure: sex, age and
+education point to symptoms_unreal and phq15, education depends on age,
+and symptoms_unreal points to phq15. Adjusted variables are
+marked.](post_estimation_framework_files/figure-html/fig2-own-dag-1.png)
 
 Figure 2: DAG of our theoretical causal assumptions
 
@@ -330,8 +338,10 @@ and unit of interest”.
 
 ------------------------------------------------------------------------
 
-![The Cognitive Overload of Conditional
-Effects](../reference/figures/these_are_not_the_effects.jpg)
+![Meme image of a hooded man with a raised hand and the caption 'These
+are not the effects you are looking for', used to illustrate that
+regression coefficients are conditional
+effects.](../reference/figures/these_are_not_the_effects.jpg)
 
 The Cognitive Overload of Conditional Effects
 
@@ -408,8 +418,10 @@ Click to show code for plot generation
 `    y ``=`` ``"Estimated PHQ-15 score"`\
 `  ``)`
 
-![Figure 3: Estimated Marginal Means of PHQ-15 by Stigma
-Groups](post_estimation_framework_files/figure-html/unnamed-chunk-11-1.png)
+![Point plot with 95% confidence intervals of estimated PHQ-15 scores
+for the two groups of people who believe their symptoms are unreal:
+(strongly) agree and (strongly)
+disagree.](post_estimation_framework_files/figure-html/unnamed-chunk-11-1.png)
 
 Figure 3: Estimated Marginal Means of PHQ-15 by Stigma Groups
 
@@ -444,8 +456,10 @@ Click to show code for plot generation
 `  ``)`` ``+`\
 `  `[`scale_color_see`](https://easystats.github.io/see/reference/scale_color_see.html)`(``)`
 
-![Figure 4: Estimated Marginal Means of PHQ-15 by Stigma Groups Across
-Time](post_estimation_framework_files/figure-html/unnamed-chunk-14-1.png)
+![Estimated PHQ-15 scores over three time points, shown with confidence
+intervals for the (strongly) agree and (strongly) disagree stigma
+groups, colored by group, so the two trajectories can be
+compared.](post_estimation_framework_files/figure-html/unnamed-chunk-14-1.png)
 
 Figure 4: Estimated Marginal Means of PHQ-15 by Stigma Groups Across
 Time
@@ -545,8 +559,10 @@ Click to show code for plot generation
 `  `[`scale_color_see`](https://easystats.github.io/see/reference/scale_color_see.html)`(``)`` ``+`\
 `  `[`scale_fill_see`](https://easystats.github.io/see/reference/scale_color_see.html)`(``)`
 
-![Figure 5: Comparison of Trends in PHQ-15 by Stigma
-Groups](post_estimation_framework_files/figure-html/unnamed-chunk-17-1.png)
+![Estimated PHQ-15 trajectories over time for both stigma groups with
+confidence bands. Annotations give each group's slope and a box reports
+the difference in slopes with its 95% CI and
+p-value.](post_estimation_framework_files/figure-html/unnamed-chunk-17-1.png)
 
 Figure 5: Comparison of Trends in PHQ-15 by Stigma Groups
 
@@ -649,9 +665,10 @@ Click to show code for plot generation
 `  ``)`` ``+`\
 `  `[`scale_color_see`](https://easystats.github.io/see/reference/scale_color_see.html)`(``)`
 
-![Figure 6: Interaction Contrasts - Evaluating the Change in Group
-Differences Over
-Time](post_estimation_framework_files/figure-html/unnamed-chunk-20-1.png)
+![Estimated PHQ-15 trajectories for both stigma groups. Yellow arrows
+mark the group gap at time 0 and time 2 with their differences, and a
+dashed curved arrow labels the difference of differences and its
+p-value.](post_estimation_framework_files/figure-html/unnamed-chunk-20-1.png)
 
 Figure 6: Interaction Contrasts - Evaluating the Change in Group
 Differences Over Time
@@ -781,9 +798,10 @@ Click to show code for plot generation
 `    `[`scale_color_see`](https://easystats.github.io/see/reference/scale_color_see.html)`(``)`\
 `)`
 
-![Figure 7: Interaction Contrasts - Exploring Heterogeneity Across
-Disease
-Groups](post_estimation_framework_files/figure-html/fig-7-clusters-1.png)
+![Faceted plot with one panel per disease group of estimated PHQ-15
+scores at time 0 and 2 for both stigma groups. Yellow arrows and labels
+show the group gap and the change in gap, with p-values, in each
+panel.](post_estimation_framework_files/figure-html/fig-7-clusters-1.png)
 
 Figure 7: Interaction Contrasts - Exploring Heterogeneity Across Disease
 Groups
@@ -801,7 +819,10 @@ Arel-Bundock 2026).
 
 ------------------------------------------------------------------------
 
-![](../reference/figures/vive_modelisation.jpg)
+![Illustration of a scientist in a lab coat standing on a pile of books
+and old computers, raising a flag that shows the DAG of variable roles,
+with a cheering crowd behind and a banner reading
+'Replicate!'.](../reference/figures/vive_modelisation.jpg)
 
 ------------------------------------------------------------------------
 

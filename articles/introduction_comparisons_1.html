@@ -231,7 +231,7 @@ package.</p>
 <span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">my_predictions</span><span class="op">)</span></span></code></pre></div>
-<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="Point plot of the predicted outcome at episode levels 1, 2 and 3 with confidence intervals. Level 2 has the highest prediction." width="672"></p>
 <p>We now see that, for instance, the predicted <em>outcome</em> when
 <code>espisode = 2</code> is 0.2.</p>
 </div>
@@ -241,7 +241,7 @@ package.</p>
 <p>We could now ask whether the predicted outcome for
 <code>episode = 1</code> is significantly different from the predicted
 outcome at <code>episode = 2</code>.</p>
-<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="Point plot of predicted outcome by episode level with confidence intervals. A double-headed arrow links levels 1 and 2 under the title asking whether they differ." width="672"></p>
 <p>To do this, we use the <code><a href="../reference/estimate_contrasts.html">estimate_contrasts()</a></code> function. By
 default, a pairwise comparison is performed. You can specify other
 comparisons as well, using the <code>comparison</code> argument. For
@@ -329,7 +329,7 @@ combinations of the involved interaction term.</p>
 <span><span class="co">#&gt; Standard errors and confidence intervals are based on the delta method.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">my_predictions</span><span class="op">)</span></span></code></pre></div>
-<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Point plot of the predicted outcome by episode level (1 to 3), with colored, dodged points for the control and treatment groups, each with confidence intervals." width="672"></p>
 </div>
 <div class="section level4">
 <h4 id="pairwise-comparisons-1">Pairwise comparisons<a class="anchor" aria-label="anchor" href="#pairwise-comparisons-1"></a>
@@ -339,7 +339,7 @@ combinations of the involved interaction term.</p>
 level of <code>grp</code>? In other words, do the groups
 <code>treatment</code> and <code>control</code> differ when
 <code>episode = 2</code>?</p>
-<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Predicted outcome by episode level and group, with confidence intervals. A double-headed arrow links the control and treatment points at episode 2 under the title asking whether they differ." width="672"></p>
 <p>Again, to answer this question, we calculate all pairwise
 comparisons, i.e. the comparison (or test for differences) between all
 combinations of our <em>focal predictors</em>. The focal predictors
@@ -470,7 +470,7 @@ levels for differences.</p>
 <code>episode = 1</code> in the <code>treatment</code> group is
 significantly different from the predicted outcome for
 <code>episode = 3</code> in the <code>control</code> group.</p>
-<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="Predicted outcome by episode level and group with confidence intervals. A double-headed arrow links episode 1 in the treatment group to episode 3 in the control group." width="672"></p>
 <p>The contrast we are interested in is between <code>episode = 1</code>
 in the <code>treatment</code> group and <code>episode = 3</code> in the
 <code>control</code> group. These are the predicted values in rows three
@@ -544,7 +544,7 @@ difference-in-differences (aka <em>interaction contrasts</em>). For
 example, is the difference between two episode levels in one group
 significantly different from the difference of the same two episode
 levels in the other group?</p>
-<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="introduction_comparisons_1_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="Predicted outcome by group with colored points per episode level. Orange arrows mark the episode differences within each group and a magenta arrow links them, showing a difference-in-differences." width="672"></p>
 <p>As a reminder, we look at the table of predictions again:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_means.html">estimate_means</a></span><span class="op">(</span><span class="va">model2</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"episode"</span>, <span class="st">"grp"</span><span class="op">)</span><span class="op">)</span></span>

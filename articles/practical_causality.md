@@ -254,7 +254,10 @@ g-computation becomes particularly advantageous.
 `  weights ``=`` ``"ipw"`\
 `)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](practical_causality_files/figure-html/unnamed-chunk-9-1.png)
+![Plot of estimated mean QoL at each time point for the control and
+treatment groups, with confidence intervals, from the IPW-weighted model
+with a treatment by time interaction. The treatment group improves more
+over time.](practical_causality_files/figure-html/unnamed-chunk-9-1.png)
 
 We now see that the coefficient table is no longer helpful, because the
 treatment effect cannot be isolated. If we want to know the ATE of

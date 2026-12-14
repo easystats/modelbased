@@ -325,7 +325,7 @@ intersectional model.</p>
 <span><span class="co">#&gt; SD (Intercept: gender:employed:age) |        1.03 | [0.56, 1.89]</span></span>
 <span><span class="co">#&gt; SD (Residual)                       |        5.23 | [4.99, 5.48]</span></span>
 <span></span>
-<span><span class="fu"><a href="https://easystats.github.io/performance/reference/icc.html" class="external-link">icc</a></span><span class="op">(</span><span class="va">m_null</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/performance/man/icc.html" class="external-link">icc</a></span><span class="op">(</span><span class="va">m_null</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # Intraclass Correlation Coefficient</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     Adjusted ICC: 0.038</span></span>
@@ -389,11 +389,11 @@ regarding inequalities.</p>
 variance explained by the grouping factors (random effects), we expect
 the ICC for the above models to be lower.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://easystats.github.io/performance/reference/icc.html" class="external-link">icc</a></span><span class="op">(</span><span class="va">m_gender</span><span class="op">)</span><span class="op">$</span><span class="va">ICC_adjusted</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/performance/man/icc.html" class="external-link">icc</a></span><span class="op">(</span><span class="va">m_gender</span><span class="op">)</span><span class="op">$</span><span class="va">ICC_adjusted</span></span>
 <span><span class="co">#&gt; [1] 0.02583979</span></span>
-<span><span class="fu"><a href="https://easystats.github.io/performance/reference/icc.html" class="external-link">icc</a></span><span class="op">(</span><span class="va">m_employment</span><span class="op">)</span><span class="op">$</span><span class="va">ICC_adjusted</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/performance/man/icc.html" class="external-link">icc</a></span><span class="op">(</span><span class="va">m_employment</span><span class="op">)</span><span class="op">$</span><span class="va">ICC_adjusted</span></span>
 <span><span class="co">#&gt; [1] 0.02341412</span></span>
-<span><span class="fu"><a href="https://easystats.github.io/performance/reference/icc.html" class="external-link">icc</a></span><span class="op">(</span><span class="va">m_age</span><span class="op">)</span><span class="op">$</span><span class="va">ICC_adjusted</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/performance/man/icc.html" class="external-link">icc</a></span><span class="op">(</span><span class="va">m_age</span><span class="op">)</span><span class="op">$</span><span class="va">ICC_adjusted</span></span>
 <span><span class="co">#&gt; [1] 0.00461901</span></span></code></pre></div>
 <p>Indeed, the ICC correlates with the fixed effects coefficients,
 i.e. the larger the coefficient (in absolute values), the lower the
@@ -502,7 +502,7 @@ for the different groups.</p>
 <span>  estimate <span class="op">=</span> <span class="st">"average"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">predictions</span><span class="op">)</span></span></code></pre></div>
-<p><img src="practical_intersectionality_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="practical_intersectionality_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="Point plot of predicted quality of life with confidence intervals for each combination of gender, employment status and age group, from the null model. Employed men up to 40 score highest, unemployed women aged 65+ lowest." width="100%"></p>
 <p>According to these results, employed male family carers, who are not
 older than 40 years, show on average the highest quality of life. On the
 other hand, unemployed female carers aged 65 or older have the lowest
@@ -648,7 +648,7 @@ interaction</em> (full) model, not for the <em>null</em> model.</p>
 <span><span class="co">#&gt; gender:employed:age | Male:yes:65+     | (Intercept) |    9.11e-09 | 1.47e-04 | [ 0.00, 0.00]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">strata_residuals</span><span class="op">)</span></span></code></pre></div>
-<p><img src="practical_intersectionality_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="100%"></p>
+<p><img src="practical_intersectionality_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="Horizontal point-range plot of strata-level residuals with confidence intervals for each gender, employment and age stratum of the full model. All residuals lie close to zero." width="100%"></p>
 <p>As expected (because the PCV is 1, indicating we found no
 multiplicative effects), all strata-level residuals are close to
 zero.</p>

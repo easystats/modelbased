@@ -11,7 +11,10 @@ are all linear models”* (aka, linear regressions). And thus, one can
 only wonder why these different tests have not been yet replaced by a
 unified model.
 
-![](https://github.com/easystats/easystats/raw/main/hextools/modelbased/allregressions.png)
+![Overview graphic from the easystats project showing that common
+statistical tests such as t-tests, ANOVAs and correlations are all
+special cases of regression
+models.](https://github.com/easystats/easystats/raw/main/hextools/modelbased/allregressions.png)
 
 The tests mentioned above have major advantages. For instance, they are
 very easy to compute (one can even figure them out by hand). This
@@ -168,7 +171,9 @@ from psychological science.
 `  `[`geom_boxplot`](https://ggplot2.tidyverse.org/reference/geom_boxplot.html)`(``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](modelisation_approach_files/figure-html/unnamed-chunk-7-1.png)
+![Boxplots of RT by Category (Low, Middle, High), with separate boxes
+filled by Condition (A and B), based on the participant-level summarized
+data.](modelisation_approach_files/figure-html/unnamed-chunk-7-1.png)
 
 ## The Modelisation Approach
 
@@ -192,7 +197,10 @@ an idea of the shape of the relationships.
 `  `[`geom_smooth`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)`(``method ``=`` ``"loess"``, se ``=`` ``FALSE``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](modelisation_approach_files/figure-html/unnamed-chunk-8-1.png)
+![Scatter plot of RT against Experimental_Variable with jittered points
+colored by Condition and one loess smoothing line per Condition, without
+confidence
+bands.](modelisation_approach_files/figure-html/unnamed-chunk-8-1.png)
 
 ### 2. Make models for it
 

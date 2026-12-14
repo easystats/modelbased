@@ -113,7 +113,9 @@ short, this will give us a visual interpretation of the model.
 `# plot predicted probabilities`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``predictions``)`
 
-![](workflow_modelbased_files/figure-html/unnamed-chunk-4-1.png)
+![Predicted probability of high alertness by time of day, with coffee
+and control groups in different colors, shown as points with confidence
+intervals.](workflow_modelbased_files/figure-html/unnamed-chunk-4-1.png)
 
 We can also see that the predicted probabilities of alertness are higher
 for participants who consumed coffee compared to those who did not, but

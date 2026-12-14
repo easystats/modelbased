@@ -87,7 +87,7 @@ First, we start with calculating the within- and between-effects from
 | education (mid)  | 5.01        | 2.35 | (0.40, 9.62)   | 2.14   | 0.033   |
 | education (high) | 5.52        | 2.75 | (0.11, 10.93)  | 2.00   | 0.046   |
 
-Model Summary {#tinytable_l6cv9v4mcwc4s6pkf6d4 .table .tinytable
+Model Summary {#tinytable_inkhsrehy4rdu54tcq79 .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -149,7 +149,7 @@ different from each other, we can estimate their contrast:
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_cfqu70cmtybyq2bym833 .table .tinytable
+Conditional Contrasts {#tinytable_prq76q9fc0lnzdqlfgnw .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -195,7 +195,7 @@ measurement (`time`) and our two centered variables (`phq4_within` and
 | time × phq4 within  | 0.33        | 0.61 | (-0.87, 1.52)  | 0.54   | 0.592   |
 | time × phq4 between | -0.66       | 0.37 | (-1.39, 0.07)  | -1.77  | 0.077   |
 
-Model Summary {#tinytable_mph1je03du02683ux1qv .table .tinytable
+Model Summary {#tinytable_7e5977v0h786ng8zbx6y .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -224,7 +224,10 @@ the table very clearly.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``mixed``, `[`c`](https://rdrr.io/r/base/c.html)`(``"time"``, ``"phq4_within=[sd]"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](practical_context_effect_files/figure-html/unnamed-chunk-8-1.png)
+![Lines of estimated QoL over time for phq4_within at its mean and plus
+or minus one standard deviation. The lines run almost parallel, so the
+within-effect does not change over
+time.](practical_context_effect_files/figure-html/unnamed-chunk-8-1.png)
 
 In the first plot (*within-effects over time*), the lines for the
 different levels of `phq4_within` (mean as well as +/- one standard
@@ -236,7 +239,10 @@ uniformly across all time points.
 \
 [`estimate_means`](https://easystats.github.io/modelbased/reference/estimate_means.md)`(``mixed``, `[`c`](https://rdrr.io/r/base/c.html)`(``"time"``, ``"phq4_between=[sd]"``)``)`` ``|>`` `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](practical_context_effect_files/figure-html/unnamed-chunk-9-1.png)
+![Lines of estimated QoL over time for phq4_between at its mean and plus
+or minus one standard deviation. The lines diverge slightly, so the gap
+between low and high baseline burden widens over
+time.](practical_context_effect_files/figure-html/unnamed-chunk-9-1.png)
 
 In the second plot (*between-effects over time*), a slight divergence of
 the lines is visible. While patients with a generally low burden (red
@@ -261,7 +267,7 @@ understand the underlying dynamics.
 
 [TABLE]
 
-Estimated Marginal Effects {#tinytable_t2lvqj6uvxp2f9b5oi13 .table
+Estimated Marginal Effects {#tinytable_a57dx04hu6u4ziym5e61 .table
 .tinytable style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -271,7 +277,7 @@ quarto-disable-processing="true"}
 
 [TABLE]
 
-Estimated Marginal Effects {#tinytable_kwq2zcrx8ab30hex9iak .table
+Estimated Marginal Effects {#tinytable_rw4n4reao49j27ek2imw .table
 .tinytable style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -296,7 +302,7 @@ marginal contrasts at each specific time point.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_811deek6t8w1revtx519 .table .tinytable
+Conditional Contrasts {#tinytable_pwzvnptupt7lkm3hg5e6 .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -342,7 +348,7 @@ points.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_xwslre60pkuo9m09abxb .table .tinytable
+Conditional Contrasts {#tinytable_sb5m81lo6afm7wpo7ozq .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -377,7 +383,7 @@ the within- and between-effects without stratifying by time.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_yeg56ktefjmmkqjg5x25 .table .tinytable
+Conditional Contrasts {#tinytable_7lpjig0rwmumddqhc7ca .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -421,7 +427,7 @@ variables.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_4hxwfpwjyux9of9u1s6m .table .tinytable
+Conditional Contrasts {#tinytable_sb7dtxbw39pbb8vio3cw .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -482,7 +488,7 @@ term to our contrast statement.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_csofskdqdxugc9hspp3y .table .tinytable
+Conditional Contrasts {#tinytable_7mj616luqu8phs09wmxz .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
