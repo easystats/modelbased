@@ -76,7 +76,7 @@ interaction model:
 \
 `model2`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Petal.Length`` ``+`` ``Species``, data ``=`` ``iris``)`\
 \
-[`test_performance`](https://rdrr.io/pkg/performance/man/test_performance.html)`(``model``, ``model2``)`
+[`test_performance`](https://easystats.github.io/performance/reference/test_performance.html)`(``model``, ``model2``)`
 
     > Name   | Model |    BF | df | df_diff | Criterion | Chi2 |     p
     > ----------------------------------------------------------------

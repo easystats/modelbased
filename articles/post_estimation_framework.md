@@ -186,7 +186,7 @@ will alert us.
 `# Define and check the theoretical causal structure using a Directed Acyclic`\
 `# Graph (DAG). We specify our outcome, exposure, and the covariates we plan`\
 `# to adjust for.`\
-`dag`` ``<-`` `[`check_dag`](https://rdrr.io/pkg/performance/man/check_dag.html)`(`\
+`dag`` ``<-`` `[`check_dag`](https://easystats.github.io/performance/reference/check_dag.html)`(`\
 `  ``phq15`` ``~`` ``symptoms_unreal`` ``+`` ``sex`` ``+`` ``age`` ``+`` ``education``,`\
 `  ``symptoms_unreal`` ``~`` ``sex`` ``+`` ``age`` ``+`` ``education``,`\
 `  ``education`` ``~`` ``age``,`\

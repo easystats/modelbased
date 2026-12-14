@@ -175,7 +175,7 @@ intersectional model.
 `#> SD (Intercept: gender:employed:age) |        1.03 | [0.56, 1.89]`\
 `#> SD (Residual)                       |        5.23 | [4.99, 5.48]`\
 \
-[`icc`](https://rdrr.io/pkg/performance/man/icc.html)`(``m_null``)`\
+[`icc`](https://easystats.github.io/performance/reference/icc.html)`(``m_null``)`\
 `#> # Intraclass Correlation Coefficient`\
 `#> `\
 `#>     Adjusted ICC: 0.038`\
@@ -242,11 +242,11 @@ variance explained by the grouping factors (random effects), we expect
 the ICC for the above models to be lower.
 
 \
-[`icc`](https://rdrr.io/pkg/performance/man/icc.html)`(``m_gender``)``$``ICC_adjusted`\
+[`icc`](https://easystats.github.io/performance/reference/icc.html)`(``m_gender``)``$``ICC_adjusted`\
 `#> [1] 0.02583979`\
-[`icc`](https://rdrr.io/pkg/performance/man/icc.html)`(``m_employment``)``$``ICC_adjusted`\
+[`icc`](https://easystats.github.io/performance/reference/icc.html)`(``m_employment``)``$``ICC_adjusted`\
 `#> [1] 0.02341412`\
-[`icc`](https://rdrr.io/pkg/performance/man/icc.html)`(``m_age``)``$``ICC_adjusted`\
+[`icc`](https://easystats.github.io/performance/reference/icc.html)`(``m_age``)``$``ICC_adjusted`\
 `#> [1] 0.00461901`
 
 Indeed, the ICC correlates with the fixed effects coefficients, i.e. the
