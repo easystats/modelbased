@@ -583,7 +583,7 @@ alternative.
 `#> `\
 `#> Level1 | Level2 |   Median (95% CI) |     pd`\
 `#> --------------------------------------------`\
-`#> 1      | 0      | 5.68 (1.57, 9.58) | 99.67%`\
+`#> 1      | 0      | 5.66 (1.58, 9.48) | 99.75%`\
 `#> `\
 `#> Variable predicted: QoL, ipw`\
 `#> Predictors contrasted: treatment`\
