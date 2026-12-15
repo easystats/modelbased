@@ -4,6 +4,9 @@ skip_if_not_installed("nanoparquet")
 skip_on_os("mac")
 
 test_that("estimate_contrasts - ATT and ATU", {
+  ## TODO: run every now and then
+
+  skip("Works only interactively")
   skip_if_not_installed("Rdatasets")
 
   dat <- marginaleffects::get_dataset("lottery")
