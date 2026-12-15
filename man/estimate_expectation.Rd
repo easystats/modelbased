@@ -5,7 +5,7 @@
 \alias{estimate_link}
 \alias{estimate_prediction}
 \alias{estimate_relation}
-\title{Model-based response estimates and uncertainty}
+\title{Model-based predictions}
 \usage{
 estimate_expectation(
   model,
@@ -13,6 +13,8 @@ estimate_expectation(
   by = NULL,
   predict = "expectation",
   ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
   keep_iterations = FALSE,
   ...
 )
@@ -23,6 +25,8 @@ estimate_link(
   by = NULL,
   predict = "link",
   ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
   keep_iterations = FALSE,
   ...
 )
@@ -33,6 +37,8 @@ estimate_prediction(
   by = NULL,
   predict = "prediction",
   ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
   keep_iterations = FALSE,
   ...
 )
@@ -43,6 +49,8 @@ estimate_relation(
   by = NULL,
   predict = "expectation",
   ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
   keep_iterations = FALSE,
   ...
 )
@@ -75,16 +83,38 @@ you are directly predicting the value of some distributional parameter), and
 the corresponding functions will then only differ in the default value of
 their \code{data} argument.}
 
-\item{ci}{Confidence Interval (CI) level. Default to \code{0.95} (\verb{95\%}).}
+\item{ci}{Confidence Interval (CI) level. Must be numeric between 0 and 1.
+Defaults to \code{0.95}. Use \code{NULL} to suppress calculation of standard errors and
+confidence intervals.}
+
+\item{transform}{A function applied to predictions and confidence intervals
+to (back-) transform results, which can be useful in case the regression
+model has a transformed response variable (e.g., \code{lm(log(y) ~ x)}). Can also
+be \code{TRUE}, in which case \code{insight::get_transformation()} is called to
+determine the appropriate transformation-function. Note that no standard
+errors are returned when transformations are applied.}
+
+\item{iterations}{For Bayesian models, this corresponds to the number of
+posterior draws. If \code{NULL}, will use all the draws (one for each iteration of
+the model). For frequentist models, if not \code{NULL}, will generate bootstrapped
+draws, from which bootstrapped CIs will be computed. Use \code{keep_iterations} to
+control if and how many draws will be included in the returned output (data
+frame), which can be used, for instance, for plotting.}
 
 \item{keep_iterations}{If \code{TRUE}, will keep all iterations (draws) of
 bootstrapped or Bayesian models. They will be added as additional columns
-named \verb{iter_1, iter_2, ...}. You can reshape them to a long format by
-running \code{\link[bayestestR:reshape_iterations]{reshape_iterations()}}.}
+named \code{iter_1}, \code{iter_2}, and so on. If \code{keep_iterations} is a positive
+number, only as many columns as indicated in \code{keep_iterations} will be added
+to the output. You can reshape them to a long format by running
+\code{\link[bayestestR:reshape_iterations]{bayestestR::reshape_iterations()}}.}
 
 \item{...}{You can add all the additional control arguments from
 \code{\link[insight:get_datagrid]{insight::get_datagrid()}} (used when \code{data = "grid"}) and
-\code{\link[insight:get_predicted]{insight::get_predicted()}}.}
+\code{\link[insight:get_predicted]{insight::get_predicted()}}. Furthermore, for count regression models that use
+an offset term, use \verb{offset = <value>} to fix the offset at a specific value.
+For models of class \code{nestedLogit}, use the \code{submodel} argument to specify
+the component for which predictions should be returned (see
+\code{?insight::get_predicted} for details).}
 }
 \value{
 A data frame of predicted values and uncertainty intervals, with
@@ -94,12 +124,36 @@ and \code{\link[=visualisation_recipe.estimate_predicted]{plot()}} are available
 \description{
 After fitting a model, it is useful generate model-based estimates of the
 response variables for different combinations of predictor values. Such
-estimates can be used to make inferences about relationships between
-variables and to make predictions about individual cases.
+estimates can be used to make inferences about \strong{relationships} between
+variables, to make predictions about individual cases, or to compare the
+\strong{predicted} values against the observed data.
 
-Model-based response estimates and uncertainty can be generated for both the
-conditional average response values (the regression line or expectation) and
-for predictions about individual cases. See below for details.
+The \code{modelbased} package includes 4 "related" functions, that mostly differ in
+their default arguments (in particular, \code{data} and \code{predict}):
+\itemize{
+\item \code{estimate_prediction(data = NULL, predict = "prediction", ...)}
+\item \code{estimate_expectation(data = NULL, predict = "expectation", ...)}
+\item \code{estimate_relation(data = "grid", predict = "expectation", ...)}
+\item \code{estimate_link(data = "grid", predict = "link", ...)}
+}
+
+While they are all based on model-based (conditional) predictions (using
+\code{\link[insight:get_predicted]{insight::get_predicted()}}), they differ in terms of the \strong{type} of
+predictions they make by default. For instance, \code{estimate_prediction()} and
+\code{estimate_expectation()} return predictions for the original data used to fit
+the model, while \code{estimate_relation()} and \code{estimate_link()} return
+predictions on a \code{\link[insight:get_datagrid]{insight::get_datagrid()}}. Similarly, \code{estimate_link}
+returns predictions on the link scale, while the others return predictions on
+the response scale. Note that the relevance of these differences depends on
+the model family (for instance, for linear models, \code{estimate_relation} is
+equivalent to \code{estimate_link()}, since there is no difference between the
+link-scale and the response scale).
+
+Note that you can run \code{\link[=visualisation_recipe.estimate_predicted]{plot()}} on
+the output of these functions to get some visual insights (see the
+\link[=visualisation_recipe.estimate_predicted]{plotting examples}).
+
+See the \strong{details} section below for details about the different possibilities.
 }
 \note{
 These functions are built on top of \code{\link[insight:get_predicted]{insight::get_predicted()}} and correspond
@@ -113,6 +167,11 @@ Additional control parameters can be used to control results from
 \code{\link[insight:get_datagrid]{insight::get_datagrid()}} (when \code{data = "grid"}) and from
 \code{\link[insight:get_predicted]{insight::get_predicted()}} (the function used internally to compute
 predictions).
+
+Note that this family of \verb{estimate_*} functions is returning \emph{conditional}
+predictions, meaning they are conditional on the values of the predictors
+specified in \code{data} or \code{by}. To obtain \emph{marginal} predictions, see
+\code{\link[=estimate_means]{estimate_means()}}.
 
 For plotting, check the examples in \code{\link[=visualisation_recipe]{visualisation_recipe()}}. Also check out
 the \href{https://easystats.github.io/modelbased/articles/}{Vignettes} and \href{https://easystats.github.io/modelbased/index.html#features}{README examples} for
@@ -227,8 +286,22 @@ names matching the model frame (see \code{\link[insight:get_data]{insight::get_d
 to generate model predictions for specific combinations of predictor values.
 }
 
+\section{Finite mixture models}{
+
+
+For finite mixture models (currently, only the \code{\link[brms:mixture]{brms::mixture()}} family
+from package \emph{brms} is supported), use \code{predict = "classification"} with
+\code{data = NULL} to predict the class membership for each observation (e.g.,
+\code{estimate_prediction(model, predict = "classification")}). To return
+predicted values stratified by class membership, use \code{predict = "link"}
+(possibly in combination with \code{data} or \code{by}, e.g.
+\code{estimate_link(model, by = "predictor")}). Other \code{predict} options will
+return predicted values of the outcome for the full data, not stratified by
+class membership.
+}
+
 \examples{
-\dontshow{if (all(insight::check_if_installed(c("see", "lme4", "rstanarm"), quietly = TRUE))) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (all(insight::check_if_installed(c("see", "glmmTMB", "rstanarm"), quietly = TRUE))) withAutoprint(\{ # examplesIf}
 library(modelbased)
 
 # Linear Models
@@ -256,9 +329,17 @@ estimate_expectation(model)
 estimate_relation(model)
 
 # Mixed models
-model <- lme4::lmer(mpg ~ wt + (1 | gear), data = mtcars)
+data(mtcars)
+mtcars$gear <- as.factor(mtcars$gear)
+model <- glmmTMB::glmmTMB(mpg ~ wt + (1 | gear), data = mtcars)
 estimate_expectation(model)
 estimate_relation(model)
+
+# Predict random effects and calculate contrasts
+estim <- estimate_relation(model, by = "gear")
+estim
+
+estimate_contrasts(estim)
 
 # Bayesian models
 \donttest{

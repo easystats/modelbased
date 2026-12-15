@@ -1,35 +1,37 @@
 #' @export
-summary.estimate_slopes <- function(object, ...) {
-  my_data <- as.data.frame(object)
-  trend <- attributes(object)$trend
+summary.estimate_slopes <- function(object, verbose = TRUE, ...) {
+  out <- as.data.frame(object, preserve_names = TRUE)
+  by <- attributes(object)$by
 
-  # Add "Confidence" col based on the sig index present in the data
-  my_data$Confidence <- .estimate_slopes_sig(my_data, ...)
-
-  # Grouping variables
-  vars <- attributes(object)$at
-  vars <- vars[!vars %in% trend]
-
-  # If no grouping variables, summarize all
-  if (length(vars) == 0) {
-    out <- .estimate_slopes_summarize(my_data, trend = trend)
-  } else {
-    out <- data.frame()
-    # Create vizmatrix of grouping variables
-    groups <- as.data.frame(insight::get_datagrid(my_data[vars], factors = "all", numerics = "all"))
-    # Summarize all of the chunks
-    for (i in seq_len(nrow(groups))) {
-      g <- datawizard::data_match(my_data, groups[i, , drop = FALSE])
-      out <- rbind(out, .estimate_slopes_summarize(g, trend = trend))
-    }
-    out <- datawizard::data_relocate(out, vars)
+  if (verbose && nrow(out) < 50) {
+    insight::format_alert(
+      "There might be too few data to accurately determine intervals. Consider setting `length = 100` (or larger) in your call to `estimate_slopes()`."
+    )
   }
 
-  # Clean and sanitize
-  out$Confidence <- NULL # Drop significance col
+  # Add "Confidence" col based on the sig index present in the data
+  out$Confidence <- .estimate_slopes_significance(out, ...)
+  out$Direction <- .estimate_slopes_direction(out, ...)
+
+  # if we have more than one variable in `by`, group result table and
+  # add group name as separate column
+  if (length(by) > 1) {
+    parts <- split(out, out[[by[2]]])
+    out <- do.call(rbind, lapply(parts, .estimate_slope_parts, by = by[1]))
+    out <- datawizard::rownames_as_column(out, "Group")
+    out$Group <- gsub("\\.\\d+$", "", out$Group)
+  } else {
+    out <- .estimate_slope_parts(out, by)
+  }
+
+  if (anyNA(out$Confidence) && verbose) {
+    insight::format_warning("Significance could not be determined for some intervals.")
+  }
+
   attributes(out) <- utils::modifyList(attributes(object), attributes(out))
-  class(out) <- c("estimate_slopes", class(out))
-  attr(out, "table_title") <- c("Average Marginal Effects", "blue")
+  class(out) <- c("summary_estimate_slopes", "data.frame")
+  attr(out, "table_title") <- c("Johnson-Neymann Intervals", "blue")
+
   out
 }
 
@@ -44,58 +46,81 @@ summary.reshape_grouplevel <- function(object, ...) {
 
 # Utilities ===============================================================
 
+.estimate_slope_parts <- function(out, by) {
+  # mark all "changes" from negative to positive and vice versa
+  index <- 1
+  out$switch <- index
+  index <- index + 1
 
-.estimate_slopes_summarize <- function(data, trend, ...) {
-  # Find beginnings and ends -----------------------
-  # First row - starting point
-  centrality_columns <- datawizard::extract_column_names(
-    data,
-    c("Coefficient", "Median", "Mean", "MAP_Estimate"),
-    verbose = FALSE
-  )
-  centrality_signs <- sign(data[[centrality_columns]])
-  centrality_sign <- centrality_signs[1]
-  sig <- data$Confidence[1]
-  starts <- 1
-  ends <- nrow(data)
-  # Iterate through all rows to find blocks
-  for (i in 2:nrow(data)) {
-    if ((data$Confidence[i] != sig) || ((centrality_signs[i] != centrality_sign) && data$Confidence[i] == "Uncertain")) {
-      centrality_sign <- centrality_signs[i]
-      sig <- data$Confidence[i]
-      starts <- c(starts, i)
-      ends <- c(ends, i - 1)
+  for (i in 2:nrow(out)) {
+    # we only proceed if we have non-missing values
+    do_switch <- (!is.na(out$Direction[i - 1]) & !is.na(out$Direction[i])) &&
+      out$Direction[i] != out$Direction[i - 1]
+
+    if (!do_switch) {
+      do_switch <- (!is.na(out$Confidence[i - 1]) & !is.na(out$Confidence[i])) &&
+        out$Confidence[i] != out$Confidence[i - 1]
+    }
+
+    if (do_switch) {
+      out$switch[i:nrow(out)] <- index # styler: off
+      index <- index + 1
     }
   }
-  ends <- sort(ends)
 
-  # Summarize these groups -----------------------
-  out <- data.frame()
-  for (g in seq_len(length(starts))) {
-    dat <- data[starts[g]:ends[g], ]
-    dat <- as.data.frame(insight::get_datagrid(dat, by = NULL, factors = "mode"))
-    dat <- cbind(data.frame(Start = data[starts[g], trend], End = data[ends[g], trend]), dat)
-    out <- rbind(out, dat)
-  }
-  out
+  # split into "switches"
+  parts <- split(out, out$switch)
+
+  do.call(
+    rbind,
+    lapply(parts, function(i) {
+      data.frame(
+        Start = i[[by]][1],
+        End = i[[by]][nrow(i)],
+        Direction = i$Direction[1],
+        Confidence = i$Confidence[1]
+      )
+    })
+  )
 }
 
 
-.estimate_slopes_sig <- function(x, confidence = "auto", ...) {
+.estimate_slopes_direction <- function(data, ...) {
+  centrality_columns <- datawizard::extract_column_names(
+    data,
+    c("Coefficient", "Slope", "Median", "Mean", "MAP_Estimate"),
+    verbose = FALSE
+  )
+  ifelse(data[[centrality_columns]] < 0, "negative", "positive")
+}
+
+
+.estimate_slopes_significance <- function(x, confidence = "auto", ...) {
+  insight::check_if_installed("effectsize")
+
   if (confidence == "auto") {
     # TODO: make sure all of these work
-    if ("BF" %in% names(x)) confidence <- "BF"
-    if ("p" %in% names(x)) confidence <- "p"
+    if ("BF" %in% names(x)) {
+      confidence <- "BF"
+    }
+    if ("p" %in% names(x)) {
+      confidence <- "p"
+    }
     if ("pd" %in% names(x)) confidence <- "pd"
   }
 
-  switch(confidence,
+  switch(
+    confidence,
     p = tools::toTitleCase(effectsize::interpret_p(x$p, ...)),
     BF = tools::toTitleCase(effectsize::interpret_bf(x$BF, ...)),
     pd = tools::toTitleCase(effectsize::interpret_pd(x$pd, ...)),
     {
       # Based on CI
-      out <- ifelse((x$CI_high < 0 & x$CI_low < 0) | (x$CI_high > 0 & x$CI_low > 0), "Significant", "Uncertain")
+      out <- ifelse(
+        (x$CI_high < 0 & x$CI_low < 0) | (x$CI_high > 0 & x$CI_low > 0),
+        "Significant",
+        "Uncertain"
+      )
       factor(out, levels = c("Uncertain", "Significant"))
     }
   )

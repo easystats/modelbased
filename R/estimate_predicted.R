@@ -1,14 +1,37 @@
-#' Model-based response estimates and uncertainty
+#' Model-based predictions
 #'
 #' @description
 #' After fitting a model, it is useful generate model-based estimates of the
 #' response variables for different combinations of predictor values. Such
-#' estimates can be used to make inferences about relationships between
-#' variables and to make predictions about individual cases.
+#' estimates can be used to make inferences about **relationships** between
+#' variables, to make predictions about individual cases, or to compare the
+#' **predicted** values against the observed data.
 #'
-#' Model-based response estimates and uncertainty can be generated for both the
-#' conditional average response values (the regression line or expectation) and
-#' for predictions about individual cases. See below for details.
+#' The `modelbased` package includes 4 "related" functions, that mostly differ in
+#' their default arguments (in particular, `data` and `predict`):
+#'
+#' - `estimate_prediction(data = NULL, predict = "prediction", ...)`
+#' - `estimate_expectation(data = NULL, predict = "expectation", ...)`
+#' - `estimate_relation(data = "grid", predict = "expectation", ...)`
+#' - `estimate_link(data = "grid", predict = "link", ...)`
+#'
+#' While they are all based on model-based (conditional) predictions (using
+#' [insight::get_predicted()]), they differ in terms of the **type** of
+#' predictions they make by default. For instance, `estimate_prediction()` and
+#' `estimate_expectation()` return predictions for the original data used to fit
+#' the model, while `estimate_relation()` and `estimate_link()` return
+#' predictions on a [insight::get_datagrid()]. Similarly, `estimate_link`
+#' returns predictions on the link scale, while the others return predictions on
+#' the response scale. Note that the relevance of these differences depends on
+#' the model family (for instance, for linear models, `estimate_relation` is
+#' equivalent to `estimate_link()`, since there is no difference between the
+#' link-scale and the response scale).
+#'
+#' Note that you can run [`plot()`][visualisation_recipe.estimate_predicted] on
+#' the output of these functions to get some visual insights (see the
+#' [plotting examples][visualisation_recipe.estimate_predicted]).
+#'
+#' See the **details** section below for details about the different possibilities.
 #'
 #' @section Expected (average) values:
 #'
@@ -107,6 +130,18 @@
 #' names matching the model frame (see [insight::get_data()]). This can be used
 #' to generate model predictions for specific combinations of predictor values.
 #'
+#' @section Finite mixture models:
+#'
+#' For finite mixture models (currently, only the [`brms::mixture()`] family
+#' from package *brms* is supported), use `predict = "classification"` with
+#' `data = NULL` to predict the class membership for each observation (e.g.,
+#' `estimate_prediction(model, predict = "classification")`). To return
+#' predicted values stratified by class membership, use `predict = "link"`
+#' (possibly in combination with `data` or `by`, e.g.
+#' `estimate_link(model, by = "predictor")`). Other `predict` options will
+#' return predicted values of the outcome for the full data, not stratified by
+#' class membership.
+#'
 #' @note
 #'
 #' These functions are built on top of [insight::get_predicted()] and correspond
@@ -121,13 +156,17 @@
 #' [insight::get_predicted()] (the function used internally to compute
 #' predictions).
 #'
+#' Note that this family of `estimate_*` functions is returning *conditional*
+#' predictions, meaning they are conditional on the values of the predictors
+#' specified in `data` or `by`. To obtain *marginal* predictions, see
+#' [`estimate_means()`].
+#'
 #' For plotting, check the examples in [visualisation_recipe()]. Also check out
 #' the [Vignettes](https://easystats.github.io/modelbased/articles/) and [README
 #' examples](https://easystats.github.io/modelbased/index.html#features) for
 #' various examples, tutorials and usecases.
 #'
 #' @inheritParams get_emmeans
-#' @inheritParams bayestestR::describe_posterior
 #' @param data A data frame with model's predictors to estimate the response. If
 #' `NULL`, the model's data is used. If `"grid"`, the model matrix is obtained
 #' (through [insight::get_datagrid()]).
@@ -150,15 +189,31 @@
 #' you are directly predicting the value of some distributional parameter), and
 #' the corresponding functions will then only differ in the default value of
 #' their `data` argument.
+#' @param transform A function applied to predictions and confidence intervals
+#' to (back-) transform results, which can be useful in case the regression
+#' model has a transformed response variable (e.g., `lm(log(y) ~ x)`). Can also
+#' be `TRUE`, in which case `insight::get_transformation()` is called to
+#' determine the appropriate transformation-function. Note that no standard
+#' errors are returned when transformations are applied.
+#' @param iterations For Bayesian models, this corresponds to the number of
+#' posterior draws. If `NULL`, will use all the draws (one for each iteration of
+#' the model). For frequentist models, if not `NULL`, will generate bootstrapped
+#' draws, from which bootstrapped CIs will be computed. Use `keep_iterations` to
+#' control if and how many draws will be included in the returned output (data
+#' frame), which can be used, for instance, for plotting.
 #' @param ... You can add all the additional control arguments from
 #' [insight::get_datagrid()] (used when `data = "grid"`) and
-#' [insight::get_predicted()].
+#' [insight::get_predicted()]. Furthermore, for count regression models that use
+#' an offset term, use `offset = <value>` to fix the offset at a specific value.
+#' For models of class `nestedLogit`, use the `submodel` argument to specify
+#' the component for which predictions should be returned (see
+#' `?insight::get_predicted` for details).
 #'
 #' @return A data frame of predicted values and uncertainty intervals, with
 #' class `"estimate_predicted"`. Methods for [`visualisation_recipe()`][visualisation_recipe.estimate_predicted]
 #' and [`plot()`][visualisation_recipe.estimate_predicted] are available.
 #'
-#' @examplesIf all(insight::check_if_installed(c("see", "lme4", "rstanarm"), quietly = TRUE))
+#' @examplesIf all(insight::check_if_installed(c("see", "glmmTMB", "rstanarm"), quietly = TRUE))
 #' library(modelbased)
 #'
 #' # Linear Models
@@ -186,9 +241,17 @@
 #' estimate_relation(model)
 #'
 #' # Mixed models
-#' model <- lme4::lmer(mpg ~ wt + (1 | gear), data = mtcars)
+#' data(mtcars)
+#' mtcars$gear <- as.factor(mtcars$gear)
+#' model <- glmmTMB::glmmTMB(mpg ~ wt + (1 | gear), data = mtcars)
 #' estimate_expectation(model)
 #' estimate_relation(model)
+#'
+#' # Predict random effects and calculate contrasts
+#' estim <- estimate_relation(model, by = "gear")
+#' estim
+#'
+#' estimate_contrasts(estim)
 #'
 #' # Bayesian models
 #' \donttest{
@@ -200,20 +263,26 @@
 #' estimate_relation(model)
 #' }
 #' @export
-estimate_expectation <- function(model,
-                                 data = NULL,
-                                 by = NULL,
-                                 predict = "expectation",
-                                 ci = 0.95,
-                                 keep_iterations = FALSE,
-                                 ...) {
+estimate_expectation <- function(
+  model,
+  data = NULL,
+  by = NULL,
+  predict = "expectation",
+  ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
+  keep_iterations = FALSE,
+  ...
+) {
   .estimate_predicted(
     model,
     data = data,
     by = by,
     ci = ci,
+    iterations = iterations,
     keep_iterations = keep_iterations,
     predict = predict,
+    transform = transform,
     ...
   )
 }
@@ -221,13 +290,17 @@ estimate_expectation <- function(model,
 
 #' @rdname estimate_expectation
 #' @export
-estimate_link <- function(model,
-                          data = "grid",
-                          by = NULL,
-                          predict = "link",
-                          ci = 0.95,
-                          keep_iterations = FALSE,
-                          ...) {
+estimate_link <- function(
+  model,
+  data = "grid",
+  by = NULL,
+  predict = "link",
+  ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
+  keep_iterations = FALSE,
+  ...
+) {
   # reset to NULL if only "by" was specified
   if (missing(data) && !missing(by)) {
     data <- NULL
@@ -238,41 +311,53 @@ estimate_link <- function(model,
     data = data,
     by = by,
     ci = ci,
+    iterations = iterations,
     keep_iterations = keep_iterations,
     predict = predict,
+    transform = transform,
     ...
   )
 }
 
 #' @rdname estimate_expectation
 #' @export
-estimate_prediction <- function(model,
-                                data = NULL,
-                                by = NULL,
-                                predict = "prediction",
-                                ci = 0.95,
-                                keep_iterations = FALSE,
-                                ...) {
+estimate_prediction <- function(
+  model,
+  data = NULL,
+  by = NULL,
+  predict = "prediction",
+  ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
+  keep_iterations = FALSE,
+  ...
+) {
   .estimate_predicted(
     model,
     data = data,
     by = by,
     ci = ci,
+    iterations = iterations,
     keep_iterations = keep_iterations,
     predict = predict,
+    transform = transform,
     ...
   )
 }
 
 #' @rdname estimate_expectation
 #' @export
-estimate_relation <- function(model,
-                              data = "grid",
-                              by = NULL,
-                              predict = "expectation",
-                              ci = 0.95,
-                              keep_iterations = FALSE,
-                              ...) {
+estimate_relation <- function(
+  model,
+  data = "grid",
+  by = NULL,
+  predict = "expectation",
+  ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
+  keep_iterations = FALSE,
+  ...
+) {
   # reset to NULL if only "by" was specified
   if (missing(data) && !missing(by)) {
     data <- NULL
@@ -283,8 +368,10 @@ estimate_relation <- function(model,
     data = data,
     by = by,
     ci = ci,
+    iterations = iterations,
     keep_iterations = keep_iterations,
     predict = predict,
+    transform = transform,
     ...
   )
 }
@@ -293,33 +380,62 @@ estimate_relation <- function(model,
 # Internal ----------------------------------------------------------------
 
 #' @keywords internal
-.estimate_predicted <- function(model,
-                                data = "grid",
-                                by = NULL,
-                                predict = "expectation",
-                                ci = 0.95,
-                                keep_iterations = FALSE,
-                                ...) {
+.estimate_predicted <- function(
+  model,
+  data = "grid",
+  by = NULL,
+  predict = "expectation",
+  ci = 0.95,
+  transform = NULL,
+  iterations = NULL,
+  keep_iterations = FALSE,
+  ...
+) {
+  # return early for htest
+  if (inherits(model, "htest")) {
+    return(insight::get_predicted(model, ...))
+  }
+
   # only "by" or "data", but not both
   if (!is.null(by) && !is.null(data)) {
     insight::format_error("You can only specify one of `by` or `data`, but not both.")
   }
 
+  # keep_iterations cannot be larger than interations
+  if (
+    !is.null(keep_iterations) &&
+      !is.null(iterations) &&
+      is.numeric(keep_iterations) &&
+      is.numeric(iterations) &&
+      keep_iterations > iterations
+  ) {
+    insight::format_error("`keep_iterations` cannot be larger than `iterations`.")
+  }
+
   # call "get_data()" only once...
   model_data <- insight::get_data(model, verbose = FALSE)
   is_model <- insight::is_model(model)
+  dots <- list(...)
 
   # model and data properties
   if (is_model) {
     # for models, get predictors, response etc.
-    variables <- insight::find_predictors(model, effects = "all", flatten = TRUE)
+    variables <- c(
+      insight::find_predictors(model, effects = "all", flatten = TRUE),
+      insight::find_weights(model),
+      insight::find_offset(model)
+    )
     model_response <- insight::find_response(model)
-    is_nullmodel <- insight::is_nullmodel(model)
+    model_offset <- insight::find_offset(model)
+    is_nullmodel <- isTRUE(.safe(insight::is_nullmodel(model)))
+    grouplevel_effects <- insight::find_random(model, flatten = TRUE, split_nested = TRUE)
   } else {
     # for stuff like data frame, no response and no null model
     variables <- colnames(model_data)
     model_response <- NULL
+    model_offset <- NULL
     is_nullmodel <- FALSE
+    grouplevel_effects <- NULL
   }
 
   # if "by" is provided, get datagrid
@@ -358,7 +474,12 @@ estimate_relation <- function(model,
     data <- model_data
   } else if (!is.data.frame(data)) {
     if (is_grid) {
-      data <- insight::get_datagrid(model, reference = model_data, include_response = is_nullmodel, ...)
+      data <- insight::get_datagrid(
+        model,
+        reference = model_data,
+        include_response = is_nullmodel,
+        ...
+      )
     } else {
       insight::format_error(
         "The `data` argument must either NULL, \"grid\" or another data frame."
@@ -370,10 +491,19 @@ estimate_relation <- function(model,
   grid_specs <- attributes(data)
 
   # Get response for later residuals -------------
-  if (!is.null(model_response) && model_response %in% names(data)) {
+  if (
+    !is.null(model_response) &&
+      length(model_response) == 1 &&
+      model_response %in% names(data)
+  ) {
     response <- data[[model_response]]
   } else {
     response <- NULL
+  }
+
+  # handle offsets
+  if (!is.null(dots$offset) && !is.null(model_offset)) {
+    data[[model_offset]] <- dots$offset
   }
 
   # Keep only predictors (and response) --------
@@ -386,18 +516,52 @@ estimate_relation <- function(model,
   data <- datawizard::data_restoretype(data, model_data)
 
   # Get predicted ----------------
-  predictions <- insight::get_predicted(model,
+  prediction_args <- list(
+    model,
     data = data,
     predict = predict,
     ci = ci,
-    ...
+    iterations = iterations
   )
+
+  # for predicting grouplevel random effects, add "allow.new.levels"
+  if (
+    !is.null(grouplevel_effects) &&
+      any(grouplevel_effects %in% grid_specs$at_spec$varname)
+  ) {
+    prediction_args$allow.new.levels <- TRUE
+    dots$allow.new.levels <- NULL
+  }
+
+  # get predictions
+  predictions <- do.call(insight::get_predicted, c(prediction_args, dots))
   out <- as.data.frame(predictions, keep_iterations = keep_iterations)
-  out <- cbind(data, out)
+
+  # sanity check - did method return standard errors?
+  .check_standard_errors(out = out, model = model, ...)
+
+  # select columns to copy - we don't want duplicates from the data grid
+  columns_to_copy <- setdiff(colnames(data), colnames(out))
+  if (length(columns_to_copy)) {
+    out <- cbind(data[columns_to_copy], out)
+  }
 
   # remove response variable from data frame, as this variable is predicted
-  if (!is.null(model_response) && model_response %in% colnames(out)) {
+  if (
+    !is.null(model_response) &&
+      length(model_response) == 1 &&
+      model_response %in% colnames(out)
+  ) {
     out[[model_response]] <- NULL
+  }
+
+  # keep row-column, but make sure it's integer
+  if ("Row" %in% colnames(out)) {
+    if (inherits(model, "nestedLogit")) {
+      out[["Row"]] <- NULL
+    } else {
+      out[["Row"]] <- insight::format_value(out[["Row"]], protect_integers = TRUE)
+    }
   }
 
   # Add residuals
@@ -405,50 +569,91 @@ estimate_relation <- function(model,
     out$Residuals <- response - out$Predicted
   }
 
+  # transform reponse?
+  if (isTRUE(transform)) {
+    trans_fun <- insight::get_transformation(model, verbose = FALSE)$inverse
+  } else {
+    trans_fun <- transform
+  }
+  if (!is.null(trans_fun)) {
+    out$Predicted <- trans_fun(out$Predicted)
+    out$CI_low <- trans_fun(out$CI_low)
+    out$CI_high <- trans_fun(out$CI_high)
+    out$SE <- NULL
+  }
+
   # Store relevant information
   attr(out, "ci") <- ci
+  attr(out, "df") <- .get_predicted_df(model, predictions, dots$ci_method)
+  attr(out, "iterations") <- iterations
   attr(out, "keep_iterations") <- keep_iterations
   attr(out, "response") <- model_response
+  attr(out, "transform") <- !is.null(transform)
+  attr(out, "transform_arg") <- transform
   attr(out, "model") <- model
-  attr(out, "table_title") <- c(paste0("Model-based ", tools::toTitleCase(predict)), "blue")
-  attr(out, "table_footer") <- .estimate_predicted_footer(model, grid_specs, out)
-  attributes(out) <- c(attributes(out), grid_specs[!names(grid_specs) %in% names(attributes(out))])
+  attr(out, "datagrid") <- data
+  attr(out, "focal_terms") <- grid_specs$at_specs$varname
+  attr(out, "preserve_range") <- grid_specs$preserve_range
+  attr(out, "table_title") <- c("Conditional Predictions", "blue")
+  attr(out, "coef_name") <- "Predicted"
+  attr(out, "model_info") <- insight::model_info(model, response = 1)
+  attr(out, "predict") <- predict
+  # for the prediction-interval line in the footer, we use the type of
+  # predictions that insight actually used, because insight may change
+  # "prediction" into "expectation" for some models
+  footer_predict <- attr(predictions, "predict", exact = TRUE)
+  if (is.null(footer_predict)) {
+    footer_predict <- predict
+  }
+  # an earlier output passed as `data` has its own "predict" and "transform"
+  # attributes in `grid_specs`, so we replace them with those of this call
+  footer_info <- grid_specs
+  footer_info$predict <- predict
+  footer_info$transform <- !is.null(transform)
+  footer_info$transform_arg <- transform
+  footer_info$predict_used <- footer_predict
+  attr(out, "table_footer") <- .table_footer(
+    out,
+    by = grid_specs$at,
+    type = "predictions",
+    model = model,
+    info = footer_info
+  )
+
+  attributes(out) <- c(
+    attributes(out),
+    grid_specs[!names(grid_specs) %in% c(names(attributes(out)), "transform_arg")]
+  )
 
   # Class
-  class(out) <- c(paste0("estimate_", predict), "estimate_predicted", "see_estimate_predicted", class(out))
+  class(out) <- c(
+    paste0("estimate_", predict),
+    "estimate_predicted",
+    "see_estimate_predicted",
+    class(out)
+  )
 
   out
 }
 
 
-# Utils -------------------------------------------------------------------
-
-#' @keywords internal
-.estimate_predicted_footer <- function(model, grid_specs, predictions) {
-  footer <- paste0("\nVariable predicted: ", insight::find_response(model), "\n")
-
-  if ("at" %in% names(grid_specs)) {
-    footer <- paste0(footer, "Predictors modulated: ", toString(grid_specs$at), "\n")
+# degrees of freedom that insight::get_predicted() used for the confidence
+# intervals, which `pool_predictions()` needs. NULL when the intervals come from
+# draws or from a `ci_method` other than "wald".
+.get_predicted_df <- function(model, predictions, ci_method = NULL) {
+  if ("iterations" %in% names(attributes(predictions))) {
+    return(NULL)
   }
-
-  if ("adjusted_for" %in% names(grid_specs) &&
-    length(grid_specs$adjusted_for) >= 1 &&
-    !(length(grid_specs$adjusted_for) == 1 && is.na(grid_specs$adjusted_for))) {
-    # if we have values of adjusted terms, add these here
-    if (all(grid_specs$adjusted_for %in% colnames(predictions))) {
-      # get values at which non-focal terms are hold constant
-      adjusted_values <- sapply(grid_specs$adjusted_for, function(i) {
-        predictions[[i]][1]
-      })
-      # at values to names of non-focal terms (footer)
-      if (is.numeric(adjusted_values)) {
-        grid_specs$adjusted_for <- sprintf("%s (%.2g)", grid_specs$adjusted_for, adjusted_values)
-      } else {
-        grid_specs$adjusted_for <- sprintf("%s (%s)", grid_specs$adjusted_for, adjusted_values)
-      }
-    }
-    footer <- paste0(footer, "Predictors controlled: ", toString(grid_specs$adjusted_for), "\n")
+  if (!is.null(ci_method) && !identical(tolower(ci_method), "wald")) {
+    return(NULL)
   }
-
-  c(footer, "blue")
+  if (identical(insight::find_statistic(model), "z-statistic")) {
+    return(Inf)
+  }
+  dof <- .safe(insight::get_df(model, type = "wald", verbose = FALSE))
+  # same as insight: lme models have one df per coefficient
+  if (inherits(model, "lme") && length(dof) > 1L) {
+    dof <- min(dof)
+  }
+  dof
 }

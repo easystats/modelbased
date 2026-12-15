@@ -26,11 +26,8 @@ knitr::opts_chunk$set(
 )
 options(digits = 2)
 
-if (!requireNamespace("ggplot2", quietly = TRUE) ||
-  !requireNamespace("poorman", quietly = TRUE) ||
-  !requireNamespace("see", quietly = TRUE) ||
-  !requireNamespace("gganimate", quietly = TRUE) ||
-  !requireNamespace("rstanarm", quietly = TRUE)) {
+pkgs <- c("gganimate", "ggplot2", "poorman", "rstanarm", "see")
+if (!all(vapply(pkgs, requireNamespace, FUN.VALUE = logical(1L), quietly = TRUE))) {
   knitr::opts_chunk$set(eval = FALSE)
 }
 
@@ -38,7 +35,7 @@ set.seed(333)
 ```
 
 
-# Prediction against original data
+## Prediction against original data
 
 Generating prediction from the model can be used for a wide variety of reasons,
 one of them being visualisation. This can be achieved via the
@@ -48,6 +45,8 @@ one of them being visualisation. This can be achieved via the
 Let's start by fitting a linear regression.
 
 ```{r}
+library(modelbased)
+
 model <- lm(Petal.Length ~ Sepal.Length, data = iris)
 ```
 
@@ -56,9 +55,6 @@ We might be interested in comparing the values predicted by the model to the
 actual "true" values. This can be done by generating predictions:
 
 ```{r,}
-library(modelbased)
-library(poorman)
-
 pred_data <- estimate_expectation(model)
 head(pred_data)
 ```
@@ -71,17 +67,19 @@ predicted data (on top of the identity line, representing the perfect
 relationship).
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of the model predicted Petal.Length against the observed
+#|   Petal.Length, with a dashed identity line for perfect prediction.
 library(ggplot2)
-library(see)
 
 pred_data$Petal.Length <- iris$Petal.Length
 
-pred_data %>%
+pred_data |>
   ggplot(aes(x = Petal.Length, y = Predicted)) +
   geom_line(aes(x = Petal.Length, y = Petal.Length), linetype = "dashed") +
   geom_point() +
   ylab("Petal.Length (predicted)") +
-  theme_modern()
+  theme_minimal()
 ```
 
 It seems like our model does not perform too bad. What if we added information
@@ -98,43 +96,50 @@ We could now plot the second observations, based on a more complex model, as a
 red overlay to the previous points:
 
 ```{r}
-pred_data %>%
+#| fig.alt: >-
+#|   Predicted against observed Petal.Length. Grey points from the simple
+#|   model and red points from the model with Species lie around a dashed
+#|   identity line, the red points closer.
+pred_data |>
   ggplot() +
   geom_line(aes(x = Petal.Length, y = Petal.Length), linetype = "dashed") +
   geom_point(aes(x = Petal.Length, y = Predicted), color = "grey") +
   geom_point(aes(x = Petal.Length, y = Predicted_2), color = "red") +
   ylab("Petal.Length (predicted)") +
-  theme_modern()
+  theme_minimal()
 ```
 
 The new model generated much more accurate predictions (closer from the
 underlying regression line).
 
-# Estimating response *vs.* relation
+## Estimating response *vs.* relation
 
 Rather than visualizing the predictions made by a model, we are often interested
 in visualizing the *relation*. In the model above, this would be the relationship
 between the response and the two predictors. This can be achieved by generating
-the predictions on the [**data
-grid**](https://easystats.github.io/modelbased/articles/visualisation_matrix.html)
+the predictions on the [**data grid**](https://easystats.github.io/modelbased/articles/visualisation_matrix.html)
 of the model's data instead of the original dataset.
 
 We will do that to visualise the relationship between the response
 (`Petal.Length`) and the predictors (`Sepal.Length` and `Species`).
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species,
+#|   with a regression line and a wide confidence ribbon per species from the
+#|   model predictions.
 predicted <- estimate_expectation(model, data = "grid")
 
-iris %>%
+iris |>
   ggplot(aes(x = Sepal.Length)) +
   geom_point(aes(y = Petal.Length, color = Species)) +
   geom_ribbon(data = predicted, aes(ymin = CI_low, ymax = CI_high, fill = Species), alpha = 0.3) +
   geom_line(data = predicted, aes(y = Predicted, color = Species), linewidth = 1) +
-  theme_modern()
+  theme_minimal()
 ```
 
-However, you might notice that the **Credible Interval (CI) bands are quite
-big**. This is where `estimate_relation()` is coming in. In a traditional,
+However, you might notice that the **Credible Interval (CI) bands are quite big**.
+This is where `estimate_relation()` is coming in. In a traditional,
 frequentist, regression, the predictions are deterministic: they will always
 fall on the regression line. However, in a Bayesian framework, they are
 probabilistic. Hence here, predicting the response is not the same that
@@ -149,17 +154,21 @@ data, whereas `estimate_relation()` is more relevant in the context of visualiza
 and plotting.
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species,
+#|   with a regression line and a narrower confidence ribbon per species,
+#|   showing the link uncertainty.
 predicted <- estimate_relation(model)
 
-iris %>%
+iris |>
   ggplot(aes(x = Sepal.Length)) +
   geom_point(aes(y = Petal.Length, color = Species)) +
   geom_ribbon(data = predicted, aes(ymin = CI_low, ymax = CI_high, fill = Species), alpha = 0.3) +
   geom_line(data = predicted, aes(y = Predicted, color = Species), linewidth = 1) +
-  theme_modern()
+  theme_minimal()
 ```
 
-# Different CI levels
+## Different CI levels
 
 The purpose of CI bands is to provide information about the uncertainty related
 to the estimation. In the Bayesian framework, the credible intervals are
@@ -167,19 +176,23 @@ directly related to the shape of the posterior distribution. Thus, showing
 different CI levels (for instance, 69\%, 89\% and 99\%).
 
 ```{r}
-predicted <- estimate_relation(model, ci = c(0.69, .89, 0.99))
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species.
+#|   Each species has a regression line with nested ribbons for the 69%, 89%
+#|   and 99% confidence intervals.
+predicted <- estimate_relation(model, ci = c(0.69, 0.89, 0.99))
 
-iris %>%
+iris |>
   ggplot(aes(x = Sepal.Length)) +
   geom_point(aes(y = Petal.Length, color = Species)) +
   geom_ribbon(data = predicted, aes(ymin = CI_low_0.99, ymax = CI_high_0.99, fill = Species), alpha = 0.2) +
   geom_ribbon(data = predicted, aes(ymin = CI_low_0.89, ymax = CI_high_0.89, fill = Species), alpha = 0.3) +
   geom_ribbon(data = predicted, aes(ymin = CI_low_0.69, ymax = CI_high_0.69, fill = Species), alpha = 0.3) +
   geom_line(data = predicted, aes(y = Predicted, color = Species), linewidth = 1) +
-  theme_modern()
+  theme_minimal()
 ```
 
-# Adding individual iterations
+## Adding individual iterations
 
 Let's now fit the same model under the Bayesian framework.
 
@@ -189,7 +202,7 @@ Let's now fit the same model under the Bayesian framework.
 library(rstanarm)
 
 model <- stan_glm(Petal.Length ~ Sepal.Length * Species,
-  refresh = 0, seed = 33,
+  refresh = 0, seed = 3,
   data = iris
 )
 ```
@@ -200,6 +213,10 @@ Instead (or in addition to) representing confidence intervals, one can also repr
 
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species.
+#|   Each species has a bold regression line over 100 faint lines from
+#|   individual posterior draws.
 # Keep only 100 draws (keeping all the draws is slower)
 predicted <- estimate_relation(model, keep_iterations = TRUE, iterations = 100)
 
@@ -207,18 +224,22 @@ predicted <- estimate_relation(model, keep_iterations = TRUE, iterations = 100)
 iterations <- bayestestR::reshape_iterations(predicted)
 iterations$group <- paste0(iterations$iter_group, iterations$Species)
 
-iris %>%
+iris |>
   ggplot(aes(x = Sepal.Length)) +
   geom_point(aes(y = Petal.Length, color = Species)) +
-  geom_line(data = iterations, aes(y = iter_value, color = Species, group = group), alpha = 0.05) +
+  geom_line(data = iterations, aes(y = iter_value, color = Species, group = group), alpha = 0.1) +
   geom_line(data = predicted, aes(y = Predicted, color = Species), linewidth = 1) +
-  theme_modern()
+  theme_minimal()
 ```
 
 
 Note that it is also possible to obtain similar plots without Bayesian models, by **bootstrapping** the predictions. This can be done by setting the iterations argument to some number (e.g., 50).
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Petal.Length against Sepal.Length colored by Species.
+#|   Each species has a bold regression line over 50 faint lines from
+#|   bootstrapped predictions.
 model <- lm(Petal.Length ~ Sepal.Length * Species, data = iris)
 
 # Bootstrap with n=50 iterations
@@ -228,44 +249,13 @@ predicted <- estimate_relation(model, keep_iterations = TRUE, iterations = 50)
 iterations <- bayestestR::reshape_iterations(predicted)
 iterations$group <- paste0(iterations$iter_group, iterations$Species)
 
-p <- iris %>%
+p <- iris |>
   ggplot(aes(x = Sepal.Length)) +
   geom_point(aes(y = Petal.Length, color = Species)) +
   geom_line(data = iterations, aes(y = iter_value, color = Species, group = group), alpha = 0.1) +
   geom_line(data = predicted, aes(y = Predicted, color = Species), linewidth = 1) +
-  theme_modern()
+  theme_minimal()
 p
 ```
 
-Animated hypothetical outcome plots can also be easily created with
-`gganimate`:
-
-```{r, eval = FALSE}
-library(gganimate)
-
-p <- iris %>%
-  ggplot(aes(x = Sepal.Length)) +
-  geom_point(aes(y = Petal.Length, color = Species)) +
-  geom_line(data = iterations, aes(y = iter_value, color = Species, group = group)) +
-  theme_modern() +
-  transition_states(iter_group, 0, 1) +
-  shadow_mark(past = TRUE, future = TRUE, alpha = 1 / 20, color = "grey")
-
-gganimate::animate(p)
-```
-```{r echo=FALSE, fig.align='center', out.width="80%"}
-# Save
-# anim_save("gganimate_figure.gif", gganimate::animate(p, width = 800, height = 500, type = "cairo"))
-
-if (knitr::is_html_output()) {
-  knitr::include_graphics("https://github.com/easystats/estimate/raw/main/man/figures/gganimate_figure.gif")
-} else {
-  iris %>%
-    ggplot(aes(x = Sepal.Length)) +
-    geom_point(aes(y = Petal.Length, color = Species)) +
-    geom_line(data = iterations, aes(y = iter_value, color = Species, group = group)) +
-    theme_modern()
-}
-```
-
-# References
+## References

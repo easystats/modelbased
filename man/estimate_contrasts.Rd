@@ -13,10 +13,16 @@ estimate_contrasts(model, ...)
   by = NULL,
   predict = NULL,
   ci = 0.95,
-  p_adjust = "holm",
   comparison = "pairwise",
-  backend = getOption("modelbased_backend", "emmeans"),
+  estimate = NULL,
+  p_adjust = "none",
   transform = NULL,
+  post_process = NULL,
+  keep_iterations = FALSE,
+  effectsize = NULL,
+  iterations = NULL,
+  es_type = NULL,
+  backend = NULL,
   verbose = TRUE,
   ...
 )
@@ -24,93 +30,325 @@ estimate_contrasts(model, ...)
 \arguments{
 \item{model}{A statistical model.}
 
-\item{...}{Other arguments passed for instance to \code{\link[insight:get_datagrid]{insight::get_datagrid()}}.}
+\item{...}{Other arguments, see \code{...} in \code{\link[=estimate_means]{estimate_means()}}. In addition,
+\code{interaction} (e.g., \code{interaction = c(a = "trt.vs.ctrl", b = "trt.vs.ctrl")})
+computes interaction contrasts, i.e. contrasts of contrasts, with a contrast
+method for each variable in \code{contrast}; see the \code{interaction} argument of
+\code{\link[emmeans:contrast]{emmeans::contrast()}}. It is only available for \code{backend = "emmeans"}. If
+\code{interaction} is used with \code{backend = "marginaleffects"},
+\code{estimate_contrasts()} switches to the \code{emmeans} backend with a message.}
 
-\item{contrast}{A character vector indicating the name of the variable(s)
-for which to compute the contrasts.}
+\item{contrast}{A character vector indicating the name of the variable(s) for
+which to compute the contrasts, optionally including representative values or
+levels at which contrasts are evaluated (e.g., \code{contrast="x=c('a','b')"}).
+\strong{Note:} It is also possible to contrast average slopes, i.e. \code{contrast} can
+be the name of two numeric predictors. However, while it is possible to
+filter data for one numeric contrast (e.g., \code{contrast = c("num_pred=c(0, 1, 3)")}),
+it is not possible to "filter" at certain values for two numeric predictors.
+For contrasting slopes, the \code{comparison} will always be \code{"pairwise"}. It is
+possible to compute pairwise comparisons of two average slopes at the levels
+of a third variable, by also adding that variable to the \code{contrast} argument,
+e.g. \code{contrast = c("num1", "num2", "factor")}. See 'Examples'. For
+frequentist ordinal models and \code{backend = "emmeans"}, \code{contrast} can name the
+response with two or more categories, for example
+\code{contrast = "y = c('low', 'high')"}, to contrast only these response
+categories (with \code{predict = "prob"}, the default).}
 
-\item{by}{The predictor variable(s) at which to evaluate the desired effect
-/ mean / contrasts. Other predictors of the model that are not included
-here will be collapsed and "averaged" over (the effect will be estimated
-across them).}
+\item{by}{The (focal) predictor variable(s) at which to evaluate the desired
+effect / mean / contrasts. Other predictors of the model that are not
+included here will be collapsed and "averaged" over (the effect will be
+estimated across them). \code{by} can be a character (vector) naming the focal
+predictors, optionally including representative values or levels at which
+focal predictors are evaluated (e.g., \code{by = "x = c(1, 2)"}). When \code{estimate}
+is \emph{not} \code{"average"}, the \code{by} argument is used to create a "reference grid"
+or "data grid" with representative values for the focal predictors. In this
+case, \code{by} can also be list of named elements. See details in
+\code{\link[insight:get_datagrid]{insight::get_datagrid()}} to learn more about how to create data grids for
+predictors of interest. For \code{estimate_means()}, \code{by} defaults to \code{"auto"},
+which automatically selects the first focal predictor found in the model. If
+\code{by = NULL}, the grand mean of the response is predicted. For frequentist
+ordinal models (for example from \code{MASS::polr()}, \code{ordinal::clm()} or
+\code{ordinal::clmm()}), \code{by} can also name the response with values, for example
+\code{by = c("x", "y = c('low', 'high')")}, or as an element of a list or a
+column of a data frame, for example \code{by = list(x = c(1, 2), y = "low")}.
+\code{estimate_means()}, \code{estimate_contrasts()} and \code{estimate_slopes()} then keep
+only the rows of these response categories. This filter works with
+\code{backend = "emmeans"} and \code{predict = "prob"} (the default).}
 
 \item{predict}{Is passed to the \code{type} argument in \code{emmeans::emmeans()} (when
 \code{backend = "emmeans"}) or in \code{marginaleffects::avg_predictions()} (when
-\code{backend = "marginaleffects"}). For emmeans, see also
-\href{https://CRAN.R-project.org/package=emmeans/vignettes/transformations.html}{this vignette}.
-Valid options for `predict`` are:
+\code{backend = "marginaleffects"}). Valid options for \code{predict} are:
 \itemize{
+\item \code{backend = "marginaleffects"}: \code{predict} can be \code{"response"}, \code{"link"},
+\code{"inverse_link"} or any valid \code{type} option supported by model's class
+\code{predict()} method (e.g., for zero-inflation models from package
+\strong{glmmTMB}, you can choose \code{predict = "zprob"} or \code{predict = "conditional"}
+etc., see \link[glmmTMB:predict.glmmTMB]{glmmTMB::predict.glmmTMB}). By default, when \code{predict = NULL},
+the most appropriate transformation is selected, which usually returns
+predictions or contrasts on the response-scale. The \code{"inverse_link"} is a
+special option, comparable to \emph{marginaleffects}' \code{invlink(link)} option. It
+will calculate predictions on the link scale and then back-transform to the
+response scale.
 \item \code{backend = "emmeans"}: \code{predict} can be \code{"response"}, \code{"link"}, \code{"mu"},
 \code{"unlink"}, or \code{"log"}. If \code{predict = NULL} (default), the most appropriate
-transformation is selected (which usually is \code{"response"}).
-\item \code{backend = "marginaleffects"}: \code{predict} can be \code{"response"}, \code{"link"} or
-any valid \code{type} option supported by model's class \code{predict()} method (e.g.,
-for zero-inflation models from package \strong{glmmTMB}, you can choose
-\code{predict = "zprob"} or \code{predict = "conditional"} etc., see
-\link[glmmTMB:predict.glmmTMB]{glmmTMB::predict.glmmTMB}). By default, when \code{predict = NULL}, the most
-appropriate transformation is selected, which usually returns predictions
-or contrasts on the response-scale.
+transformation is selected (which usually is \code{"response"}). See also
+\href{https://CRAN.R-project.org/package=emmeans/vignettes/transformations.html}{this vignette}.
+For ordinal models (e.g. from \code{MASS::polr()} or \code{ordinal::clm()}),
+\code{estimate_means()}, \code{estimate_contrasts()} and \code{estimate_slopes()} also
+accept the ordinal modes of \emph{emmeans}: \code{"prob"}, \code{"cum.prob"},
+\code{"exc.prob"}, \code{"linear.predictor"}, \code{"latent"} and \code{"mean.class"} (see
+\code{vignette("models", package = "emmeans")}). For these models, the default
+is \code{"prob"}, which returns one probability per response category (column
+\code{Response}). The modes \code{"cum.prob"}, \code{"exc.prob"} and \code{"linear.predictor"}
+return one value per threshold (column \code{Threshold}). For modes with
+response categories or thresholds, contrasts compare the focal levels
+within each one, unless \code{contrast} names the response. For
+\code{estimate_slopes()}, the slopes for \code{"prob"} and \code{"mean.class"} are
+computed from the slopes of the cumulative probabilities.
 }
 
-\code{"link"} will leave the values on scale of the linear predictors.
-\code{"response"} (or \code{NULL}) will transform them on scale of the response
-variable. Thus for a logistic model, \code{"link"} will give estimations expressed
-in log-odds (probabilities on logit scale) and \code{"response"} in terms of
-probabilities. To predict distributional parameters (called "dpar" in other
-packages), for instance when using complex formulae in \code{brms} models, the
-\code{predict} argument can take the value of the parameter you want to estimate,
-for instance \code{"sigma"}, \code{"kappa"}, etc.}
+See also section \emph{Predictions on different scales}.}
 
-\item{ci}{Confidence Interval (CI) level. Default to \code{0.95} (\verb{95\%}).}
-
-\item{p_adjust}{The p-values adjustment method for frequentist multiple
-comparisons. Can be one of \code{"holm"} (default), \code{"hochberg"}, \code{"hommel"},
-\code{"bonferroni"}, \code{"BH"}, \code{"BY"}, \code{"fdr"}, \code{"tukey"} or \code{"none"}. See the
-p-value adjustment section in the \code{emmeans::test} documentation or
-\code{?stats::p.adjust}.}
+\item{ci}{Confidence Interval (CI) level. Must be numeric between 0 and 1.
+Defaults to \code{0.95}. Use \code{NULL} to suppress calculation of standard errors and
+confidence intervals.}
 
 \item{comparison}{Specify the type of contrasts or tests that should be
-carried out.
+carried out. See also section \emph{Comparison options} below for details.
 \itemize{
-\item When \code{backend = "emmeans"}, can be one of \code{"pairwise"}, \code{"poly"},
-\code{"consec"}, \code{"eff"}, \code{"del.eff"}, \code{"mean_chg"}, \code{"trt.vs.ctrl"},
-\code{"dunnett"}, \code{"wtcon"} and some more. See also \code{method} argument in
-\link[emmeans:contrast]{emmeans::contrast} and the \code{?emmeans::emmc-functions}.
+\item When \code{backend = "emmeans"}, can be one of \code{"pairwise"}, \code{"revpairwise"},
+\code{"poly"}, \code{"consec"}, \code{"eff"}, \code{"del.eff"}, \code{"mean_chg"}, \code{"trt.vs.ctrl"},
+\code{"dunnett"}, \code{"wtcon"} and some more. Defaults to \code{"revpairwise"}, to
+return consistent results (regarding the sign) with the default
+\code{backend = "marginaleffects"}. To test multiple hypotheses jointly (usually
+used for factorial designs), \code{comparison} can also be \code{"joint"}. See also
+\code{method} argument in \link[emmeans:contrast]{emmeans::contrast} and the
+\code{?emmeans::emmc-functions}.
 \item For \code{backend = "marginaleffects"}, can be a numeric value, vector, or
 matrix, a string equation specifying the hypothesis to test, a string
-naming the comparison method, a formula, or a function. Strings, string
-equations and formula are probably the most common options and described
-below. For other options and detailed descriptions of those options, see
-also \link[marginaleffects:comparisons]{marginaleffects::comparisons} and
-\href{https://marginaleffects.com/bonus/hypothesis.html}{this website}.
+naming the comparison method, a formula, or a function. For options not
+described below, see documentation of \link[marginaleffects:comparisons]{marginaleffects::comparisons},
+\href{https://marginaleffects.com/bonus/hypothesis.html}{this website} and
+section \emph{Comparison options} below.
 \itemize{
-\item String: One of \code{"pairwise"}, \code{"reference"}, \code{"sequential"}, \code{"meandev"}
-\code{"meanotherdev"} and the inverse options \code{"revpairwise"}, \code{"revreference"},
-and \code{"revsequential"}.
+\item String: One of \code{"pairwise"}, \code{"ratio"}, \code{"revpairwise"}, \code{"reference"},
+\code{"sequential"}, \code{"meandev"} \code{"meanotherdev"}, \code{"poly"}, \code{"helmert"}, or
+\code{"trt_vs_ctrl"}. To test multiple hypotheses jointly (usually used for
+factorial designs), \code{comparison} can also be \code{"joint"} or \code{"omnibus"}. In
+this case, use the \code{test} argument to specify which test should be
+conducted: \code{"F"} (default) or \code{"Chi2"}, and use argument \code{null} to
+specify the null-hypothesis to test against. For \code{"omnibus"}, \code{null} is
+set to the overall mean or prevalence/proportion.
+\item String: Special string options are \code{"inequality"}, \code{"inequality_ratio"},
+and \code{"inequality_pairwise"}. \code{comparison = "inequality"} computes the
+marginal effect inequality summary of categorical predictors' overall
+effects, respectively, the comprehensive effect of an independent
+variable across all outcome categories of a nominal or ordinal dependent
+variable (also called \emph{absolute inequality}, or total marginal effect,
+see \emph{Mize and Han, 2025}). \code{"inequality_ratio"} computes the ratio of
+marginal effect inequality measures, also known as \emph{relative inequality}.
+This is useful to compare the relative effects of different predictors on
+the dependent variable. It provides a measure of how much more or less
+inequality one predictor has compared to another.
+\code{comparison = "inequality_pairwise"} computes pairwise differences of
+absolute inequality measures, while \code{"inequality_ratio_pairwise"}
+computes pairwise differences of relative inequality measures (ratios).
+See an overview of applications in the related case study in the
+\href{https://easystats.github.io/modelbased/articles/practical_inequalities.html}{vignettes}.
 \item String equation: To identify parameters from the output, either specify
 the term name, or \code{"b1"}, \code{"b2"} etc. to indicate rows, e.g.:\code{"hp = drat"},
 \code{"b1 = b2"}, or \code{"b1 + b2 + b3 = 0"}.
-\item Formula: A formula like \code{comparison ~ pairs | group}, where the left-hand
-side indicates the type of comparison (\code{difference} or \code{ratio}), the
-right-hand side determines the pairs of estimates to compare (\code{reference},
-\code{sequential}, or \code{meandev}). Optionally, comparisons can be carried out
-within subsets by indicating the grouping variable after a vertical bar
-( \code{|}).
+\item Formula: A formula like \verb{<comparison> ~ pairs | group}, where the
+left-hand side indicates the type of \verb{<comparison>} (\code{difference} or
+\code{ratio}), the right-hand side determines the pairs of estimates to
+compare (\code{reference}, \code{pairwise}, \code{sequential}, \code{meandev}, etc., see
+string-options). Optionally, comparisons can be carried out within
+subsets by indicating the grouping variable after a vertical bar ( \code{|}).
+If the left-hand side is missing, it defaults to \code{difference} (i.e.
+\code{comparison = ~pairs | group} is identical to
+\code{comparison = difference ~ pairs | group}).
+\item A custom function, e.g. \code{comparison = I(my_fun(x))}, or
+\verb{<comparison> ~ I(my_fun(x)) | groups} (where \verb{<comparison>} can be
+\code{difference} or \code{ratio}, or skipped).
+\item If contrasts should be calculated (or grouped by) factors, \code{comparison}
+can also be a matrix that specifies factor contrasts (see 'Examples').
 }
 }}
 
-\item{backend}{Whether to use \code{"emmeans"} or \code{"marginaleffects"} as a backend.
-Results are usually very similar. The major difference will be found for mixed
-models, where \code{backend = "marginaleffects"} will also average across random
-effects levels, producing "marginal predictions" (instead of "conditional
-predictions", see Heiss 2022).
+\item{estimate}{The \code{estimate} argument determines how predictions are
+averaged ("marginalized") over variables not specified in \code{by} or \code{contrast}
+(non-focal predictors). It controls whether predictions represent a
+"specific" or "typical" individual (\emph{conditional}, \emph{individual-level}
+predictions), or an "average" individual from the sample, or an
+"counterfactual" individual from a broader population (\emph{marginal},
+\emph{population-level} predictions).
+
+\strong{Conditional Predictions based on artificially constructed reference grids}
+\itemize{
+\item \code{"specific"}: The estimated means represent a rather "theoretical" view of
+the data. A prediction is made for a specific individual from the sample
+(i.e., a very specific combination of predictor values). This answers the
+question about the expected average value of the target variable for a
+\emph{specific} observation.
+\item \code{"typical"} (Default): Calculates predictions for a balanced data grid
+representing all combinations of focal predictor levels (specified in \code{by}).
+For non-focal numeric predictors, it uses the mean; for non-focal
+categorical predictors, it marginalizes (averages) over the levels. This
+represents a "typical" observation based on the data grid and is useful for
+comparing groups. It answers: "What would the average outcome be for a
+'typical' observation?". This is the default approach when estimating
+marginal means using the \emph{emmeans} package.
+}
+
+\strong{Marginal predictions based on actual empirical observations}
+\itemize{
+\item \code{"average"}: Calculates predictions for each observation in the sample and
+then averages these predictions within each group defined by the focal
+predictors. This reflects the sample's actual distribution of non-focal
+predictors, not a balanced grid. It answers: "What is the predicted value
+for an average observation in my data?"
+\item \code{"population"}: "Clones" each observation, creating copies with all
+possible combinations of focal predictor levels. It then averages the
+predictions across these "counterfactual" observations (non-observed
+permutations) within each group. This extrapolates to a hypothetical
+broader population, considering "what if" scenarios. It answers: "What is
+the predicted response for the 'average' observation in a broader possible
+target population?" This approach mimics a "pseudo-randomization" and hence
+can be more apt to generalize, which should be used for \strong{G-computation}
+(causal inference, see \emph{Chatton and Rohrer 2024}). \code{"counterfactual"} is an
+alias for \code{"population"}.
+}
+
+You can set a default option for the \code{estimate} argument via \code{options()},
+e.g. \code{options(modelbased_estimate = "average")}.
+
+\strong{Note following limitations:}
+\itemize{
+\item Especially for continuous predictors, \code{estimate = "average"} may produce
+erratic-looking outputs, because it calculates the average based only on
+the data points that actually exist. This is in particular important for
+two or more focal predictors, because it doesn't generate a \emph{complete} grid
+of all theoretical combinations of predictor values. Consequently, the
+output may not include all the values. To resolve this, you may provide a
+defined data grid via the \code{data} argument containing the values of
+interest.
+\item For the same reason, \emph{conditional} predictions or \code{estimate = "population"}
+typically yield smoother curves in \strong{visualizations} for continuous focal
+predictors, whereas \emph{marginal} predictions with \code{estimate = "average"} may
+introduce noisy visual artifacts.
+\item Filtering the output at values of continuous predictors, e.g.
+\code{by = "x=1:5"}, in combination with \code{estimate = "average"} may result in
+returning an empty data frame because the requested values may not overlap
+with existing data. In such cases, you can use \code{estimate = "typical"} or
+use the \code{newdata} argument to provide a data grid of predictor values at
+which to evaluate predictions.
+\item \code{estimate = "population"} is not available for \code{estimate_slopes()}.
+}}
+
+\item{p_adjust}{The p-values adjustment method for frequentist multiple
+comparisons. Can be one of \code{"none"} (default), \code{"hochberg"}, \code{"hommel"},
+\code{"bonferroni"}, \code{"BH"}, \code{"BY"}, \code{"fdr"}, \code{"tukey"}, \code{"sidak"}, \code{"sup-t"},
+\code{"esarey"} or \code{"holm"}. The \code{"esarey"} option is specifically for the case of
+Johnson-Neyman intervals, i.e. when calling \code{estimate_slopes()} with two
+numeric predictors in an interaction term. \code{"sup-t"} computes simultaneous
+confidence bands, also called sup-t confidence band (Montiel Olea &
+Plagborg-Møller, 2019). Details for the other options can be found in the
+p-value adjustment section of the \code{emmeans::test} documentation or
+\code{?stats::p.adjust}. Note that certain options provided by the \strong{emmeans}
+package are only available if you set \code{backend = "emmeans"}. The Tukey
+adjustment is only appropriate for pairwise comparisons. With
+\code{backend = "marginaleffects"}, \code{"tukey"} is therefore replaced by \code{"sidak"}
+(with a message) for comparisons that are not pairwise, for example
+\code{comparison = "reference"} or \code{"sequential"}, as \strong{emmeans} does. The Sidak
+adjustment counts the comparisons within each group of the \code{by} variables
+that are columns of the output. When the output has no such column, for
+example for contrasts of slopes without a group term in \code{comparison}, it
+counts all comparisons.}
+
+\item{transform}{A function applied to predictions and confidence intervals
+to (back-) transform results, which can be useful in case the regression
+model has a transformed response variable (e.g., \code{lm(log(y) ~ x)}). For
+Bayesian models, this function is applied to individual draws from the
+posterior distribution, before computing summaries. Can also be \code{TRUE}, in
+which case \code{insight::get_transformation()} is called to determine the
+appropriate transformation-function. Note that no standard errors are returned
+when transformations are applied.}
+
+\item{post_process}{Optional formula, character string or function (see
+\code{comparison}), or a list of formulas, strings or functions, to process
+subsequent, multi-step comparisons. After the initial comparison in
+\code{comparison} is completed, the results are then post-processed using the
+specified post-process tests. See 'Examples'.}
+
+\item{keep_iterations}{If \code{TRUE}, will keep all iterations (draws) of
+bootstrapped or Bayesian models. They will be added as additional columns
+named \code{iter_1}, \code{iter_2}, and so on. If \code{keep_iterations} is a positive
+number, only as many columns as indicated in \code{keep_iterations} will be added
+to the output. You can reshape them to a long format by running
+\code{\link[bayestestR:reshape_iterations]{bayestestR::reshape_iterations()}}.}
+
+\item{effectsize}{Desired measure of standardized effect size, one of
+\code{"emmeans"}, \code{"marginal"}, or \code{"boot"}. Default is \code{NULL}, i.e. no effect
+size will be computed. Effect sizes are only available for Gaussian models
+without random effects, and (only for \code{"emmeans"}) for ordinal models on the
+latent scale (see 'Details').}
+
+\item{iterations}{This argument has three distinct effects, depending on the
+context:
+\itemize{
+\item When \code{effectsize = "boot"}, it defines the number of bootstrap resamples
+used to calculate the effect size (via \code{\link[bootES:bootES]{bootES::bootES()}}), defaulting
+to \code{200}.
+\item For Bayesian models in \code{estimate_means()}, \code{estimate_slopes()}, or
+\code{estimate_contrasts()} (with \code{backend = "marginaleffects"}), it is passed
+to the \code{ndraws} argument of the underlying \code{marginaleffects} functions and
+defines the number of posterior draws to sample.
+\item For non-Bayesian models, setting \code{iterations} to a non-\code{NULL} value
+triggers an additional call to \code{marginaleffects::inferences()} (with
+\code{R = iterations}) to compute standard errors and confidence intervals based
+on bootstrapping or simulations. In this case, you can also specify the
+\code{method} argument, which can be one of \code{"boot"} (default), \code{"fwb"},
+\code{"rsample"}, or \code{"simulation"}. Optionally, you can also pass \code{ci_method}
+(via \code{...}) to specify the type of interval to construct, depending on
+\code{method}:
+\itemize{
+\item \code{method = "boot"}: \code{"quantile"}, \code{"norm"}, \code{"basic"}, or
+\code{"bca"}
+\item \code{method = "fwb"}: \code{"quantile"}, \code{"norm"}, \code{"wald"}, \code{"basic"},
+\code{"bc"}, or \code{"bca"}
+\item \code{method = "rsample"}: \code{"quantile"} or \code{"bca"}
+\item \code{method = "simulation"}: \code{"quantile"} or \code{"wald"}
+}
+}
+
+Defaults to \code{NULL} (for Bayesian models, all posterior draws are used; for
+non-Bayesian models, no bootstrapping is performed). Note that \code{ndraws}
+currently only has an effect for Bayesian models fit with \strong{brms} or
+\strong{MCMCglmm}. For non-Bayesian models, if argument \code{centrality} is specified,
+bootstrapped samples will be treated as posterior draws, which returns the
+same statistics as for Bayesian models (by default, \code{pd} and \code{ROPE}).}
+
+\item{es_type}{Specifies the type of effect-size measure to estimate when
+using \code{effectsize = "boot"}. One of \code{"unstandardized"}, \code{"cohens.d"},
+\code{"hedges.g"}, \code{"cohens.d.sigma"}, \code{"r"}, or \code{"akp.robust.d"}. See \code{effect.type}
+argument of \code{\link[bootES:bootES]{bootES::bootES()}} for details. If not specified, defaults to
+\code{"cohens.d"}.}
+
+\item{backend}{Whether to use \code{"marginaleffects"} (default) or \code{"emmeans"} as
+a backend. Results are usually very similar. The major difference will be
+found for mixed models, where \code{backend = "marginaleffects"} will also average
+across random effects levels, producing "marginal predictions" (instead of
+"conditional predictions", see Heiss 2022).
+
+Another difference is that \code{backend = "marginaleffects"} will be slower than
+\code{backend = "emmeans"}. For most models, this difference is negligible. However,
+in particular complex models or large data sets fitted with \emph{glmmTMB} can be
+significantly slower.
 
 You can set a default backend via \code{options()}, e.g. use
 \code{options(modelbased_backend = "emmeans")} to use the \strong{emmeans} package or
-\code{options(modelbased_backend = "marginaleffects")} to set \strong{marginaleffects}
-as default backend.}
-
-\item{transform}{Deprecated, please use \code{predict} instead.}
+\code{options(modelbased_backend = "marginaleffects")} to set \strong{marginaleffects} as
+default backend.}
 
 \item{verbose}{Use \code{FALSE} to silence messages and warnings.}
 }
@@ -119,65 +357,330 @@ A data frame of estimated contrasts.
 }
 \description{
 Run a contrast analysis by estimating the differences between each level of a
-factor. See also other related functions such as \code{\link[=estimate_means]{estimate_means()}}
-and \code{\link[=estimate_slopes]{estimate_slopes()}}.
+factor. For plotting, check the examples in \code{\link[see:plot.see_estimate_contrasts]{see::plot.see_estimate_contrasts()}}.
+See also other related functions such as \code{\link[=estimate_means]{estimate_means()}} and
+\code{\link[=estimate_slopes]{estimate_slopes()}}.
+
+Proper interpretation of the output requires understanding the assumptions
+behind your model predictions and which target quantity they refer to. We
+therefore strongly recommend thoroughly reading:
+\itemize{
+\item the documentation for the \code{estimate} argument,
+\item the vignette on \href{https://easystats.github.io/modelbased/articles/technical_marginalization.html}{marginalization methods}, and
+\item the specific considerations for \href{https://easystats.github.io/modelbased/articles/mixed_models.html}{mixed models}.
+}
 }
 \details{
-The \code{\link[=estimate_slopes]{estimate_slopes()}}, \code{\link[=estimate_means]{estimate_means()}} and \code{\link[=estimate_contrasts]{estimate_contrasts()}}
-functions are forming a group, as they are all based on \emph{marginal}
-estimations (estimations based on a model). All three are built on the
-\strong{emmeans} or \strong{marginaleffects} package (depending on the \code{backend}
-argument), so reading its documentation (for instance \code{\link[emmeans:emmeans]{emmeans::emmeans()}},
-\code{\link[emmeans:emtrends]{emmeans::emtrends()}} or this \href{https://marginaleffects.com/}{website}) is
-recommended to understand the idea behind these types of procedures.
+Together with \code{\link[=estimate_contrasts]{estimate_contrasts()}} and \code{\link[=estimate_slopes]{estimate_slopes()}},
+\code{estimate_means()} forms the core post-estimation toolkit of \strong{modelbased},
+allowing you to query fitted models for substantive quantities rather than
+interpreting raw regression coefficients directly. Built on top of the
+\strong{marginaleffects} and \strong{emmeans} packages (selected via \code{backend}), these
+functions can compute either \emph{conditional} predictions (evaluated at fixed
+reference-grid values) or \emph{marginal} predictions (averaged across empirical
+sample or population distributions), depending on the \code{estimate} argument.
+
+For a conceptual introduction to this workflow, see the vignette on the
+\href{https://easystats.github.io/modelbased/articles/post_estimation_framework.html}{post-estimation framework}
+and the technical guide on
+\href{https://easystats.github.io/modelbased/articles/technical_marginalization.html}{marginalization methods}.
+}
+\section{Comparison options}{
+
 \itemize{
-\item Model-based \strong{predictions} is the basis for all that follows. Indeed,
-the first thing to understand is how models can be used to make predictions
-(see \code{\link[=estimate_link]{estimate_link()}}). This corresponds to the predicted response (or
-"outcome variable") given specific predictor values of the predictors (i.e.,
-given a specific data configuration). This is why the concept of \code{\link[insight:get_datagrid]{reference grid()}} is so important for direct predictions.
-\item \strong{Marginal "means"}, obtained via \code{\link[=estimate_means]{estimate_means()}}, are an extension
-of such predictions, allowing to "average" (collapse) some of the predictors,
-to obtain the average response value at a specific predictors configuration.
-This is typically used when some of the predictors of interest are factors.
-Indeed, the parameters of the model will usually give you the intercept value
-and then the "effect" of each factor level (how different it is from the
-intercept). Marginal means can be used to directly give you the mean value of
-the response variable at all the levels of a factor. Moreover, it can also be
-used to control, or average over predictors, which is useful in the case of
-multiple predictors with or without interactions.
-\item \strong{Marginal contrasts}, obtained via \code{\link[=estimate_contrasts]{estimate_contrasts()}}, are
-themselves at extension of marginal means, in that they allow to investigate
-the difference (i.e., the contrast) between the marginal means. This is,
-again, often used to get all pairwise differences between all levels of a
-factor. It works also for continuous predictors, for instance one could also
-be interested in whether the difference at two extremes of a continuous
-predictor is significant.
-\item Finally, \strong{marginal effects}, obtained via \code{\link[=estimate_slopes]{estimate_slopes()}}, are
-different in that their focus is not values on the response variable, but the
-model's parameters. The idea is to assess the effect of a predictor at a
-specific configuration of the other predictors. This is relevant in the case
-of interactions or non-linear relationships, when the effect of a predictor
-variable changes depending on the other predictors. Moreover, these effects
-can also be "averaged" over other predictors, to get for instance the
-"general trend" of a predictor over different factor levels.
+\item \code{comparison = "pairwise"} (default): This method computes all possible
+unique differences between pairs of levels of the focal predictor. For
+example, if a factor has levels A, B, and C, it would compute A-B, A-C, and
+B-C. The formula notation would be \code{comparison = difference ~ pairwise}.
+\item \code{comparison = "revpairwise"}: Like \code{"pairwise"}, but reverses the order
+of levels when comparing, e.g. B-A, C-A, and C-B.
+\item \code{comparison = "ratio"}: This method computes all possible unique ratios
+between pairs of levels of the focal predictor (not differences, like the
+default). It is basically a shortcut for \code{comparison = ratio ~ pairwise}.
+\item \code{comparison = "reference"}: This compares each level of the focal predictor
+to a specified reference level (by default, the first level). For example,
+if levels are A, B, C, and A is the reference, it computes B-A and C-A.
+\item \code{comparison = "sequential"}: This compares each level to the one
+immediately following it in the factor's order. For levels A, B, C, it
+would compute B-A and C-B.
+\item \code{comparison = "meandev"}: This contrasts each level's estimate against the
+grand mean of all estimates for the focal predictor.
+\item \code{comparison = "meanotherdev"}: Similar to \code{meandev}, but each level's
+estimate is compared against the mean of all \emph{other} levels, excluding
+itself.
+\item \code{comparison = "poly"}: These are used for ordered categorical variables to
+test for linear, quadratic, cubic, etc., trends across the levels. They
+assume equal spacing between levels.
+\item \code{comparison = "helmert"}: Contrast 2nd level to the first, 3rd to the
+average of the first two, and so on. Each level (except the first) is
+compared to the mean of the preceding levels. For levels A, B, C, it would
+compute B-A and C-(A+B)/2.
+\item \code{comparison = "trt_vs_ctrl"}: This compares all levels (excluding the
+first, which is typically the control) against the first level. It's often
+used when comparing multiple treatment groups to a single control group.
+\item To test multiple hypotheses jointly (usually used for factorial designs),
+\code{comparison} can also be \code{"joint"}. This option runs sequential joint tests
+on the results of an initial pairwise comparison. To test for differences
+between groups from an global average, use \code{comparison = "omnibus"}, which
+conducts a global omnibus test. Use the \code{test} argument to specify which
+test should be conducted: \code{"F"} (default) or \code{"Chi2"}. Use the \code{null}
+argument to define a specific null-hypothesis to test against. For
+\code{"omnibus"}, \code{null} is set to the overall mean or prevalence/proportion.
+\item \code{comparison = "inequality"} computes the \emph{absolute inequality} of groups,
+or in other words, the marginal effect inequality summary of categorical
+predictors' overall effects, respectively, the comprehensive effect of an
+independent variable across all outcome categories of a nominal or ordinal
+dependent variable (total marginal effect, see \emph{Mize and Han, 2025}). The
+marginal effect inequality focuses on the heterogeneity of the effects of a
+categorical \emph{independent} variable. It helps understand how the effect of
+the variable differs across its categories or levels. When the \emph{dependent}
+variable is categorical (e.g., logistic, ordinal or multinomial
+regression), marginal effect inequality provides a holistic view of how an
+independent variable affects a nominal or ordinal \emph{dependent} variable. It
+summarizes the overall impact (absolute inequality, or total marginal
+effects) across all possible outcome categories.
+\item \code{comparison = "inequality_ratio"} is comparable to
+\code{comparison = "inequality"}, but instead of calculating the absolute
+inequality, it computes the \emph{relative inequality} of groups. This is useful
+to compare the relative effects of different predictors on the dependent
+variable. It provides a measure of how much more or less inequality one
+predictor has
+compared to another.
+\item \code{comparison = "inequality_pairwise"} computes pairwise differences of
+absolute inequality measures, while \code{"inequality_ratio_pairwise"} computes
+pairwise differences of relative inequality measures (ratios). Depending on
+the sign, this measure indicates which of the predictors has a stronger
+impact on the dependent variable in terms of inequalities.
 }
 
-\strong{Example:} Let's imagine the following model \code{lm(y ~ condition * x)} where
-\code{condition} is a factor with 3 levels A, B and C and \code{x} a continuous
-variable (like age for example). One idea is to see how this model performs,
-and compare the actual response y to the one predicted by the model (using
-\code{\link[=estimate_expectation]{estimate_expectation()}}). Another idea is evaluate the average mean at each of
-the condition's levels (using \code{\link[=estimate_means]{estimate_means()}}), which can be useful to
-visualize them. Another possibility is to evaluate the difference between
-these levels (using \code{\link[=estimate_contrasts]{estimate_contrasts()}}). Finally, one could also estimate
-the effect of x averaged over all conditions, or instead within each
-condition (\code{using [estimate_slopes]}).
+Examples for analysing inequalities are shown in the related
+\href{https://easystats.github.io/modelbased/articles/practical_inequalities.html}{vignette}.
+An introduction into pairwise comparisons and contrasts starts with this
+\href{https://easystats.github.io/modelbased/articles/introduction_comparisons_1.html}{vignette}.
 }
+
+\section{Context Effects - contrasting average slopes}{
+
+Calculating contrasts between average slopes can tell us about the
+"context" effects when modelling within- and between-effects. An example
+for within- and between effects is described
+\href{https://easystats.github.io/parameters/articles/demean.html}{in this vignette}.
+A context effect describes the additional influence that the social or
+regional environment (e.g., place of residence) has on an individual,
+independent of their personal characteristics. It demonstrates that people
+with identical individual circumstances (such as the same income) face
+different opportunities or risks depending on the environment in which they
+live. This can be achieved by specifying both numeric predictors in the
+\code{contrast} argument, e.g. \code{contrast = c("x_within", "x_between")}. It is
+also possible to stratify context effects at different levels of another
+variable using \code{by}. If pairwise comparisons of context effects (i.e., the
+pairwise comparisons of the difference of between within- and
+between-effects, or the difference of average slopes) at different levels
+of another variable are required, add that variable to the \code{contrast}
+argument instead, e.g. \code{contrast = c("x_within", "x_between", "factor")}.
+These contrasts can additionally be stratified by another variable using \code{by}
+again, e.g. \verb{contrast = c("x_within", "x_between", "factor1"), by = "factor2"}.
+Note that when average slopes are contrasted, the \code{comparison} argument has
+no effect and is always set to \code{"pairwise"}. See also 'Examples'.
+}
+
+\section{Effect Size}{
+
+
+By default, \code{estimate_contrasts()} reports no standardized effect size on
+purpose. Should one request one, some things are to keep in mind. As the
+authors of \emph{emmeans} write, "There is substantial disagreement among
+practitioners on what is the appropriate sigma to use in computing effect
+sizes; or, indeed, whether any effect-size measure is appropriate for some
+situations. The user is completely responsible for specifying appropriate
+parameters (or for failing to do so)."
+
+In particular, effect size method \code{"boot"} does not correct for covariates
+in the model, so should probably only be used when there is just one
+categorical predictor (with however many levels). Some believe that if there
+are multiple predictors or any covariates, it is important to re-compute
+sigma adding back in the response variance associated with the variables that
+aren't part of the contrast.
+
+\code{effectsize = "emmeans"} uses \link[emmeans:eff_size]{emmeans::eff_size} with
+\code{sigma = stats::sigma(model)}, \code{edf = stats::df.residual(model)} and
+\code{method = "identity"}. This standardizes using the MSE (sigma). Some believe
+this works when the contrasts are the only predictors in the model, but not
+when there are covariates. The response variance accounted for by the
+covariates should not be removed from the SD used to standardize. Otherwise,
+\emph{d} will be overestimated.
+
+For \code{polr} and \code{clm} models with \code{predict = "latent"} and a logit or probit
+link, \code{effectsize = "emmeans"} uses the SD of the latent error as sigma, i.e.
+\code{pi / sqrt(3)} (logit) or \code{1} (probit), with \code{edf = Inf}. A \code{rescale}
+argument passed to \emph{emmeans} also rescales sigma. \code{clm} models with a \code{scale}
+or \code{nominal} formula are not supported. The confidence intervals of the
+effect sizes are not adjusted for multiple comparisons.
+
+\code{effectsize = "marginal"} uses the following formula to compute effect
+size: \code{d_adj <- difference * (1- R2)/ sigma}. This standardizes
+using the response SD with only the between-groups variance on the focal
+factor/contrast removed. This allows for groups to be equated on their
+covariates, but creates an appropriate scale for standardizing the response.
+
+\code{effectsize = "boot"} uses bootstrapping (defaults to a low value of
+200) through \link[bootES:bootES]{bootES::bootES}. Adjusts for contrasts, but not for covariates.
+}
+
+\section{Predictions and contrasts at meaningful values (data grids)}{
+
+
+To define representative values for focal predictors (specified in \code{by},
+\code{contrast}, and \code{slope}), you can use several methods. These values are
+internally generated by \code{insight::get_datagrid()}, so consult its
+documentation for more details.
+\itemize{
+\item You can directly specify values as strings or lists for \code{by}, \code{contrast},
+and \code{slope}.
+\itemize{
+\item For numeric focal predictors, use examples like \code{by = "gear = c(4, 8)"},
+\code{by = list(gear = c(4, 8))}, \code{by = "gear = 5:10"} or \code{by = list(gear = 5:10)}
+\item For factor or character predictors, use \code{by = "Species = c('setosa', 'virginica')"}
+or \code{by = list(Species = c('setosa', 'virginica'))}
+}
+\item You can use "shortcuts" within square brackets, such as \code{by = "Sepal.Width = [sd]"}
+or \code{by = "Sepal.Width = [fivenum]"}
+\item For numeric focal predictors, if no representative values are specified
+(i.e., \code{by = "gear"} and \emph{not} \code{by = "gear = c(4, 8)"}), \code{length} and
+\code{range} control the number and type of representative values for the focal
+predictors:
+\itemize{
+\item \code{length} determines how many equally spaced values are generated.
+\item \code{range} specifies the type of values, like \code{"range"} or \code{"sd"}.
+\item \code{length} and \code{range} apply to all numeric focal predictors.
+\item If you have multiple numeric predictors, \code{length} and \code{range} can accept
+multiple elements, one for each predictor (see 'Examples').
+}
+\item For integer variables, only values that appear in the data will be included
+in the data grid, independent from the \code{length} argument. This behaviour
+can be changed by setting \code{protect_integers = FALSE}, which will then treat
+integer variables as numerics (and possibly produce fractions).
+}
+
+See also \href{https://easystats.github.io/modelbased/articles/visualisation_matrix.html}{this vignette}
+for some examples, and \code{\link[insight:get_datagrid]{insight::get_datagrid()}} to learn more about how to
+create data grids for predictors of interest.
+}
+
+\section{Predictions on different scales}{
+
+
+The \code{predict} argument allows to generate predictions on different scales of
+the response variable. The \code{"link"} option does not apply to all models, and
+usually not to Gaussian models. \code{"link"} will leave the values on scale of
+the linear predictors. \code{"response"} (or \code{NULL}) will transform them on scale
+of the response variable. Thus for a logistic model, \code{"link"} will give
+estimations expressed in log-odds (probabilities on logit scale) and
+\code{"response"} in terms of probabilities.
+
+In \code{estimate_means()}, for linear models of class \code{lm}, \code{predict = "prediction"} returns prediction
+intervals for a new observation at the focal values. The standard error is
+then \code{sqrt(SE^2 + sigma^2)}. This is only available with
+\code{estimate = "typical"} or \code{"specific"}, and an error is thrown for all other
+models.
+
+To predict distributional parameters (called "dpar" in other packages), for
+instance when using complex formulae in \code{brms} models, the \code{predict} argument
+can take the value of the parameter you want to estimate, for instance
+\code{"sigma"}, \code{"kappa"}, etc.
+\subsection{Jensen's Inequality}{
+
+For non-Gaussian models with non-linear link functions, back-transforming
+aggregated predictions from the link scale does not equal aggregating
+predictions already transformed to the response scale - a phenomenon known as
+\emph{Jensen's inequality}. \code{"response"} and \code{"inverse_link"} both return
+predictions on the response scale; however, \code{"response"} first calculates
+predictions on the response scale for each observation and \emph{then} aggregates
+them by the groups or levels defined in \code{by}. By contrast, \code{"inverse_link"}
+first calculates predictions on the link scale for each observation,
+aggregates them by the groups or levels defined in \code{by}, and finally
+back-transforms the predictions to the response scale. Both approaches have
+advantages and disadvantages. \code{"response"} usually produces less biased
+predictions, but confidence intervals may fall outside reasonable bounds (for
+instance, becoming negative for count data). The \code{"inverse_link"} approach is
+more robust in terms of confidence intervals, though it may produce biased
+predictions. However, you can set \code{bias_correction = TRUE} to adjust for this
+bias (and optionally pass a sensible value to \code{residual_variance} to specify
+the assumed variance).
+
+In particular for mixed models, using \code{"response"} is recommended, because
+averaging across random effects groups is then more accurate.
+
+\code{bias_correction = TRUE} is passed via \code{...}. For mixed models, it switches
+to the link-scale approach, also if \code{predict = "response"}. It
+back-transforms the estimates and the confidence limits with
+\verb{linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)} instead of \code{linkinv(eta)},
+where \code{sigma^2} is a variance. For a log link, this is approximately
+\code{exp(eta + sigma^2 / 2)}. It changes the results only for non-identity links.
+The correction concerns the link function of the model. It does not apply to
+transformations of the response in the model formula, such as \code{log(y)}. Use
+the \code{transform} argument to back-transform such predictions.
+
+The correction applies to mixed models, where the back-transformed
+link-scale estimate differs from the population-averaged mean on the
+response scale because of random effects. For models without random effects
+(for instance a Poisson \code{glm()}), the back-transformed estimate is already
+the mean. So no correction is applied, \code{predict} is not changed, and a
+message says so. Only if you set \code{sigma} or \code{residual_variance} explicitly,
+the correction is applied to such models, which is not recommended.
+
+For mixed models, \code{sigma^2} defaults to the total variance of the random
+effects, including observation-level random effects (via
+\code{\link[insight:get_variance]{insight::get_variance()}}; for random slopes, the variance is averaged over
+the covariates). This follows the recommendation of the \strong{emmeans} package,
+which uses the combined SD of all random-effect and over-dispersion
+components to estimate population-averaged means (see
+\code{vignette("transformations", package = "emmeans")}, section "CBPP example").
+Use \code{sigma} or \code{residual_variance} to set another value.
+\code{bias_correction} is off by default, because this variance is not clearly
+defined for all mixed models.
+
+With \code{backend = "marginaleffects"}, the link-scale estimate averages across
+the random-effect levels, so it includes the mean of the predicted random
+effects. For \strong{lme4} models, set \code{re.form = NA} to apply the correction to
+the population-level prediction (random effects at zero). With the same
+variance, this reproduces the bias-adjusted estimates of \strong{emmeans}
+(\code{bias.adjust = TRUE}).
+}
+}
+
+\section{Uncertainty estimation (standard errors and confidence intervals)}{
+
+
+For non-Bayesian models, standard errors and confidence intervals are
+computed analytically using the \strong{delta method} by default (which can be
+combined with robust or clustered variance-covariance matrices via the
+\code{vcov} argument). When \code{backend = "marginaleffects"} (the default), you can
+alternatively obtain uncertainty intervals via \code{marginaleffects::inferences()}
+by specifying both \code{iterations} (number of resamples or draws) and \code{method}.
+Supported strategies include \strong{bootstrap} resampling (\code{"boot"}, \code{"fwb"},
+\code{"rsample"}) and \strong{simulation-based inference} (\code{"simulation"}), where the
+type of confidence interval to construct can be specified via \code{ci_method}.
+See the \code{iterations} argument description, \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}},
+or the \href{https://marginaleffects.com/chapters/uncertainty.html}{marginaleffects book}
+(\emph{Arel-Bundock 2026}) for details.
+
+By default, bootstrap or simulation draws only affect uncertainty estimates,
+while point estimates remain unchanged as returned by
+\code{marginaleffects::inferences()}. However, if \code{centrality} is specified, the
+draws are treated as posterior draws and the output is summarized using
+\code{\link[bayestestR:describe_posterior]{bayestestR::describe_posterior()}}. In this case, additional indices such
+as the probability of direction (\code{"pd"}) or MAP-based \emph{p}-values (\code{"p_map"})
+can also be requested via the \code{test} argument (see
+\code{\link[bayestestR:describe_posterior]{bayestestR::describe_posterior()}} for details).
+}
+
 \examples{
-\dontshow{if (all(insight::check_if_installed(c("lme4", "emmeans", "rstanarm"), quietly = TRUE))) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (all(insight::check_if_installed(c("lme4", "emmeans", "marginaleffects", "parameters", "datawizard", "rstanarm"), quietly = TRUE))) withAutoprint(\{ # examplesIf}
 \dontrun{
-# Basic usage
+# Basic usage --------------------------------
+# --------------------------------------------
+
 model <- lm(Sepal.Width ~ Species, data = iris)
 estimate_contrasts(model)
 
@@ -187,14 +690,14 @@ model <- lm(Sepal.Width ~ Species * Petal.Width, data = iris)
 # By default: selects first factor
 estimate_contrasts(model)
 
-# Can also run contrasts between points of numeric
-estimate_contrasts(model, contrast = "Petal.Width", length = 4)
+# Can also run contrasts between points of numeric, stratified by "Species"
+estimate_contrasts(model, contrast = "Petal.Width", by = "Species")
 
 # Or both
 estimate_contrasts(model, contrast = c("Species", "Petal.Width"), length = 2)
 
 # Or with custom specifications
-estimate_contrasts(model, contrast = c("Species", "Petal.Width=c(1, 2)"))
+estimate_contrasts(model, contrast = c("Species", "Petal.Width = c(1, 2)"))
 
 # Or modulate it
 estimate_contrasts(model, by = "Petal.Width", length = 4)
@@ -203,7 +706,68 @@ estimate_contrasts(model, by = "Petal.Width", length = 4)
 estimated <- estimate_contrasts(lm(Sepal.Width ~ Species, data = iris))
 standardize(estimated)
 
-# Other models (mixed, Bayesian, ...)
+# contrasts of slopes ------------------------
+# --------------------------------------------
+
+data(qol_cancer, package = "parameters")
+qol_cancer$ID <- as.numeric(qol_cancer$ID)
+qol_cancer$grp <- as.factor(ifelse(qol_cancer$ID < 100, "Group 1", "Group 2"))
+model <- lm(QoL ~ time * education * grp, data = qol_cancer)
+
+# "time" only has integer values and few values, so it's treated like a factor
+estimate_contrasts(model, "time", by = "education")
+
+# Setting `integer_as_continuous = TRUE` treats "time" as a continuous
+# variable. This allows us to compare its average slope rather than making
+# discrete pairwise comparisons at each time point.
+estimate_contrasts(
+  model,
+  contrast = "time",
+  by = "education",
+  integer_as_continuous = TRUE
+)
+
+# pairwise comparisons for multiple groups
+estimate_contrasts(
+  model,
+  "time",
+  by = c("education", "grp"),
+  integer_as_continuous = TRUE
+)
+
+# if we want pairwise comparisons only for one factor, but group by another,
+# we need the formula specification and define the grouping variable after
+# the vertical bar
+estimate_contrasts(
+  model,
+  "time",
+  by = c("education", "grp"),
+  comparison = ~pairwise | grp,
+  integer_as_continuous = TRUE
+)
+
+# custom factor contrasts - contrasts the average effects of two levels
+# against the remaining third level
+# ---------------------------------------------------------------------
+
+data(puppy_love, package = "modelbased")
+cond_tx <- cbind("no treatment" = c(1, 0, 0), "treatment" = c(0, 0.5, 0.5))
+model <- lm(happiness ~ puppy_love * dose, data = puppy_love)
+estimate_slopes(model, "puppy_love", by = "dose", comparison = cond_tx)
+
+# Note: for the emmeans-backend, we need to use `estimate_contrasts()` for
+# the above example:
+cond_tx <- list(`no treatment` = c(1, 0, 0), treatment = c(0, 0.5, 0.5))
+estimate_contrasts(
+  model,
+  contrast = "puppy_love",
+  by = "dose",
+  comparison = cond_tx,
+  backend = "emmeans"
+)
+
+# Other models (mixed, Bayesian, ...) --------
+# --------------------------------------------
 data <- iris
 data$Petal.Length_factor <- ifelse(data$Petal.Length < 4.2, "A", "B")
 
@@ -214,11 +778,6 @@ data <- mtcars
 data$cyl <- as.factor(data$cyl)
 data$am <- as.factor(data$am)
 
-model <- rstanarm::stan_glm(mpg ~ cyl * am, data = data, refresh = 0)
-estimate_contrasts(model)
-# fix `am` at value 1
-estimate_contrasts(model, by = c("cyl", "am='1'"))
-
 model <- rstanarm::stan_glm(mpg ~ cyl * wt, data = data, refresh = 0)
 estimate_contrasts(model)
 estimate_contrasts(model, by = "wt", length = 4)
@@ -228,7 +787,101 @@ model <- rstanarm::stan_glm(
   data = iris,
   refresh = 0
 )
-estimate_contrasts(model, by = "Petal.Length", test = "bf")
+estimate_contrasts(model, by = "Petal.Length = [sd]", test = "bf")
+
+# Omnibus and Joint Tests ------------------------------------
+#
+# ------------------------------------------------------------
+data(coffee_data, package = "modelbased")
+m <- lm(alertness ~ time * coffee, data = coffee_data)
+# joint test for simple effects of "time" for levels of "coffee".
+estimate_contrasts(m, contrast = "time", by = "coffee", comparison = "joint")
+# global omnibus test to test for differences between "time" levels
+estimate_contrasts(m, contrast = "time", comparison = "omnibus")
+# test against a different null-hypothesis
+estimate_contrasts(m, contrast = "time", comparison = "omnibus", null = 15)
+
+# Context effects --------------------------------------------
+# This is the difference of within- and between-effects, which
+# typically are two average slopes that are compared. It is
+# possible to calculate the context effect at different levels
+# of another variable.
+# ------------------------------------------------------------
+data("qol_cancer", package = "parameters")
+qol_cancer <- datawizard::demean(qol_cancer, select = "phq4", by = "ID")
+model <- lme4::lmer(
+  QoL ~ time * (phq4_within + phq4_between) + (1 + time | ID),
+  data = qol_cancer
+)
+
+# context effect (difference between within- and between-effect)
+# at each time point - we calculate the contrast of two average slopes
+# at different levels of "time"
+estimate_contrasts(model, c("phq4_within", "phq4_between"), by = "time")
+
+# is the trend of the context effect across time points statistically
+# significant? In this case, we just want the contrasts of the overall
+# average slopes (not stratfied nor contrasted by time).
+estimate_contrasts(model, c("phq4_within", "phq4_between"))
+
+# now we ask whether contexts effects are different for different educational
+# levels. We now need to model a 3-way interaction between time, education
+# and the centered phq4 variables.
+model <- lme4::lmer(
+  QoL ~ time * education * (phq4_within + phq4_between) + (1 + time | ID),
+  data = qol_cancer
+)
+
+# how do time trends of context effects differ between education levels?
+estimate_contrasts(model, c("phq4_within", "phq4_between"), by = "education")
+
+# are differences in time trends of context effects statistically significant
+# between education levels?
+estimate_contrasts(model, c("phq4_within", "phq4_between", "education"))
+
+# Post-processing of multiple comparisons ---------------------
+# Caution! Don't expect this example to be meaningful! # It is
+# just to demonstrate the usage of the `post_process` argument.
+# -------------------------------------------------------------
+data("qol_cancer", package = "parameters")
+model <- lme4::lmer(QoL ~ time * education + (1 + time | ID), data = qol_cancer)
+
+# contrasts (pairwise comparisons - the default) by timepoints
+estimate_contrasts(model, "education=c('low', 'mid')", by = "time")
+
+# contrasts (pairwise comparisons, the default for `comparison`) by timepoints
+# additionally, we compare the differences of these contrasts across timepoints
+# against the reference time point (contrasts at times 2 and 3 against
+# contrasts at time 1)
+estimate_contrasts(model,
+  contrast = "education=c('low', 'mid')",
+  by = "time",
+  post_process = ~reference
+)
+
+# multiple post-processing steps - same as before, but calculates
+# additional poly-contrasts applied to the reference contrasts (that
+# were applied to the default pairwise comparisons of educational levels,
+# grouped `by time`)
+estimate_contrasts(model,
+  contrast = "education=c('low', 'mid')",
+  by = "time",
+  post_process = list(~reference, ~poly)
+)
 }
 \dontshow{\}) # examplesIf}
+}
+\references{
+\itemize{
+\item Mize, T., & Han, B. (2025). Inequality and Total Effect Summary Measures for
+Nominal and Ordinal Variables. Sociological Science, 12, 115–157.
+\doi{10.15195/v12.a7}
+\item Montiel Olea, J. L., and Plagborg-Møller, M. (2019). Simultaneous
+confidence bands: Theory, implementation, and an application to SVARs.
+Journal of Applied Econometrics, 34(1), 1–17. \doi{10.1002/jae.2656}
+}
+}
+\seealso{
+There is a \code{plot()} method, which is documented here:
+\code{\link[see:plot.see_estimate_contrasts]{see::plot.see_estimate_contrasts()}}
 }

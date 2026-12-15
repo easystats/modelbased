@@ -9,8 +9,11 @@ estimate_means(
   by = "auto",
   predict = NULL,
   ci = 0.95,
-  backend = getOption("modelbased_backend", "emmeans"),
+  estimate = NULL,
   transform = NULL,
+  iterations = NULL,
+  keep_iterations = FALSE,
+  backend = NULL,
   verbose = TRUE,
   ...
 )
@@ -18,120 +21,486 @@ estimate_means(
 \arguments{
 \item{model}{A statistical model.}
 
-\item{by}{The predictor variable(s) at which to evaluate the desired effect
-/ mean / contrasts. Other predictors of the model that are not included
-here will be collapsed and "averaged" over (the effect will be estimated
-across them).}
+\item{by}{The (focal) predictor variable(s) at which to evaluate the desired
+effect / mean / contrasts. Other predictors of the model that are not
+included here will be collapsed and "averaged" over (the effect will be
+estimated across them). \code{by} can be a character (vector) naming the focal
+predictors, optionally including representative values or levels at which
+focal predictors are evaluated (e.g., \code{by = "x = c(1, 2)"}). When \code{estimate}
+is \emph{not} \code{"average"}, the \code{by} argument is used to create a "reference grid"
+or "data grid" with representative values for the focal predictors. In this
+case, \code{by} can also be list of named elements. See details in
+\code{\link[insight:get_datagrid]{insight::get_datagrid()}} to learn more about how to create data grids for
+predictors of interest. For \code{estimate_means()}, \code{by} defaults to \code{"auto"},
+which automatically selects the first focal predictor found in the model. If
+\code{by = NULL}, the grand mean of the response is predicted. For frequentist
+ordinal models (for example from \code{MASS::polr()}, \code{ordinal::clm()} or
+\code{ordinal::clmm()}), \code{by} can also name the response with values, for example
+\code{by = c("x", "y = c('low', 'high')")}, or as an element of a list or a
+column of a data frame, for example \code{by = list(x = c(1, 2), y = "low")}.
+\code{estimate_means()}, \code{estimate_contrasts()} and \code{estimate_slopes()} then keep
+only the rows of these response categories. This filter works with
+\code{backend = "emmeans"} and \code{predict = "prob"} (the default).}
 
 \item{predict}{Is passed to the \code{type} argument in \code{emmeans::emmeans()} (when
 \code{backend = "emmeans"}) or in \code{marginaleffects::avg_predictions()} (when
-\code{backend = "marginaleffects"}). For emmeans, see also
-\href{https://CRAN.R-project.org/package=emmeans/vignettes/transformations.html}{this vignette}.
-Valid options for `predict`` are:
+\code{backend = "marginaleffects"}). Valid options for \code{predict} are:
 \itemize{
+\item \code{backend = "marginaleffects"}: \code{predict} can be \code{"response"}, \code{"link"},
+\code{"inverse_link"} or any valid \code{type} option supported by model's class
+\code{predict()} method (e.g., for zero-inflation models from package
+\strong{glmmTMB}, you can choose \code{predict = "zprob"} or \code{predict = "conditional"}
+etc., see \link[glmmTMB:predict.glmmTMB]{glmmTMB::predict.glmmTMB}). By default, when \code{predict = NULL},
+the most appropriate transformation is selected, which usually returns
+predictions or contrasts on the response-scale. The \code{"inverse_link"} is a
+special option, comparable to \emph{marginaleffects}' \code{invlink(link)} option. It
+will calculate predictions on the link scale and then back-transform to the
+response scale.
 \item \code{backend = "emmeans"}: \code{predict} can be \code{"response"}, \code{"link"}, \code{"mu"},
 \code{"unlink"}, or \code{"log"}. If \code{predict = NULL} (default), the most appropriate
-transformation is selected (which usually is \code{"response"}).
-\item \code{backend = "marginaleffects"}: \code{predict} can be \code{"response"}, \code{"link"} or
-any valid \code{type} option supported by model's class \code{predict()} method (e.g.,
-for zero-inflation models from package \strong{glmmTMB}, you can choose
-\code{predict = "zprob"} or \code{predict = "conditional"} etc., see
-\link[glmmTMB:predict.glmmTMB]{glmmTMB::predict.glmmTMB}). By default, when \code{predict = NULL}, the most
-appropriate transformation is selected, which usually returns predictions
-or contrasts on the response-scale.
+transformation is selected (which usually is \code{"response"}). See also
+\href{https://CRAN.R-project.org/package=emmeans/vignettes/transformations.html}{this vignette}.
+For ordinal models (e.g. from \code{MASS::polr()} or \code{ordinal::clm()}),
+\code{estimate_means()}, \code{estimate_contrasts()} and \code{estimate_slopes()} also
+accept the ordinal modes of \emph{emmeans}: \code{"prob"}, \code{"cum.prob"},
+\code{"exc.prob"}, \code{"linear.predictor"}, \code{"latent"} and \code{"mean.class"} (see
+\code{vignette("models", package = "emmeans")}). For these models, the default
+is \code{"prob"}, which returns one probability per response category (column
+\code{Response}). The modes \code{"cum.prob"}, \code{"exc.prob"} and \code{"linear.predictor"}
+return one value per threshold (column \code{Threshold}). For modes with
+response categories or thresholds, contrasts compare the focal levels
+within each one, unless \code{contrast} names the response. For
+\code{estimate_slopes()}, the slopes for \code{"prob"} and \code{"mean.class"} are
+computed from the slopes of the cumulative probabilities.
 }
 
-\code{"link"} will leave the values on scale of the linear predictors.
-\code{"response"} (or \code{NULL}) will transform them on scale of the response
-variable. Thus for a logistic model, \code{"link"} will give estimations expressed
-in log-odds (probabilities on logit scale) and \code{"response"} in terms of
-probabilities. To predict distributional parameters (called "dpar" in other
-packages), for instance when using complex formulae in \code{brms} models, the
-\code{predict} argument can take the value of the parameter you want to estimate,
-for instance \code{"sigma"}, \code{"kappa"}, etc.}
+See also section \emph{Predictions on different scales}.}
 
-\item{ci}{Confidence Interval (CI) level. Default to \code{0.95} (\verb{95\%}).}
+\item{ci}{Confidence Interval (CI) level. Must be numeric between 0 and 1.
+Defaults to \code{0.95}. Use \code{NULL} to suppress calculation of standard errors and
+confidence intervals.}
 
-\item{backend}{Whether to use \code{"emmeans"} or \code{"marginaleffects"} as a backend.
-Results are usually very similar. The major difference will be found for mixed
-models, where \code{backend = "marginaleffects"} will also average across random
-effects levels, producing "marginal predictions" (instead of "conditional
-predictions", see Heiss 2022).
+\item{estimate}{The \code{estimate} argument determines how predictions are
+averaged ("marginalized") over variables not specified in \code{by} or \code{contrast}
+(non-focal predictors). It controls whether predictions represent a
+"specific" or "typical" individual (\emph{conditional}, \emph{individual-level}
+predictions), or an "average" individual from the sample, or an
+"counterfactual" individual from a broader population (\emph{marginal},
+\emph{population-level} predictions).
+
+\strong{Conditional Predictions based on artificially constructed reference grids}
+\itemize{
+\item \code{"specific"}: The estimated means represent a rather "theoretical" view of
+the data. A prediction is made for a specific individual from the sample
+(i.e., a very specific combination of predictor values). This answers the
+question about the expected average value of the target variable for a
+\emph{specific} observation.
+\item \code{"typical"} (Default): Calculates predictions for a balanced data grid
+representing all combinations of focal predictor levels (specified in \code{by}).
+For non-focal numeric predictors, it uses the mean; for non-focal
+categorical predictors, it marginalizes (averages) over the levels. This
+represents a "typical" observation based on the data grid and is useful for
+comparing groups. It answers: "What would the average outcome be for a
+'typical' observation?". This is the default approach when estimating
+marginal means using the \emph{emmeans} package.
+}
+
+\strong{Marginal predictions based on actual empirical observations}
+\itemize{
+\item \code{"average"}: Calculates predictions for each observation in the sample and
+then averages these predictions within each group defined by the focal
+predictors. This reflects the sample's actual distribution of non-focal
+predictors, not a balanced grid. It answers: "What is the predicted value
+for an average observation in my data?"
+\item \code{"population"}: "Clones" each observation, creating copies with all
+possible combinations of focal predictor levels. It then averages the
+predictions across these "counterfactual" observations (non-observed
+permutations) within each group. This extrapolates to a hypothetical
+broader population, considering "what if" scenarios. It answers: "What is
+the predicted response for the 'average' observation in a broader possible
+target population?" This approach mimics a "pseudo-randomization" and hence
+can be more apt to generalize, which should be used for \strong{G-computation}
+(causal inference, see \emph{Chatton and Rohrer 2024}). \code{"counterfactual"} is an
+alias for \code{"population"}.
+}
+
+You can set a default option for the \code{estimate} argument via \code{options()},
+e.g. \code{options(modelbased_estimate = "average")}.
+
+\strong{Note following limitations:}
+\itemize{
+\item Especially for continuous predictors, \code{estimate = "average"} may produce
+erratic-looking outputs, because it calculates the average based only on
+the data points that actually exist. This is in particular important for
+two or more focal predictors, because it doesn't generate a \emph{complete} grid
+of all theoretical combinations of predictor values. Consequently, the
+output may not include all the values. To resolve this, you may provide a
+defined data grid via the \code{data} argument containing the values of
+interest.
+\item For the same reason, \emph{conditional} predictions or \code{estimate = "population"}
+typically yield smoother curves in \strong{visualizations} for continuous focal
+predictors, whereas \emph{marginal} predictions with \code{estimate = "average"} may
+introduce noisy visual artifacts.
+\item Filtering the output at values of continuous predictors, e.g.
+\code{by = "x=1:5"}, in combination with \code{estimate = "average"} may result in
+returning an empty data frame because the requested values may not overlap
+with existing data. In such cases, you can use \code{estimate = "typical"} or
+use the \code{newdata} argument to provide a data grid of predictor values at
+which to evaluate predictions.
+\item \code{estimate = "population"} is not available for \code{estimate_slopes()}.
+}}
+
+\item{transform}{A function applied to predictions and confidence intervals
+to (back-) transform results, which can be useful in case the regression
+model has a transformed response variable (e.g., \code{lm(log(y) ~ x)}). For
+Bayesian models, this function is applied to individual draws from the
+posterior distribution, before computing summaries. Can also be \code{TRUE}, in
+which case \code{insight::get_transformation()} is called to determine the
+appropriate transformation-function. Note that no standard errors are returned
+when transformations are applied.}
+
+\item{iterations}{This argument has three distinct effects, depending on the
+context:
+\itemize{
+\item When \code{effectsize = "boot"}, it defines the number of bootstrap resamples
+used to calculate the effect size (via \code{\link[bootES:bootES]{bootES::bootES()}}), defaulting
+to \code{200}.
+\item For Bayesian models in \code{estimate_means()}, \code{estimate_slopes()}, or
+\code{estimate_contrasts()} (with \code{backend = "marginaleffects"}), it is passed
+to the \code{ndraws} argument of the underlying \code{marginaleffects} functions and
+defines the number of posterior draws to sample.
+\item For non-Bayesian models, setting \code{iterations} to a non-\code{NULL} value
+triggers an additional call to \code{marginaleffects::inferences()} (with
+\code{R = iterations}) to compute standard errors and confidence intervals based
+on bootstrapping or simulations. In this case, you can also specify the
+\code{method} argument, which can be one of \code{"boot"} (default), \code{"fwb"},
+\code{"rsample"}, or \code{"simulation"}. Optionally, you can also pass \code{ci_method}
+(via \code{...}) to specify the type of interval to construct, depending on
+\code{method}:
+\itemize{
+\item \code{method = "boot"}: \code{"quantile"}, \code{"norm"}, \code{"basic"}, or
+\code{"bca"}
+\item \code{method = "fwb"}: \code{"quantile"}, \code{"norm"}, \code{"wald"}, \code{"basic"},
+\code{"bc"}, or \code{"bca"}
+\item \code{method = "rsample"}: \code{"quantile"} or \code{"bca"}
+\item \code{method = "simulation"}: \code{"quantile"} or \code{"wald"}
+}
+}
+
+Defaults to \code{NULL} (for Bayesian models, all posterior draws are used; for
+non-Bayesian models, no bootstrapping is performed). Note that \code{ndraws}
+currently only has an effect for Bayesian models fit with \strong{brms} or
+\strong{MCMCglmm}. For non-Bayesian models, if argument \code{centrality} is specified,
+bootstrapped samples will be treated as posterior draws, which returns the
+same statistics as for Bayesian models (by default, \code{pd} and \code{ROPE}).}
+
+\item{keep_iterations}{If \code{TRUE}, will keep all iterations (draws) of
+bootstrapped or Bayesian models. They will be added as additional columns
+named \code{iter_1}, \code{iter_2}, and so on. If \code{keep_iterations} is a positive
+number, only as many columns as indicated in \code{keep_iterations} will be added
+to the output. You can reshape them to a long format by running
+\code{\link[bayestestR:reshape_iterations]{bayestestR::reshape_iterations()}}.}
+
+\item{backend}{Whether to use \code{"marginaleffects"} (default) or \code{"emmeans"} as
+a backend. Results are usually very similar. The major difference will be
+found for mixed models, where \code{backend = "marginaleffects"} will also average
+across random effects levels, producing "marginal predictions" (instead of
+"conditional predictions", see Heiss 2022).
+
+Another difference is that \code{backend = "marginaleffects"} will be slower than
+\code{backend = "emmeans"}. For most models, this difference is negligible. However,
+in particular complex models or large data sets fitted with \emph{glmmTMB} can be
+significantly slower.
 
 You can set a default backend via \code{options()}, e.g. use
 \code{options(modelbased_backend = "emmeans")} to use the \strong{emmeans} package or
-\code{options(modelbased_backend = "marginaleffects")} to set \strong{marginaleffects}
-as default backend.}
-
-\item{transform}{Deprecated, please use \code{predict} instead.}
+\code{options(modelbased_backend = "marginaleffects")} to set \strong{marginaleffects} as
+default backend.}
 
 \item{verbose}{Use \code{FALSE} to silence messages and warnings.}
 
-\item{...}{Other arguments passed for instance to \code{\link[insight:get_datagrid]{insight::get_datagrid()}}.}
+\item{...}{Other arguments passed, for instance, to \code{\link[insight:get_datagrid]{insight::get_datagrid()}},
+to functions from the \strong{emmeans} or \strong{marginaleffects} package, or to process
+Bayesian models via \code{\link[bayestestR:describe_posterior]{bayestestR::describe_posterior()}}. Examples:
+\itemize{
+\item \code{insight::get_datagrid()}: Arguments such as \code{length}, \code{digits} or \code{range}
+can be used to control the (number of) representative values. For integer
+variables, \code{protect_integers} modulates whether these should also be
+treated as numerics, i.e. values can have fractions or not.
+\item \strong{marginaleffects}: Internally used functions are \code{avg_predictions()} for
+means and contrasts, and \code{avg_slope()} for slopes. Therefore, arguments for
+instance like \code{vcov}, \code{equivalence}, \code{df}, \code{slope}, \code{hypothesis} or even
+\code{newdata} can be passed to those functions (note that \code{data} is supported
+as an alias for \code{newdata} for consistency across the \emph{easystats}
+ecosystem). A \code{weights} argument is passed to the \code{wts} argument in
+\code{avg_predictions()} or \code{avg_slopes()}, however, weights can only be applied
+when \code{estimate} is \code{"average"} or \code{"population"} (i.e. for those
+marginalization options that do not use data grids). Other arguments, such
+as \code{re.form} or \code{allow.new.levels}, may be passed to \code{predict()} (which is
+internally used by \emph{marginaleffects}) if supported by that model class.
+\item \strong{emmeans}: Internally used functions are \code{emmeans()} and \code{emtrends()}.
+Additional arguments can be passed to these functions.
+\item Bayesian models: For Bayesian models, parameters are cleaned using
+\code{bayestestR::describe_posterior()}, thus, arguments like, for example,
+\code{centrality}, \code{rope_range}, or \code{test} are passed to that function.
+\item Especially for \code{estimate_contrasts()} with integer focal predictors, for
+which contrasts should be calculated, use argument \code{integer_as_continuous}
+to set the maximum number of unique values in an integer predictor to treat
+that predictor as "discrete integer" or as numeric. For the first case,
+contrasts are calculated between values of the predictor, for the latter,
+contrasts of slopes are calculated. If the integer has more than
+\code{integer_as_continuous} unique values, it is treated as numeric. Defaults
+to \code{5}. Set to \code{TRUE} to always treat integer predictors as continuous.
+\item For count regression models that use an offset term, use \verb{offset = <value>}
+to fix the offset at a specific value. Or use \code{estimate = "average"} or
+\code{estimate = "population"} without specifying the \code{offset}, to average
+predictions over the distribution of the offset (if appropriate).
+}}
 }
 \value{
 A data frame of estimated marginal means.
 }
 \description{
-Estimate average value of response variable at each factor level. For
-plotting, check the examples in \code{\link[=visualisation_recipe]{visualisation_recipe()}}. See also
-other related functions such as \code{\link[=estimate_contrasts]{estimate_contrasts()}} and
-\code{\link[=estimate_slopes]{estimate_slopes()}}.
+Estimate average values of the response variable at each factor level or at
+representative values, respectively at values defined in a "data grid" or
+"reference grid". For plotting, check the examples in
+\code{\link[=visualisation_recipe.estimate_predicted]{visualisation_recipe.estimate_predicted()}}. See also other related
+functions such as \code{\link[=estimate_contrasts]{estimate_contrasts()}} and \code{\link[=estimate_slopes]{estimate_slopes()}}.
+
+Proper interpretation of the output requires understanding the assumptions
+behind your model predictions and which target quantity they refer to. We
+therefore strongly recommend thoroughly reading:
+\itemize{
+\item the documentation for the \code{estimate} argument,
+\item the vignette on \href{https://easystats.github.io/modelbased/articles/technical_marginalization.html}{marginalization methods}, and
+\item the specific considerations for \href{https://easystats.github.io/modelbased/articles/mixed_models.html}{mixed models}.
+}
 }
 \details{
-The \code{\link[=estimate_slopes]{estimate_slopes()}}, \code{\link[=estimate_means]{estimate_means()}} and \code{\link[=estimate_contrasts]{estimate_contrasts()}}
-functions are forming a group, as they are all based on \emph{marginal}
-estimations (estimations based on a model). All three are built on the
-\strong{emmeans} or \strong{marginaleffects} package (depending on the \code{backend}
-argument), so reading its documentation (for instance \code{\link[emmeans:emmeans]{emmeans::emmeans()}},
-\code{\link[emmeans:emtrends]{emmeans::emtrends()}} or this \href{https://marginaleffects.com/}{website}) is
-recommended to understand the idea behind these types of procedures.
-\itemize{
-\item Model-based \strong{predictions} is the basis for all that follows. Indeed,
-the first thing to understand is how models can be used to make predictions
-(see \code{\link[=estimate_link]{estimate_link()}}). This corresponds to the predicted response (or
-"outcome variable") given specific predictor values of the predictors (i.e.,
-given a specific data configuration). This is why the concept of \code{\link[insight:get_datagrid]{reference grid()}} is so important for direct predictions.
-\item \strong{Marginal "means"}, obtained via \code{\link[=estimate_means]{estimate_means()}}, are an extension
-of such predictions, allowing to "average" (collapse) some of the predictors,
-to obtain the average response value at a specific predictors configuration.
-This is typically used when some of the predictors of interest are factors.
-Indeed, the parameters of the model will usually give you the intercept value
-and then the "effect" of each factor level (how different it is from the
-intercept). Marginal means can be used to directly give you the mean value of
-the response variable at all the levels of a factor. Moreover, it can also be
-used to control, or average over predictors, which is useful in the case of
-multiple predictors with or without interactions.
-\item \strong{Marginal contrasts}, obtained via \code{\link[=estimate_contrasts]{estimate_contrasts()}}, are
-themselves at extension of marginal means, in that they allow to investigate
-the difference (i.e., the contrast) between the marginal means. This is,
-again, often used to get all pairwise differences between all levels of a
-factor. It works also for continuous predictors, for instance one could also
-be interested in whether the difference at two extremes of a continuous
-predictor is significant.
-\item Finally, \strong{marginal effects}, obtained via \code{\link[=estimate_slopes]{estimate_slopes()}}, are
-different in that their focus is not values on the response variable, but the
-model's parameters. The idea is to assess the effect of a predictor at a
-specific configuration of the other predictors. This is relevant in the case
-of interactions or non-linear relationships, when the effect of a predictor
-variable changes depending on the other predictors. Moreover, these effects
-can also be "averaged" over other predictors, to get for instance the
-"general trend" of a predictor over different factor levels.
+Together with \code{\link[=estimate_contrasts]{estimate_contrasts()}} and \code{\link[=estimate_slopes]{estimate_slopes()}},
+\code{estimate_means()} forms the core post-estimation toolkit of \strong{modelbased},
+allowing you to query fitted models for substantive quantities rather than
+interpreting raw regression coefficients directly. Built on top of the
+\strong{marginaleffects} and \strong{emmeans} packages (selected via \code{backend}), these
+functions can compute either \emph{conditional} predictions (evaluated at fixed
+reference-grid values) or \emph{marginal} predictions (averaged across empirical
+sample or population distributions), depending on the \code{estimate} argument.
+
+For a conceptual introduction to this workflow, see the vignette on the
+\href{https://easystats.github.io/modelbased/articles/post_estimation_framework.html}{post-estimation framework}
+and the technical guide on
+\href{https://easystats.github.io/modelbased/articles/technical_marginalization.html}{marginalization methods}.
+}
+\section{Uncertainty estimation (standard errors and confidence intervals)}{
+
+
+For non-Bayesian models, standard errors and confidence intervals are
+computed analytically using the \strong{delta method} by default (which can be
+combined with robust or clustered variance-covariance matrices via the
+\code{vcov} argument). When \code{backend = "marginaleffects"} (the default), you can
+alternatively obtain uncertainty intervals via \code{marginaleffects::inferences()}
+by specifying both \code{iterations} (number of resamples or draws) and \code{method}.
+Supported strategies include \strong{bootstrap} resampling (\code{"boot"}, \code{"fwb"},
+\code{"rsample"}) and \strong{simulation-based inference} (\code{"simulation"}), where the
+type of confidence interval to construct can be specified via \code{ci_method}.
+See the \code{iterations} argument description, \code{\link[marginaleffects:inferences]{marginaleffects::inferences()}},
+or the \href{https://marginaleffects.com/chapters/uncertainty.html}{marginaleffects book}
+(\emph{Arel-Bundock 2026}) for details.
+
+By default, bootstrap or simulation draws only affect uncertainty estimates,
+while point estimates remain unchanged as returned by
+\code{marginaleffects::inferences()}. However, if \code{centrality} is specified, the
+draws are treated as posterior draws and the output is summarized using
+\code{\link[bayestestR:describe_posterior]{bayestestR::describe_posterior()}}. In this case, additional indices such
+as the probability of direction (\code{"pd"}) or MAP-based \emph{p}-values (\code{"p_map"})
+can also be requested via the \code{test} argument (see
+\code{\link[bayestestR:describe_posterior]{bayestestR::describe_posterior()}} for details).
 }
 
-\strong{Example:} Let's imagine the following model \code{lm(y ~ condition * x)} where
-\code{condition} is a factor with 3 levels A, B and C and \code{x} a continuous
-variable (like age for example). One idea is to see how this model performs,
-and compare the actual response y to the one predicted by the model (using
-\code{\link[=estimate_expectation]{estimate_expectation()}}). Another idea is evaluate the average mean at each of
-the condition's levels (using \code{\link[=estimate_means]{estimate_means()}}), which can be useful to
-visualize them. Another possibility is to evaluate the difference between
-these levels (using \code{\link[=estimate_contrasts]{estimate_contrasts()}}). Finally, one could also estimate
-the effect of x averaged over all conditions, or instead within each
-condition (\code{using [estimate_slopes]}).
+\section{Predictions and contrasts at meaningful values (data grids)}{
+
+
+To define representative values for focal predictors (specified in \code{by},
+\code{contrast}, and \code{slope}), you can use several methods. These values are
+internally generated by \code{insight::get_datagrid()}, so consult its
+documentation for more details.
+\itemize{
+\item You can directly specify values as strings or lists for \code{by}, \code{contrast},
+and \code{slope}.
+\itemize{
+\item For numeric focal predictors, use examples like \code{by = "gear = c(4, 8)"},
+\code{by = list(gear = c(4, 8))}, \code{by = "gear = 5:10"} or \code{by = list(gear = 5:10)}
+\item For factor or character predictors, use \code{by = "Species = c('setosa', 'virginica')"}
+or \code{by = list(Species = c('setosa', 'virginica'))}
 }
+\item You can use "shortcuts" within square brackets, such as \code{by = "Sepal.Width = [sd]"}
+or \code{by = "Sepal.Width = [fivenum]"}
+\item For numeric focal predictors, if no representative values are specified
+(i.e., \code{by = "gear"} and \emph{not} \code{by = "gear = c(4, 8)"}), \code{length} and
+\code{range} control the number and type of representative values for the focal
+predictors:
+\itemize{
+\item \code{length} determines how many equally spaced values are generated.
+\item \code{range} specifies the type of values, like \code{"range"} or \code{"sd"}.
+\item \code{length} and \code{range} apply to all numeric focal predictors.
+\item If you have multiple numeric predictors, \code{length} and \code{range} can accept
+multiple elements, one for each predictor (see 'Examples').
+}
+\item For integer variables, only values that appear in the data will be included
+in the data grid, independent from the \code{length} argument. This behaviour
+can be changed by setting \code{protect_integers = FALSE}, which will then treat
+integer variables as numerics (and possibly produce fractions).
+}
+
+See also \href{https://easystats.github.io/modelbased/articles/visualisation_matrix.html}{this vignette}
+for some examples, and \code{\link[insight:get_datagrid]{insight::get_datagrid()}} to learn more about how to
+create data grids for predictors of interest.
+}
+
+\section{Predictions on different scales}{
+
+
+The \code{predict} argument allows to generate predictions on different scales of
+the response variable. The \code{"link"} option does not apply to all models, and
+usually not to Gaussian models. \code{"link"} will leave the values on scale of
+the linear predictors. \code{"response"} (or \code{NULL}) will transform them on scale
+of the response variable. Thus for a logistic model, \code{"link"} will give
+estimations expressed in log-odds (probabilities on logit scale) and
+\code{"response"} in terms of probabilities.
+
+In \code{estimate_means()}, for linear models of class \code{lm}, \code{predict = "prediction"} returns prediction
+intervals for a new observation at the focal values. The standard error is
+then \code{sqrt(SE^2 + sigma^2)}. This is only available with
+\code{estimate = "typical"} or \code{"specific"}, and an error is thrown for all other
+models.
+
+To predict distributional parameters (called "dpar" in other packages), for
+instance when using complex formulae in \code{brms} models, the \code{predict} argument
+can take the value of the parameter you want to estimate, for instance
+\code{"sigma"}, \code{"kappa"}, etc.
+\subsection{Jensen's Inequality}{
+
+For non-Gaussian models with non-linear link functions, back-transforming
+aggregated predictions from the link scale does not equal aggregating
+predictions already transformed to the response scale - a phenomenon known as
+\emph{Jensen's inequality}. \code{"response"} and \code{"inverse_link"} both return
+predictions on the response scale; however, \code{"response"} first calculates
+predictions on the response scale for each observation and \emph{then} aggregates
+them by the groups or levels defined in \code{by}. By contrast, \code{"inverse_link"}
+first calculates predictions on the link scale for each observation,
+aggregates them by the groups or levels defined in \code{by}, and finally
+back-transforms the predictions to the response scale. Both approaches have
+advantages and disadvantages. \code{"response"} usually produces less biased
+predictions, but confidence intervals may fall outside reasonable bounds (for
+instance, becoming negative for count data). The \code{"inverse_link"} approach is
+more robust in terms of confidence intervals, though it may produce biased
+predictions. However, you can set \code{bias_correction = TRUE} to adjust for this
+bias (and optionally pass a sensible value to \code{residual_variance} to specify
+the assumed variance).
+
+In particular for mixed models, using \code{"response"} is recommended, because
+averaging across random effects groups is then more accurate.
+
+\code{bias_correction = TRUE} is passed via \code{...}. For mixed models, it switches
+to the link-scale approach, also if \code{predict = "response"}. It
+back-transforms the estimates and the confidence limits with
+\verb{linkinv(eta) + 0.5 * sigma^2 * linkinv''(eta)} instead of \code{linkinv(eta)},
+where \code{sigma^2} is a variance. For a log link, this is approximately
+\code{exp(eta + sigma^2 / 2)}. It changes the results only for non-identity links.
+The correction concerns the link function of the model. It does not apply to
+transformations of the response in the model formula, such as \code{log(y)}. Use
+the \code{transform} argument to back-transform such predictions.
+
+The correction applies to mixed models, where the back-transformed
+link-scale estimate differs from the population-averaged mean on the
+response scale because of random effects. For models without random effects
+(for instance a Poisson \code{glm()}), the back-transformed estimate is already
+the mean. So no correction is applied, \code{predict} is not changed, and a
+message says so. Only if you set \code{sigma} or \code{residual_variance} explicitly,
+the correction is applied to such models, which is not recommended.
+
+For mixed models, \code{sigma^2} defaults to the total variance of the random
+effects, including observation-level random effects (via
+\code{\link[insight:get_variance]{insight::get_variance()}}; for random slopes, the variance is averaged over
+the covariates). This follows the recommendation of the \strong{emmeans} package,
+which uses the combined SD of all random-effect and over-dispersion
+components to estimate population-averaged means (see
+\code{vignette("transformations", package = "emmeans")}, section "CBPP example").
+Use \code{sigma} or \code{residual_variance} to set another value.
+\code{bias_correction} is off by default, because this variance is not clearly
+defined for all mixed models.
+
+With \code{backend = "marginaleffects"}, the link-scale estimate averages across
+the random-effect levels, so it includes the mean of the predicted random
+effects. For \strong{lme4} models, set \code{re.form = NA} to apply the correction to
+the population-level prediction (random effects at zero). With the same
+variance, this reproduces the bias-adjusted estimates of \strong{emmeans}
+(\code{bias.adjust = TRUE}).
+}
+}
+
+\section{Finite mixture models}{
+
+
+For finite mixture models (currently, only the \code{\link[brms:mixture]{brms::mixture()}} family
+from package \emph{brms} is supported), use \code{predict = "link"} to return predicted
+values stratified by class membership. To predict the class membership, use
+\code{predict = "classification"}. See also
+\href{https://easystats.github.io/modelbased/articles/practical_growthmixture.html}{this vignette}.
+}
+
+\section{Equivalence tests (smallest effect size of interest)}{
+
+
+There are two ways of performing equivalence tests with \strong{modelbased}.
+\itemize{
+\item Using the \emph{marginaleffects} machinery
+
+The first is by specifying the \code{equivalence} argument. It takes a numeric
+vector of length two, defining the lower and upper bounds of the region of
+equivalence (ROPE). The output then includes an additional column
+\code{p_Equivalence}. A high p-value (non-significant result) means we reject the
+assumption of practical equivalence (and that a minimal important difference
+can be assumed, or that the estimate of the predicted value, slope or
+contrast is likely outside the ROPE).
+\item Using the \code{equivalence_test()} function
+
+The second option is to use the \code{\link[parameters:equivalence_test.lm]{parameters::equivalence_test.lm()}}
+function from the \strong{parameters} package on the output of
+\code{estimate_means()}, \code{estimate_slopes()} or \code{estimate_contrasts()}. This
+method is more flexible and implements different "rules" to calculate
+practical equivalence. Furthermore, the rule decisions of accepting,
+rejecting, or undecided regarding the null hypothesis of the equivalence
+test are also provided. Thus, resulting p-values may differ from those
+p-values returned when using the \code{equivalence} argument.
+}
+
+The output from \code{equivalence_test()} returns a column \code{SGPV}, the "second
+generation p-value", which is equivalent to the \code{p (Equivalence)} column when
+using the \code{equivalence} argument. It is basically representative of the ROPE coverage
+from the confidence interval of the estimate (i.e. the proportion of the
+confidence intervals that lies within the region of practical equivalence).
+}
+
+\section{Global Options to Customize Estimation of Marginal Means}{
+
+\itemize{
+\item \code{modelbased_backend}: \verb{options(modelbased_backend = <string>)} will set a
+default value for the \code{backend} argument and can be used to set the package
+used by default to calculate marginal means. Can be \code{"marginaleffects"} or
+\code{"emmeans"}.
+\item \code{modelbased_estimate}: \verb{options(modelbased_estimate = <string>)} will
+set a default value for the \code{estimate} argument.
+\item \code{modelbased_integer}: \verb{options(modelbased_integer = <value>)} will set the
+minimum number of unique values in an integer predictor to treat that
+predictor as a "discrete integer" or as continuous. If the integer has more
+than \code{modelbased_integer} unique values, it is treated as continuous. Set
+to \code{TRUE} to always treat integer predictors as continuous.
+}
+}
+
 \examples{
-\dontshow{if (all(insight::check_if_installed(c("emmeans", "see", "lme4"), quietly = TRUE))) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (all(insight::check_if_installed(c("marginaleffects", "see", "lme4"), quietly = TRUE))) withAutoprint(\{ # examplesIf}
 library(modelbased)
 
 # Frequentist models
@@ -139,20 +508,84 @@ library(modelbased)
 model <- lm(Petal.Length ~ Sepal.Width * Species, data = iris)
 
 estimate_means(model)
+
+# the `length` argument is passed to `insight::get_datagrid()` and modulates
+# the number of representative values to return for numeric predictors
 estimate_means(model, by = c("Species", "Sepal.Width"), length = 2)
-estimate_means(model, by = "Species=c('versicolor', 'setosa')")
-estimate_means(model, by = "Sepal.Width=c(2, 4)")
-estimate_means(model, by = c("Species", "Sepal.Width=0"))
+
+# an alternative way to setup your data grid is specify the values directly
+estimate_means(model, by = c("Species", "Sepal.Width = c(2, 4)"))
+
+# or use one of the many predefined "tokens" that help you creating a useful
+# data grid - to learn more about creating data grids, see help in
+# `?insight::get_datagrid`.
+estimate_means(model, by = c("Species", "Sepal.Width = [fivenum]"))
+
+\dontrun{
+# same for factors: filter by specific levels
+estimate_means(model, by = "Species = c('versicolor', 'setosa')")
+estimate_means(model, by = c("Species", "Sepal.Width = 0"))
+
+# estimate marginal average of response at values for numeric predictor
 estimate_means(model, by = "Sepal.Width", length = 5)
-estimate_means(model, by = "Sepal.Width=c(2, 4)")
+estimate_means(model, by = "Sepal.Width = c(2, 4)")
+
+# or provide the definition of the data grid as list
+estimate_means(
+  model,
+  by = list(Sepal.Width = c(2, 4), Species = c("versicolor", "setosa"))
+)
+
+# equivalence test: the null-hypothesis is that the estimate is outside
+# the equivalence bounds [-4.5, 4.5]
+estimate_means(model, by = "Species", equivalence = c(-4.5, 4.5))
+
+# bootstrapping confidence intervals, requires argument `iterations`
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50
+)
+
+# or use the faster simulation method
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50,
+  method = "simulation"
+)
+
+# request "Bayesian indices" with `centrality`
+estimate_means(
+  model,
+  by = "Species",
+  iterations = 50,
+  centrality = "median",
+  test = c("pd", "p_map")
+)
 
 # Methods that can be applied to it:
-means <- estimate_means(model, by = c("Species", "Sepal.Width=0"))
+means <- estimate_means(model, by = c("Species", "Sepal.Width = 0"))
 
 plot(means) # which runs visualisation_recipe()
 standardize(means)
 
-\donttest{
+# grids for numeric predictors, combine range and length
+model <- lm(Sepal.Length ~ Sepal.Width * Petal.Length, data = iris)
+
+# create a "grid": value range for first numeric predictor, mean +/-1 SD
+# for remaining numeric predictors.
+estimate_means(model, c("Sepal.Width", "Petal.Length"), range = "grid")
+
+# range from minimum to maximum spread over four values,
+# and mean +/- 1 SD (a total of three values)
+estimate_means(
+  model,
+  by = c("Sepal.Width", "Petal.Length"),
+  range = c("range", "sd"),
+  length = c(4, 3)
+)
+
 data <- iris
 data$Petal.Length_factor <- ifelse(data$Petal.Length < 4.2, "A", "B")
 
@@ -166,6 +599,23 @@ estimate_means(model, by = "Sepal.Width", length = 3)
 \dontshow{\}) # examplesIf}
 }
 \references{
+Arel-Bundock, Vincent. 2026. Model to Meaning: How to Interpret Statistical
+Models with R and Python. A Chapman & Hall Book. Boca Raton London New York:
+CRC Press, Taylor & Francis Group.
+
+Chatton, A. and Rohrer, J.M. 2024. The Causal Cookbook: Recipes for
+Propensity Scores, G-Computation, and Doubly Robust Standardization. Advances
+in Methods and Practices in Psychological Science. 2024;7(1).
+\doi{10.1177/25152459241236149}
+
+Dickerman, Barbra A., and Miguel A. Hernán. 2020. Counterfactual Prediction
+Is Not Only for Causal Inference. European Journal of Epidemiology 35 (7):
+615–17. \doi{10.1007/s10654-020-00659-8}
+
 Heiss, A. (2022). Marginal and conditional effects for GLMMs with
 {marginaleffects}. Andrew Heiss. \doi{10.59350/xwnfm-x1827}
+}
+\seealso{
+There is a \code{plot()} method, which is documented here:
+\code{\link[=visualisation_recipe.estimate_predicted]{visualisation_recipe.estimate_predicted()}}
 }

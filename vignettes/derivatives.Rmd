@@ -1,5 +1,5 @@
 ---
-title: "Interpret simple and complex models using the power of Effect Derivatives"
+title: "Interpret simple and complex models using the power of effect derivatives"
 output:
   rmarkdown::html_vignette:
     toc: true
@@ -7,7 +7,7 @@ output:
     fig_height: 6
 tags: [r, estimate, estimate response, predictions, non linear, polynomial]
 vignette: >
-  %\VignetteIndexEntry{Interpret simple and complex models using the power of Effect Derivatives}
+  %\VignetteIndexEntry{Interpret simple and complex models using the power of effect derivatives}
   \usepackage[utf8]{inputenc}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options:
@@ -27,10 +27,8 @@ knitr::opts_chunk$set(
 )
 options(digits = 2)
 
-if (!requireNamespace("ggplot2", quietly = TRUE) ||
-  !requireNamespace("see", quietly = TRUE) ||
-  !requireNamespace("rstanarm", quietly = TRUE) ||
-  !requireNamespace("emmeans", quietly = TRUE)) {
+pkgs <- c("easystats", "emmeans", "ggplot2", "marginaleffects", "MASS", "rstanarm", "see")
+if (!all(vapply(pkgs, requireNamespace, FUN.VALUE = logical(1L), quietly = TRUE))) {
   knitr::opts_chunk$set(eval = FALSE)
 }
 
@@ -38,25 +36,23 @@ set.seed(333)
 ```
 
 
-One floating assumption that can be encountered is that "complex models" should be used for "complex" stuff (data, designs, ...), and that simple models are enough for simple tasks. **Why shoot a fly with a bazooka?** In this vignette, we are going to show that, sometimes, the bazooka can be so versatile that it works just as easily on a fly as a flyswatter. In particular, we will investigate how the combination **GAM + Effect Derivative** can be used, even in simple contexts, to **make your data analysis easier**.
+One floating assumption that can be encountered is that "complex models" should be used for "complex" stuff (data, designs, ...), and that simple models are enough for simple tasks. **Why shoot a fly with a bazooka?** In this vignette, we are going to show that, sometimes, the bazooka can be so versatile that it works just as easily on a fly as a flyswatter. In particular, we will investigate how the combination **GAM + Effects Derivative** can be used, even in simple contexts, to **make your data analysis easier**.
 
-# The Traditional Approach
+## The Traditional Approach
 
 Let's say we are interested in the relationship between *y* and *x* in the following dataset:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of y against x for 1000 simulated observations. The points
+#|   form a cloud with a clear positive linear relationship (correlation
+#|   about 0.85).
 # Package to fit GAMs
 library(mgcv)
 
 # Tidyverse
 library(ggplot2)
-
-# Easystats
-library(datawizard)
-library(parameters)
-library(modelbased)
-library(report)
-library(see)
+library(easystats)
 
 set.seed(333)
 
@@ -67,7 +63,7 @@ ggplot(data, aes(x, y)) +
   geom_point()
 ```
 
-Upon visualizing the data, some people might say: "well, the most straightforward thing to do is to run a **correlation analysis**" (they might not be wrong, but for the sake of the demonstration, we will push things further here). Let's do that:
+Upon visualizing the data, some people might say: "well, the most straightforward thing to do is to run a **correlation analysis**" (they might not be wrong, but for the sake of the demonstration, we will push things further here). Let's start with that:
 
 ```{r eval=FALSE}
 rez <- cor.test(data$y, data$x)
@@ -86,9 +82,14 @@ The traditional approach to this is to fit a **linear model**, and assess its **
 Let's fit a linear regression model, visualize it, and describe its parameters.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted y across x from the linear model. A straight
+#|   rising line with a narrow confidence band, with a slope of about 12.75
+#|   per unit of x.
 model_lm <- lm(y ~ x, data = data)
 
-plot(modelbased::estimate_relation(model_lm))
+modelbased::estimate_relation(model_lm) |>
+  plot()
 
 parameters::parameters(model_lm)
 ```
@@ -97,7 +98,7 @@ The parameters table shows us that the **effect of x** is `12.75`. This means th
 
 Congrats, we've answered our question!
 
-# GAMs can be used for linear relationships too!
+## GAMs can be used for linear relationships too!
 
 > *A new player has entered the game.*
 
@@ -106,9 +107,14 @@ You might have heard of **General Additive Models**, aka **GAMs**, that extend g
 GAMs can be fitted using the `mgcv` package, and the only change is that we need to specify a **smooth** term (`s()`) for the variable for which we want to estimate the (non-necessarily linear) relationship.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted y across x from the GAM, drawn as a blue line
+#|   with a confidence band. The curve is nearly identical to the straight
+#|   line from the linear model.
 model_gam <- mgcv::gam(y ~ s(x), data = data)
 
-plot(modelbased::estimate_relation(model_gam), line = list(color = "blue"))
+modelbased::estimate_relation(model_gam) |>
+  plot(line = list(color = "blue"))
 
 parameters::parameters(model_gam)
 ```
@@ -117,17 +123,20 @@ Wow, the GAM-based modeled relationship is near-exactly the same as that of the 
 
 Okay, that's cool, but there's one *slight* issue. If you look at the parameters table, there is indeed one line for the "smooth term", but it has... **no coefficient!** Indeed, because GAMs don't model straight lines, it doesn't return the value of the slope. That's why some people consider GAMs complicated to discuss statistically, as their parameters are not easily interpretable.
 
-
 > Owww, so it is an issue considering our question about the effect of *x* on *y* 😕
 
 Or **is it?**
 
 
-# Effect Derivatives
+## Effect Derivatives
 
 Let us introduce another concept that is likely to get very popular in the near future within the world of regressions. **Derivatives**. You might remember from your math class in high school that derivatives are basically the *pattern of the slope of a pattern* <sub>(pattern-ception much)</sub>.
 
 ```{r echo=FALSE, fig.align='center', out.width="66%"}
+#| fig.alt: >-
+#|   Two stacked plots. The upper plot shows a non-linear curve of y against
+#|   x. The lower plot shows its first derivative, which peaks where the
+#|   curve is steepest and decreases to 0 afterwards.
 knitr::include_graphics("../man/figures/derivative.png")
 ```
 
@@ -143,6 +152,10 @@ We know that the slope is `12.75` (from our parameters analysis). Does it change
 To compute the derivative, we can use the `estimate_slopes()` function, and specify that we want to know: the trend of *x* **over the course of** ("at") itself.
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of the slope of x across values of x for the linear model,
+#|   with a confidence band and a dashed horizontal line at 0. The slope is
+#|   constant at 12.75.
 deriv <- modelbased::estimate_slopes(model_lm, trend = "x", by = "x")
 
 plot(deriv) + # add a dashed line at 0 to show absence of effect
@@ -159,9 +172,11 @@ By running `summary()` on the derivative, we obtain a summary by "segments" (pos
 
 Such as GAMs. Lets' to the same for our GAM model:
 
-<!-- TODO: currently fails with emmeans 1.8.0 //-->
-
-```{r, eval=FALSE}
+```{r}
+#| fig.alt: >-
+#|   Blue line plot of the slope of x across values of x for the GAM, with a
+#|   confidence band and a dashed line at 0. The slope is constant, matching
+#|   the linear model.
 deriv <- modelbased::estimate_slopes(model_gam, trend = "x", by = "x")
 
 plot(deriv, line = list(color = "blue")) +
@@ -175,13 +190,16 @@ Isn't that amazing, the results are *identical*. The moral of the story is that 
 Let's jump to another example!
 
 
-# GAM + Derivatives > LM: a polynomial regression example
+## GAM + Derivatives > LM: a polynomial regression example
 
 We mentioned that one of the GAMs "limitation" is that their parameters are not easily interpretable. We were assuming that for other classes of models, such as GLMs, it was the case.
 
 However, it is **very common to have difficult-to-interpret parameters in normal regression models too!** Let's take the case of a **polynomial regression**, that we could use to model the following data:
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of y2 against x for the simulated data. The points follow a
+#|   U shape, since y2 is the square of x plus random noise.
 data$y2 <- data$x^2 + rnorm(nrow(data), sd = 0.5)
 
 ggplot(data, aes(x, y2)) +
@@ -191,10 +209,14 @@ ggplot(data, aes(x, y2)) +
 Let us fit a polynomial regression:
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted y2 across x from the polynomial regression. The
+#|   curve is U shaped and has a confidence band.
 model_poly <- lm(y2 ~ poly(x, 2), data = data)
 
 # Length is increased to have a smoother line
-plot(modelbased::estimate_relation(model_poly, length = 30))
+modelbased::estimate_relation(model_poly, length = 30) |>
+  plot()
 
 parameters::parameters(model_poly)
 ```
@@ -205,7 +227,11 @@ Instead, we can rely on our *good ol'* derivatives to obtain the "linear slope" 
 
 
 ```{r}
-deriv <- modelbased::estimate_slopes(model_poly, trend = "x", by = "x")
+#| fig.alt: >-
+#|   Line plot of the slope of x across values of x for the polynomial model,
+#|   with a confidence band and a dashed line at 0. The slope rises linearly
+#|   from negative to positive, crossing 0 at x = 0.
+deriv <- modelbased::estimate_slopes(model_poly, trend = "x", by = "x", length = 100)
 
 plot(deriv) +
   geom_hline(yintercept = 0, linetype = "dashed")
@@ -220,9 +246,16 @@ Moral of the story? **Derivatives can be used to easily interpret and draw concl
 But, if you've been attentive up to this point, you might wonder: **why bother with polynomials at all when GAMs can do the trick?**
 
 
-<!-- TODO: currently fails with emmeans 1.8.0 //-->
 
-```{r, eval=FALSE}
+```{r}
+#| fig.alt:
+#|   - >-
+#|     Blue line plot of predicted y2 across x from the GAM, showing a U
+#|     shaped curve with a confidence band.
+#|   - >-
+#|     Blue line plot of the GAM slope of x across values of x with a dashed
+#|     line at 0. The slope goes from negative to positive and is flat around
+#|     x = 0.
 model_gam2 <- mgcv::gam(y2 ~ s(x), data = data)
 
 plot(modelbased::estimate_relation(model_gam2, length = 100), line = list(color = "blue"))
@@ -241,9 +274,16 @@ The conclusion is very similar, it shows a significant effect that goes from neg
 
 What about *3rd-degree-type* relationships? It works the same way:
 
-<!-- TODO: currently fails with emmeans 1.8.0 //-->
 
-```{r, eval=FALSE}
+```{r}
+#| fig.alt:
+#|   - >-
+#|     Blue line plot of predicted y3 across x from the GAM, showing an S
+#|     shaped cubic curve with a confidence band.
+#|   - >-
+#|     Blue line plot of the GAM slope of x across values of x with a dashed
+#|     line at 0. The slope is positive at both ends and near 0 around the
+#|     middle.
 data$y3 <- data$x^3 + rnorm(nrow(data), sd = 1)
 
 model_gam3 <- mgcv::gam(y3 ~ s(x), data = data)

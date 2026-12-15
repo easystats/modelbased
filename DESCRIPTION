@@ -1,12 +1,12 @@
 Type: Package
 Package: modelbased
 Title: Estimation of Model-Based Predictions, Contrasts and Means
-Version: 0.8.9.19
+Version: 0.19.0.17
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
              role = c("aut", "cre"),
-             email = "dom.makowski@gmail.com",
+             email = "officialeasystats@gmail.com",
              comment = c(ORCID = "0000-0001-5375-9967")),
       person(given = "Daniel",
              family = "Lüdecke",
@@ -22,66 +22,106 @@ Authors@R:
              family = "Patil",
              role = "aut",
              email = "patilindrajeet.science@gmail.com",
-             comment = c(ORCID = "0000-0003-1995-6531")))
-Maintainer: Dominique Makowski <dom.makowski@gmail.com>
+             comment = c(ORCID = "0000-0003-1995-6531")),
+      person(given = "Rémi",
+             family = "Thériault",
+             role = "aut",
+             email = "remi.theriault@mail.mcgill.ca",
+             comment = c(ORCID = "0000-0003-4315-6788")))
+Maintainer: Dominique Makowski <officialeasystats@gmail.com>
 Description: Implements a general interface for model-based estimations
     for a wide variety of models, used in the computation of
     marginal means, contrast analysis and predictions. For a list of supported models,
     see 'insight::supported_models()'.
-License: GPL-3
+License: MIT + file LICENSE
 URL: https://easystats.github.io/modelbased/
 BugReports: https://github.com/easystats/modelbased/issues
 Depends:
-    R (>= 3.6)
+    R (>= 4.0)
 Imports:
-    bayestestR (>= 0.15.0),
-    datawizard (>= 0.13.0),
-    effectsize (>= 1.0.0),
-    insight (>= 1.0.0),
-    parameters (>= 0.24.0),
-    performance (>= 0.12.4),
+    bayestestR (>= 0.20.0),
+    datawizard (>= 1.5.0),
+    insight (>= 1.7.0),
+    parameters (>= 0.30.0),
     graphics,
     stats,
     tools,
     utils
 Suggests:
+    afex,
     BH,
+    betareg,
+    boot,
+    bootES,
+    brglm2,
     brms,
+    broom,
+    car,
+    carData,
     coda,
     collapse,
     correlation,
+    coxme,
+    curl,
+    dagitty,
+    discovr,
+    easystats,
+    effectsize (>= 1.0.0),
     emmeans (>= 1.10.2),
     Formula,
     gamm4,
     gganimate,
-    ggeffects,
+    ggdag,
     ggplot2,
-    glmmTMB,
+    glmmTMB (>= 1.1.12),
+    grid,
     httr2,
     knitr,
     lme4,
     lmerTest,
     logspline,
-    marginaleffects,
+    MASS,
+    MatchIt,
+    Matrix,
+    marginaleffects (>= 0.29.0),
+    mice,
     mgcv,
+    mvtnorm,
+    nanoparquet,
+    nestedLogit,
+    nnet,
+    ordinal,
+    performance (>= 0.14.0),
     patchwork,
     pbkrtest,
     poorman,
+    pscl,
     RcppEigen,
+    Rdatasets,
     report,
     rmarkdown,
     rstanarm,
     rtdists,
-    see (>= 0.8.4),
+    RWiener,
+    sandwich,
+    scales,
+    see (>= 0.11.0),
+    survival,
     testthat (>= 3.2.1),
-    vdiffr
+    tinyplot (>= 0.6.0),
+    tinytable,
+    vdiffr,
+    withr
 VignetteBuilder:
     knitr
 Encoding: UTF-8
 Language: en-US
-RoxygenNote: 7.3.2
 Config/testthat/edition: 3
-Config/testthat/parallel: true
+Config/testthat/parallel: false
 Roxygen: list(markdown = TRUE)
+Config/Needs/check: stan-dev/cmdstanr
 Config/Needs/website: easystats/easystatstemplate
-Remotes: easystats/insight, easystats/bayestestR, easystats/datawizard, easystats/parameters
+LazyData: true
+Config/roxygen2/version: 8.1.2
+Remotes: easystats/insight,
+    easystats/parameters

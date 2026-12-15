@@ -2,65 +2,223 @@
 % Please edit documentation in R/estimate_grouplevel.R, R/reshape_grouplevel.R
 \name{estimate_grouplevel}
 \alias{estimate_grouplevel}
+\alias{estimate_grouplevel.default}
+\alias{estimate_grouplevel.brmsfit}
 \alias{reshape_grouplevel}
+\alias{reshape_grouplevel.estimate_grouplevel}
 \title{Group-specific parameters of mixed models random effects}
 \usage{
-estimate_grouplevel(model, type = "random", ...)
+estimate_grouplevel(model, ...)
 
-reshape_grouplevel(x, indices = "all", group = "all", ...)
+\method{estimate_grouplevel}{default}(
+  model,
+  type = "random",
+  iterations = NULL,
+  ci = 0.95,
+  use_u = TRUE,
+  ...
+)
+
+\method{estimate_grouplevel}{brmsfit}(
+  model,
+  type = "random",
+  dispersion = TRUE,
+  test = NULL,
+  diagnostic = NULL,
+  ...
+)
+
+reshape_grouplevel(x, ...)
+
+\method{reshape_grouplevel}{estimate_grouplevel}(x, indices = "all", group = NULL, ...)
 }
 \arguments{
 \item{model}{A mixed model with random effects.}
 
-\item{type}{If \code{"random"} (default), the coefficients are the ones
-estimated natively by the model (as they are returned by, for instance,
-\code{lme4::ranef()}). They correspond to the deviation of each individual
-group from their fixed effect. As such, a coefficient close to 0 means that
-the participants' effect is the same as the population-level effect (in
-other words, it is "in the norm"). If "total", it will return the sum of
-the random effect and its corresponding fixed effects. These are known as
-BLUPs (Best Linear Unbiased Predictions). This argument can be used to
-reproduce the results given by \code{lme4::ranef()} and \code{coef()} (see
-\code{?coef.merMod}). Note that BLUPs currently don't have uncertainty
-indices (such as SE and CI), as these are not computable.}
+\item{...}{Other arguments passed to \code{\link[parameters:model_parameters]{parameters::model_parameters()}} or \code{\link[=estimate_means]{estimate_means()}}.}
 
-\item{...}{Other arguments passed to or from other methods.}
+\item{type}{String, describing the type of estimates that should be returned.
+Can be \code{"random"}, \code{"total"}, or \code{"marginal"} (experimental).
+\itemize{
+\item If \code{"random"} (default), the coefficients correspond to the conditional
+estimates of the random effects (as they are returned by \code{lme4::ranef()}).
+They typically correspond to the deviation of each individual group from
+their fixed effect (assuming the random effect is also included as a fixed
+effect). As such, a coefficient close to 0 means that the participants'
+effect is the same as the population-level effect (in other words, it is
+"in the norm"). These estimates are typically the same as the "total" ones,
+but are simply expressed on a different scale: \emph{relative} to the fixed effect
+vs. \emph{absolute} coefficient values.
+\item If \code{"total"}, it will return the sum of the random effect and its
+corresponding fixed effects, which internally relies on the \code{coef()} method
+(see \code{?coef.merMod}). The result includes only coefficients that have a
+random effect in their group and model component. \code{type = "total"} does not
+return uncertainty indices (such as SE and CI) for models from \emph{lme4} or
+\emph{glmmTMB}, as the necessary information to compute them is not yet
+available. For \emph{lme4} models, set \code{iterations} to obtain bootstrapped
+standard errors and intervals. For Bayesian models, it is possible to
+compute them.
+\item If \code{"marginal"} (experimental), it returns marginal group-level
+estimates. The random intercepts are computed using marginal means (see
+\code{\link[=estimate_means]{estimate_means()}}), and the random slopes using marginal effects (see
+\code{\link[=estimate_slopes]{estimate_slopes()}}). This method does not directly extract the parameters
+estimated by the model, but recomputes them using model predictions.
+By default, the function uses "typical" marginalization (\code{estimate = "typical"}).
+This results in estimates closely comparable to that when
+\code{type = "total"} (and identical to it when continuous predictors are
+mean-centered). Setting \code{estimate = "average"} instead returns each
+group's \emph{actual} average predicted outcome, based on that group's own
+observed predictor distribution rather than a shared reference point
+(see below for details on this distinction). One
+benefit of \code{"marginal"} over \code{"total"}/\code{"random"} is interpretability for
+non-linear models (e.g. logistic or count GLMMs), since predictions are
+expressed on the response scale rather than the link scale. Note that
+group-level estimates here are not technically "intercepts" or model
+parameters, but marginal average levels and effects.
+}}
+
+\item{iterations}{Number of parametric bootstrap samples for \code{type = "total"}
+with an \emph{lme4} model. The default, \code{NULL}, skips the bootstrap. Set a whole
+number of at least 2 to obtain standard errors and percentile intervals
+for the group-level coefficients from \code{lme4::bootMer()}. This can take
+long for large models or many iterations. For other types, this argument
+is forwarded to the estimation functions.}
+
+\item{ci}{Confidence level of the intervals, between 0 and 1.}
+
+\item{use_u}{Logical, passed to the \code{use.u} argument of \code{lme4::bootMer()}
+when bootstrapping total coefficients. If \code{TRUE} (default), the bootstrap
+simulates responses conditional on the estimated random effects of the
+observed groups. The intervals then refer to the coefficients of these
+groups. If \code{FALSE}, new random effects are drawn for each sample, and the
+intervals also include the variation between groups.}
+
+\item{dispersion, test, diagnostic}{Arguments passed to
+\code{\link[parameters:model_parameters]{parameters::model_parameters()}} for Bayesian models. By default, it won't
+return significance or diagnostic indices (as it is not typically very
+useful).}
 
 \item{x}{The output of \code{estimate_grouplevel()}.}
 
-\item{indices}{A list containing the indices to extract (e.g., "Coefficient").}
+\item{indices}{A character vector containing the indices (i.e., which
+columns) to extract (e.g., "Coefficient", "Median").}
 
-\item{group}{A list containing the random factors to select.}
+\item{group}{The name of the random factor to select as string value (e.g.,
+\code{"Participant"}, if the model was \code{y ~ x + (1|Participant)}.}
 }
 \description{
 Extract random parameters of each individual group in the context of mixed
-models. Can be reshaped to be of the same dimensions as the original data,
+models, commonly referred to as BLUPs (Best Linear Unbiased Predictors).
+Can be reshaped to be of the same dimensions as the original data,
 which can be useful to add the random effects to the original data.
 }
+\details{
+\strong{Benefits of model-based group-level estimates:}
+
+Unlike raw group means, BLUPs apply shrinkage: they are a compromise between
+the group estimate and the population estimate. This improves generalizability
+and prevents overfitting.
+
+\strong{What group-level estimates tell you:}
+
+Imagine the two following scenarios:
+\itemize{
+\item Scenario 1: A reaction time task where each trial is assigned to a
+difficulty condition. It is a manipulated, balanced experimental condition.
+We have model like \code{rt ~ Condition + (Condition | Participant)}, where
+\code{Condition} (1-5) is assigned by the experiment, so every participant
+completes the same set of levels in the same proportions.
+\item Scenario 2: A reaction time task where participants rate each trial
+according to their own self-reported confidence - e.g.
+\code{rt ~ Confidence + (Confidence | Participant)}, where \code{Confidence} (1-5)
+is generated by the participant, and so varies by participant both in
+its average level (some participants report high confidence overall,
+some low) and in how strongly it relates to RT (some have strong
+metacognition - a steep slope - others don't).
+}
+
+In \strong{Scenario 1}, interpretation is straightforward and largely
+insensitive to which method is used (\code{"random"}, \code{"total"}, or
+\code{"marginal"}, with either \code{estimate} option). Because every participant
+is exposed to the same balanced set of \code{Condition} levels, each
+participant's own mean \code{Condition} already equals the grand mean. There
+is no meaningful difference between evaluating at a shared reference
+point versus at each participant's own observed values, so all
+approaches converge on essentially the same answer: the random intercept
+values tell us how fast or slow each participant is overall, and the random
+slopes of Condition tell us how strongly each
+participant's RT is affected by increasing difficulty, relative to the
+population-level effect of Condition.
+
+In \strong{Scenario 2}, this is no longer true, and the choice of method
+changes what the random intercepts and slopes mean. Two
+families of estimates emerge:
+\itemize{
+\item \code{type = "total"}/\code{"random"}, and \code{type = "marginal"} with
+\code{estimate = "typical"} (default), all evaluate every participant at
+one \emph{shared} reference point (the model's intercept, or the grand mean of
+\code{Confidence}, respectively). These target each participant's
+\emph{intrinsic} characteristics - their personal regression line itself -
+independently of how often they happened to report a given confidence
+level. The trade-off is that this can be a counterfactual quantity:
+for a participant whose confidence ratings rarely approach the grand
+mean, "their predicted RT at average confidence" extrapolates beyond
+what they actually reported. The random intercept tells us how fast or
+slow this participant would intrinsically be at the same (hypothetical)
+confidence level, and the random slope of Confidence tells us how strongly
+their RT is intrinsically tied to their own confidence ratings - both
+independent of how often they happen to report high or low confidence.
+\item \code{type = "marginal"} with \code{estimate = "average"} instead evaluates each
+participant using \emph{their own} observed distribution of \code{Confidence}.
+This avoids extrapolation, but it now conflates the participant's
+intrinsic regression parameters with their personal response style: a
+chronically high-confidence participant with a steep slope will get a
+marginal intercept reflecting \emph{both} their baseline speed \emph{and} their
+tendency to report high confidence, entangled into a single number. It
+is no longer a controlled, like-for-like comparison across
+participants. The random intercept tells us how fast or slow this
+participant actually was, on average, across the confidence levels
+they actually reported while the random slope tells us how strongly
+their RT tracks their own confidence ratings.
+}
+
+As a rule of thumb: use \code{"total"}, \code{"random"}, or \code{"marginal"} with
+\code{estimate = "typical"} when you want each group's \emph{intrinsic}
+characteristics, comparable on equal footing across groups. Use
+\code{"marginal"} with \code{estimate = "average"} when you want each group's
+\emph{actual, as-observed} outcome, accepting that it may reflect a mix of
+intrinsic effect and exposure or response style, especially when the predictors
+values vary across random factor levels.
+}
 \examples{
-\dontshow{if (require("lme4") && require("see")) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (all(insight::check_if_installed(c("see", "lme4"), quietly = TRUE)) && packageVersion("insight") > "1.1.0" && packageVersion("parameters") > "0.24.1") withAutoprint(\{ # examplesIf}
 # lme4 model
 data(mtcars)
 model <- lme4::lmer(mpg ~ hp + (1 | carb), data = mtcars)
 random <- estimate_grouplevel(model)
+
+# Show group-specific effects
 random
 
 # Visualize random effects
 plot(random)
 
-# Show group-specific effects
-estimate_grouplevel(model, deviation = FALSE)
+# Reshape to wide data...
+reshaped <- reshape_grouplevel(random, group = "carb", indices = c("Coefficient", "SE"))
 
-# Reshape to wide data so that it matches the original dataframe...
-reshaped <- reshape_grouplevel(random, indices = c("Coefficient", "SE"))
+# ...and can be easily combined with the original data
+alldata <- merge(mtcars, reshaped)
 
-# ... and can be easily combined
-alldata <- cbind(mtcars, reshaped)
+# overall coefficients
+r_tot <- estimate_grouplevel(model, type = "total")
+cor(r_tot$Coefficient, random$Coefficient) # r = 1 (just a scale difference)
 
-# Use summary() to remove duplicated rows
-summary(reshaped)
+# marginal coefficients
+r_mar <- estimate_grouplevel(model, type = "marginal")
+cor(r_mar$Coefficient, r_tot$Coefficient)
 
-# Compute BLUPs
-estimate_grouplevel(model, type = "total")
+# overall coefficients with parametric bootstrap intervals (lme4 only)
+set.seed(1)
+estimate_grouplevel(model, type = "total", iterations = 50)
 \dontshow{\}) # examplesIf}
 }

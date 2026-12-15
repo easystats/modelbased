@@ -11,14 +11,31 @@ reference:
   - title: "Data grids and Visualisation"
     contents:
       - starts_with("visualisation_")
+      - collapse_by_group
+      - residualize_over_grid
+  - title: "Missing Data"
+    contents:
+      - starts_with("pool_")
   - title: "Miscellaenous"
     contents:
+      - as.data.frame.estimate_contrasts
+      - print.estimate_contrasts
       - describe_nonlinear
       - get_emmeans
       - get_marginalmeans
       - find_inversions
       - zero_crossings
       - smoothing
+  - title: "Global options"
+    contents:
+      - modelbased-options
+  - title: "Sample datasets"
+    contents:
+      - coffee_data
+      - puppy_love
+      - efc
+      - fish
+      - stigma
 
 # Keep articles organized
 navbar:
@@ -26,10 +43,16 @@ navbar:
     - icon: fa fa-file-code
       text: Reference
       href: reference/index.html
-    - text: "Articles"
+    - text: "Introductions"
       menu:
         - text: "Overview of Vignettes"
           href: articles/overview_of_vignettes.html
+        - text: -------
+        - text: "Complete Analytical Workflow"
+        - text: "The modelisation approach"
+          href: articles/post_estimation_framework.html
+        - text: -------
+        - text: "Basics"
         - text: "Data grids"
           href: articles/visualisation_matrix.html
         - text: "Marginal means"
@@ -38,16 +61,59 @@ navbar:
           href: articles/estimate_contrasts.html
         - text: "Marginal effects and derivatives"
           href: articles/estimate_slopes.html
+        - text: "Mixed effects models"
+          href: articles/mixed_models.html
+        - text: -------
+        - text: "Visualization"
+        - text: "Plotting estimated marginal means"
+          href: articles/plotting.html
+        - text: "Plotting estimated marginal means with tinyplot"
+          href: articles/plotting_tinyplot.html
+        - text: "Visualize effects and interactions"
+          href: articles/estimate_relation.html
+        - text: "The modelisation approach (WIP)"
+          href: articles/modelisation_approach.html
+        - text: -------
+        - text: "Interpretation"
         - text: "Use a model to make predictions"
           href: articles/estimate_response.html
-        - text: "Describe non-linear curves"
-          href: articles/describe_nonlinear.html
         - text: "Interpret models using Effect Derivatives"
           href: articles/derivatives.html
         - text: "Estimate and re-use Random Effects"
           href: articles/estimate_grouplevel.html
-        - text: "The modelisation approach"
-          href: articles/modelisation_approach.html
+    - text: "Hypothesis testing"
+      menu:
+        - text: "Contrasts and comparisons"
+          href: articles/introduction_comparisons_1.html
+        - text: "User Defined Contrasts and Joint Tests"
+          href: articles/introduction_comparisons_2.html
+        - text: "Slopes, floodlight and spotlight analysis (Johnson-Neyman intervals)"
+          href: articles/introduction_comparisons_3.html
+        - text: "Contrasts and comparisons for generalized linear models"
+          href: articles/introduction_comparisons_4.html
+        - text: "Contrasts and comparisons for zero-inflation models"
+          href: articles/introduction_comparisons_5.html
+    - text: "Case Studies"
+      menu:
+        - text: "Workflows"
+        - text: "Understanding your models"
+          href: articles/workflow_modelbased.html
+        - text: "Causal inference for observational data"
+          href: articles/practical_causality.html
+        - text: "Intersectionality analysis using the MAIHDA framework"
+          href: articles/practical_intersectionality.html
+        - text: "Measuring and comparing absolute and relative inequalities"
+          href: articles/practical_inequalities.html
+        - text: "Context Effects: How the Environment Shapes the Individual"
+          href: articles/practical_context_effect.html
+        - text: "Interrupted Time Series Analysis"
+          href: articles/practical_its.html
+        - text: "An Introduction to Growth Mixture Models"
+          href: articles/practical_growthmixture.html
+        - text: -------
+        - text: "Technical Details"
+        - text: "Understanding marginalization methods"
+          href: articles/technical_marginalization.html
     - icon: fa fa-newspaper
       text: News
       href: news/index.html
