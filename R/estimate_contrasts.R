@@ -664,3 +664,20 @@ estimate_contrasts.default <- function(
   class(out) <- c("estimate_contrasts", "see_estimate_contrasts", class(out))
   out
 }
+
+
+#' @export
+estimate_contrasts.estimate_means <- function(model, ...) {
+  x <- attributes(model)$model
+  contrast <- attributes(model)$by
+  # prepare dots - `by` must be removed
+  dot_args <- list(...)
+  dot_args$by <- NULL
+  # function arguments
+  fun_args <- c(list(x, contrast = contrast), dot_args)
+  # call contrasts function
+  do.call(estimate_contrasts, insight::compact_list(fun_args))
+}
+
+#' @export
+estimate_contrasts.estimate_slopes <- estimate_contrasts.estimate_means
