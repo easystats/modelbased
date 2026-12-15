@@ -7,7 +7,7 @@ test_that("plot() of a logistic model with a factor response uses a 0-1 scale", 
   skip_if(getRversion() < "4.5.0")
   data(penguins)
   penguins <- stats::na.omit(penguins)
-  m <- glm(sex ~ body_mass_g, data = penguins, family = "binomial")
+  m <- glm(sex ~ body_mass, data = penguins, family = "binomial")
   suppressWarnings(pred <- estimate_relation(m))
   expect_true(all(pred$Predicted >= 0 & pred$Predicted <= 1))
   suppressWarnings(p <- plot(pred))
