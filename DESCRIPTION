@@ -1,7 +1,7 @@
 Type: Package
 Package: modelbased
 Title: Estimation of Model-Based Predictions, Contrasts and Means
-Version: 0.20.0
+Version: 0.19.0.18
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -123,3 +123,4 @@ Config/Needs/check: stan-dev/cmdstanr
 Config/Needs/website: easystats/easystatstemplate
 LazyData: true
 Config/roxygen2/version: 8.1.2
+Remotes: easystats/insight, easystats/parameters, easystats/bayestestR
