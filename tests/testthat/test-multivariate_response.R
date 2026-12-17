@@ -1,5 +1,6 @@
 skip_if_not_installed("marginaleffects", minimum_version = "0.29.0")
 skip_if_not_installed("lme4")
+skip_if_not_installed("insight", minimum_version = "1.8.0")
 
 test_that("multivariate response", {
   data(cbpp, package = "lme4")
@@ -15,9 +16,6 @@ test_that("multivariate response", {
   out <- estimate_expectation(gm1, include_random = TRUE)
   expect_identical(dim(out), c(56L, 6L))
 
-  # insight >= 1.7.0.10 returns standard errors and intervals for multivariate lm
-  # (easystats/insight#1322)
-  skip_if_not_installed("insight", minimum_version = "1.7.0.10")
   fm1 <- lm(cbind(mpg, wt) ~ cyl + disp, data = mtcars)
   out <- estimate_expectation(fm1)
   expect_identical(dim(out), c(64L, 8L))
@@ -40,7 +38,9 @@ test_that("estimate_means, multivariate lm", {
   fm1 <- lm(cbind(mpg, wt) ~ cyl + disp, data = mtcars)
   out <- estimate_means(fm1, by = "cyl")
   expect_identical(nrow(out), 6L)
-  expect_true(all(c("cyl", "Response", "Mean", "SE", "CI_low", "CI_high") %in% colnames(out)))
+  expect_true(all(
+    c("cyl", "Response", "Mean", "SE", "CI_low", "CI_high") %in% colnames(out)
+  ))
 
   # means are the predictions at the average of disp
   nd <- data.frame(cyl = out$cyl[out$Response == "mpg"], disp = mean(mtcars$disp))
