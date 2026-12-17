@@ -87,7 +87,7 @@ First, we start with calculating the within- and between-effects from
 | education (mid)  | 5.01        | 2.35 | (0.40, 9.62)   | 2.14   | 0.033   |
 | education (high) | 5.52        | 2.75 | (0.11, 10.93)  | 2.00   | 0.046   |
 
-Model Summary {#tinytable_lp8vsj7xnh3hgj2p9091 .table .tinytable
+Model Summary {#tinytable_h4a5ie6h5o735dyghgza .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -149,7 +149,7 @@ different from each other, we can estimate their contrast:
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_iehgyb7vi7nwc3p2dzl0 .table .tinytable
+Conditional Contrasts {#tinytable_3ytvuycmlm2ek5545a64 .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -195,7 +195,7 @@ measurement (`time`) and our two centered variables (`phq4_within` and
 | time × phq4 within  | 0.33        | 0.61 | (-0.87, 1.52)  | 0.54   | 0.592   |
 | time × phq4 between | -0.66       | 0.37 | (-1.39, 0.07)  | -1.77  | 0.077   |
 
-Model Summary {#tinytable_74p1pxbdk9rqyo9he9ca .table .tinytable
+Model Summary {#tinytable_2s340xk71p17nvr6yjvk .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -267,7 +267,7 @@ understand the underlying dynamics.
 
 [TABLE]
 
-Estimated Marginal Effects {#tinytable_vxbchcjieaz2ao1lxtlh .table
+Estimated Marginal Effects {#tinytable_4rqxwx8yaahtlvgvy6yk .table
 .tinytable style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -277,7 +277,7 @@ quarto-disable-processing="true"}
 
 [TABLE]
 
-Estimated Marginal Effects {#tinytable_xs7r49fbpywz7979erle .table
+Estimated Marginal Effects {#tinytable_lnbduf5hjp0dg8brqnbv .table
 .tinytable style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -302,7 +302,7 @@ marginal contrasts at each specific time point.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_pgzbijaxd8htxh3k9nei .table .tinytable
+Conditional Contrasts {#tinytable_9a1h94hmzvl1db0z47r6 .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -348,7 +348,7 @@ points.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_4wltg6lex4erymm7iuyp .table .tinytable
+Conditional Contrasts {#tinytable_amdjaakeao8uhxp0mcij .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -383,7 +383,7 @@ the within- and between-effects without stratifying by time.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_a1idh7xa8wrt7yrehcv3 .table .tinytable
+Conditional Contrasts {#tinytable_t2xiheygpm5ahx8lr705 .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -427,7 +427,7 @@ variables.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_0e1q4930ktyckdwcqbdz .table .tinytable
+Conditional Contrasts {#tinytable_ssz6694kji6anvel5qcz .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -488,7 +488,7 @@ term to our contrast statement.
 
 [TABLE]
 
-Conditional Contrasts {#tinytable_phf084a8tglf2bhtn9mc .table .tinytable
+Conditional Contrasts {#tinytable_vzag5j3fgke3davsokzs .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 

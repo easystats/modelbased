@@ -1,5 +1,138 @@
 # Changelog
 
+## modelbased 0.20.0
+
+### New functions
+
+- [`estimate_dispersion()`](https://easystats.github.io/modelbased/reference/estimate_dispersion.md)
+  and
+  [`estimate_zeroinflation()`](https://easystats.github.io/modelbased/reference/estimate_dispersion.md)
+  estimate the dispersion parameter and the zero-inflation probability
+  of a model. They wrap
+  [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md)
+  and choose `predict` from the model class
+  ([\#136](https://github.com/easystats/modelbased/issues/136)).
+
+### Changes
+
+- `estimate_grouplevel(type = "total")` accepts `iterations` for *lme4*
+  models. Set the number of samples to obtain standard errors and
+  percentile confidence intervals from a parametric bootstrap
+  (easystats/parameters#894, [@M-Colley](https://github.com/M-Colley)).
+
+- [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)
+  switches to `backend = "emmeans"`, with a message, when `interaction`
+  is passed to `...`. Interaction contrasts (contrasts of contrasts) are
+  only available in emmeans. Before, the default backend raised an error
+  ([\#510](https://github.com/easystats/modelbased/issues/510)).
+
+- The
+  [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md)
+  vignette states that raw means are unbiased estimates of the group
+  means. They mislead when groups differ in other variables that relate
+  to the outcome (easystats/bayestestR#630).
+
+- Removed `author` and `date` from the metadata of the growth mixture
+  model vignette (easystats/easystats#378).
+
+- The package license changed from GPL-3 to MIT
+  ([\#368](https://github.com/easystats/modelbased/issues/368)).
+
+- [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md)
+  accepts `predict = "prediction"` for linear models of class `lm`. It
+  returns prediction intervals for a new observation, using
+  `sqrt(SE^2 + sigma^2)` as standard error. Other models give an error
+  ([\#146](https://github.com/easystats/modelbased/issues/146)).
+
+- The documentation of
+  [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md)
+  and
+  [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)
+  now describes `bias_correction`: what it changes, and when it applies
+  to mixed and non-Gaussian models
+  ([\#421](https://github.com/easystats/modelbased/issues/421)).
+
+- [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md),
+  [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md),
+  and
+  [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)
+  now support bootstrapped and simulation-based inference for
+  non-Bayesian models (when `backend = "marginaleffects"`). Setting
+  `iterations` to a numeric value along with `method` (e.g., `"boot"`,
+  `"fwb"`, `"rsample"` or `"simulation"`) invokes
+  [`marginaleffects::inferences()`](https://rdrr.io/pkg/marginaleffects/man/inferences.html)
+  to compute resampling-based uncertainty intervals.
+
+### Bug fixes
+
+- `bias_correction = TRUE` no longer changes the estimates of models
+  without random effects, such as a Poisson
+  [`glm()`](https://rdrr.io/r/stats/glm.html), where the
+  back-transformed link-scale estimate is already the mean. A message
+  says that the correction applies to mixed models, and `predict` is not
+  changed. A user-supplied `sigma` or `residual_variance` is still used
+  ([\#421](https://github.com/easystats/modelbased/issues/421)).
+
+- For mixed models, the default variance of `bias_correction = TRUE` is
+  now the total variance of the random effects (including
+  observation-level random effects), as recommended by *emmeans*,
+  instead of the distribution-specific residual variance. This changes
+  the corrected estimates. In a simulated Poisson GLMM (random-intercept
+  variance 0.25), the bias of the means relative to the
+  population-averaged mean changes from +24% to +2% (without correction:
+  -10%). With variance 1, it changes from -20% to -7% (without
+  correction: -37%). Use `sigma` or `residual_variance` to set another
+  value ([\#421](https://github.com/easystats/modelbased/issues/421)).
+
+- `estimate_grouplevel(type = "total")` now excludes brms coefficients
+  without a random effect in the corresponding group and model
+  component.
+
+- [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md),
+  [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)
+  and
+  [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)
+  with `backend = "emmeans"` now return the probabilities of each
+  response category for
+  [`nnet::multinom()`](https://rdrr.io/pkg/nnet/man/multinom.html)
+  models. Before, the results were wrong: emmeans averaged over the
+  response categories, so each probability was one divided by the number
+  of categories, contrasts and slopes were zero, and a filter on the
+  response in `by` returned a probability of 1.
+
+- [`estimate_means()`](https://easystats.github.io/modelbased/reference/estimate_means.md)
+  with `backend = "emmeans"` now returns the probabilities of each
+  response category for ordinal and categorical models from *brms*.
+  Before, the results were wrong: emmeans averaged over the response
+  categories, so each probability was one divided by the number of
+  categories.
+
+- [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)
+  and
+  [`estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.md)
+  with `backend = "emmeans"` now return the slopes and contrasts of each
+  response category for ordinal and categorical models from *brms*.
+  Before, the results were wrong: emmeans averaged over the response
+  categories, so slopes and contrasts were zero.
+
+- With `predict = "inverse_link"`, standard errors of back-transformed
+  predictions now use the derivative of the inverse link (`mu.eta`).
+  Before, the log-link derivative was used for every link, so standard
+  errors were wrong for non-log links such as logit or inverse.
+  Confidence limits are now also returned in increasing order for
+  decreasing inverse links (e.g., `Gamma("inverse")`).
+
+- [`estimate_slopes()`](https://easystats.github.io/modelbased/reference/estimate_slopes.md)
+  with `p_adjust = "esarey"` now returns the p-value of each row at its
+  own value of the moderator, adjusted by the same factor as the
+  confidence intervals. Before, the p-values were unadjusted and taken
+  from other values of the moderator, and some were `NA` when the output
+  had more than 10 rows.
+
+- Fixed issue, where calculating an average offset-value for
+  `estimate = "average"` could return `NA` when the offset term had
+  missing values.
+
 ## modelbased 0.19.0
 
 CRAN release: 2026-11-22

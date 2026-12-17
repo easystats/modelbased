@@ -210,6 +210,7 @@ for a detailed walkthrough on *marginal means*.
 `## `\
 `## Variable predicted: Sepal.Width`\
 `## Predictors modulated: Species`\
+`## Standard errors and confidence intervals are based on the delta method.`\
 \
 `# 3. Custom plot`\
 [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``iris``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Species``, y ``=`` ``Sepal.Width``)``)`` ``+`\
@@ -228,7 +229,10 @@ for a detailed walkthrough on *marginal means*.
 `  `[`scale_fill_manual`](https://ggplot2.tidyverse.org/reference/scale_manual.html)`(``values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"pink"``, ``"lightblue"``, ``"lightgreen"``)``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](reference/figures/unnamed-chunk-3-1.png)
+![Violin plots of Sepal.Width for the three iris species with jittered
+points, estimated mean confidence intervals in white, and a black line
+connecting the estimated
+means.](reference/figures/unnamed-chunk-3-1.png)
 
 You can also get a “quick” plot using the
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) function:
@@ -236,7 +240,9 @@ You can also get a “quick” plot using the
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``means``)`
 
-![](reference/figures/unnamed-chunk-4-1.png)
+![Quick plot of the estimated mean Sepal.Width per iris species with
+confidence intervals, drawn with plot() on the estimate_means
+output.](reference/figures/unnamed-chunk-4-1.png)
 
 ### Contrast analysis
 
@@ -268,9 +274,12 @@ for a detailed walkthrough on *contrast analysis*.
 `## `\
 `## Variable predicted: Sepal.Width`\
 `## Predictors contrasted: Species`\
+`## Standard errors and confidence intervals are based on the delta method.`\
 `## p-values are uncorrected.`
 
-![](reference/figures/unnamed-chunk-6-1.png)
+![Plot of pairwise contrasts between iris species in Sepal.Width with
+confidence intervals, drawn over the estimated means per species, in the
+modern theme.](reference/figures/unnamed-chunk-6-1.png)
 
 ### Check the contrasts at different points of another linear predictor
 
@@ -308,6 +317,7 @@ for a detailed walkthrough on *contrast analysis*.
 `## `\
 `## Variable predicted: Sepal.Width`\
 `## Predictors contrasted: Species`\
+`## Standard errors and confidence intervals are based on the delta method.`\
 `## p-values are uncorrected.`
 
 \
@@ -335,7 +345,9 @@ for a detailed walkthrough on *contrast analysis*.
 `  ``# Colors`\
 `  ``theme_modern``(``)`
 
-![](reference/figures/unnamed-chunk-8-1.png)
+![Line plot of the difference in Sepal.Width between species pairs
+across Petal.Length, one colored line and confidence band per contrast,
+with a dashed line at zero.](reference/figures/unnamed-chunk-8-1.png)
 
 ### Create smart grids to represent complex interactions
 
@@ -378,7 +390,10 @@ for a detailed walkthrough on *visualisation matrices*.
 `  `[`scale_fill_viridis_c`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``guide ``=`` ``"none"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](reference/figures/unnamed-chunk-9-1.png)
+![Scatter plot of Sepal.Length against Petal.Length with points filled
+by Petal.Width and predicted lines at Petal.Width values from -1 to +1
+SD, colored on a viridis
+scale.](reference/figures/unnamed-chunk-9-1.png)
 
 ### Generate predictions from your model to compare it with original data
 
@@ -414,6 +429,7 @@ for a detailed walkthrough on *predictions*.
 `## 5.00         |      2.19 | 0.10 | [1.99, 2.39] |     -0.79 |         1.40`\
 `## `\
 `## Variable predicted: Petal.Length`\
+`## Standard errors and confidence intervals are based on the delta method.`\
 \
 `# Same for model 2`\
 `model2`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Petal.Length`` ``~`` ``Sepal.Length`` ``*`` ``Species``, data ``=`` ``iris``)`\
@@ -433,7 +449,9 @@ for a detailed walkthrough on *predictions*.
 `  `[`scale_color_manual`](https://ggplot2.tidyverse.org/reference/scale_manual.html)`(``values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Model 1"`` ``=`` ``"blue"``, ``"Model 2"`` ``=`` ``"red"``)``)`` ``+`\
 `  ``theme_modern``(``)`
 
-![](reference/figures/unnamed-chunk-10-1.png)
+![Scatter plot of predicted against true Petal.Length for model 1 in
+blue and model 2 in red, with a dashed diagonal identity line marking
+perfect predictions.](reference/figures/unnamed-chunk-10-1.png)
 
 ### Extract and format group-level random effects
 
@@ -466,7 +484,10 @@ for more information.
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
-![](reference/figures/unnamed-chunk-11-1.png)
+![Horizontal point-range plot of group-level random effects with
+confidence intervals for the three cyl groups, one panel per parameter,
+with a dashed reference line at
+zero.](reference/figures/unnamed-chunk-11-1.png)
 
 ### Estimate derivative of non-linear relationships (e.g., in GAMs)
 
@@ -506,7 +527,9 @@ for a detailed walkthrough on *marginal effects*.
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``deriv``)`` ``+`\
 `  `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept ``=`` ``0``, linetype ``=`` ``"dashed"``)`
 
-![](reference/figures/unnamed-chunk-12-1.png)
+![Two stacked plots. Top: predicted Sepal.Width across Petal.Length from
+a GAM. Bottom: the estimated slope across Petal.Length with a dashed
+line at zero.](reference/figures/unnamed-chunk-12-1.png)
 
 ### Describe the smooth term by its linear parts
 
@@ -532,7 +555,9 @@ for a detailed walkthrough on *marginal effects*.
 `  ``# Aesthetics`\
 `  ``theme_modern``(``)`
 
-![](reference/figures/unnamed-chunk-13-1.png)
+![Line plot of predicted Sepal.Width across Petal.Length from a
+quadratic model, with a confidence ribbon and the original data points
+overlaid.](reference/figures/unnamed-chunk-13-1.png)
 
 \
 \
@@ -567,7 +592,9 @@ is significantly negative only when `wt` is low (`< ~4`).
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``slopes``)`
 
-![](reference/figures/unnamed-chunk-14-1.png)
+![Plot of the slope of hp across values of wt for the lm with an hp by
+wt interaction, showing the confidence interval. The effect is negative
+only at low wt.](reference/figures/unnamed-chunk-14-1.png)
 
 ### Visualize predictions with random effects
 
@@ -591,7 +618,9 @@ deprivation as fixed effect and the participants as random intercept.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``preds``, ribbon ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``alpha ``=`` ``0``)``)`` ``# Make CI ribbon transparent for clarity`
 
-![](reference/figures/unnamed-chunk-15-1.png)
+![Line plot of predicted Reaction time across Days, one line per Subject
+from random intercepts, all parallel, with the confidence ribbon made
+transparent.](reference/figures/unnamed-chunk-15-1.png)
 
 As we can see, each participant has a different “intercept” (starting
 point on the y-axis), but all their slopes are the same: this is because
@@ -606,7 +635,10 @@ each participant too.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``preds``, ribbon ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``alpha ``=`` ``0.1``)``)`
 
-![](reference/figures/unnamed-chunk-16-1.png)
+![Line plot of predicted Reaction time across Days, one line per Subject
+with random intercepts and slopes, so slopes differ between subjects,
+with faint confidence
+ribbons.](reference/figures/unnamed-chunk-16-1.png)
 
 As we can see, the effect is now different for all participants. Let’s
 plot, on top of that, the “fixed” effect estimated across all these
@@ -619,7 +651,9 @@ individual effects.
 `  `[`geom_ribbon`](https://ggplot2.tidyverse.org/reference/geom_ribbon.html)`(``data ``=`` ``fixed_pred``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Days``, ymin ``=`` ``CI_low``, ymax ``=`` ``CI_high``)``, alpha ``=`` ``0.4``)`` ``+`\
 `  `[`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html)`(``data ``=`` ``fixed_pred``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x ``=`` ``Days``, y ``=`` ``Predicted``)``, linewidth ``=`` ``2``)`
 
-![](reference/figures/unnamed-chunk-17-1.png)
+![Line plot of predicted Reaction time across Days per Subject, with the
+fixed-effect prediction as a thick black line and its confidence band
+drawn on top.](reference/figures/unnamed-chunk-17-1.png)
 
 ## Technical Details
 

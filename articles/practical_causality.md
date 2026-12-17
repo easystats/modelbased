@@ -656,7 +656,7 @@ Li, Liang, and Tom Greene. 2013. “A Weighting Analogue to Pair Matching
 in Propensity Score Analysis.” *The International Journal of
 Biostatistics* 9 (2). <https://doi.org/10.1515/ijb-2012-0030>.
 
-Reifeis, Sarah A, and Michael G Hudgens. 2022. “On Variance of the
+Reifeis, Sarah A., and Michael G. Hudgens. 2022. “On Variance of the
 Treatment Effect in the Treated When Estimated by Inverse Probability
 Weighting.” *American Journal of Epidemiology* 191 (6): 1092–97.
 <https://doi.org/10.1093/aje/kwac014>.
