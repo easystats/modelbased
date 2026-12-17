@@ -2,8 +2,8 @@
 output:
   github_document:
     toc: false
-    fig_width: 10.08
-    fig_height: 6
+    fig_width: 8.4
+    fig_height: 5
 bibliography: paper/paper.bib
 csl: paper/apa.csl
 editor_options:
@@ -18,7 +18,7 @@ library(ggplot2)
 
 knitr::opts_chunk$set(
   collapse = TRUE,
-  dpi = 150,
+  dpi = 96,
   fig.path = "man/figures/",
   warning = FALSE,
   message = FALSE,
