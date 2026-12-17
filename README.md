@@ -133,7 +133,8 @@ check-out these vignettes:
 - [Visualize effects and
   interactions](https://easystats.github.io/modelbased/articles/estimate_relation.html)
 
-Plotting functions are available through the [**see** package](https://easystats.github.io/see/articles/modelbased.html).
+Plotting functions are available through the [**see**
+package](https://easystats.github.io/see/articles/modelbased.html).
 
 ## Features
 
@@ -214,6 +215,7 @@ means
 ## 
 ## Variable predicted: Sepal.Width
 ## Predictors modulated: Species
+## Standard errors and confidence intervals are based on the delta method.
 
 # 3. Custom plot
 ggplot(iris, aes(x = Species, y = Sepal.Width)) +
@@ -233,7 +235,7 @@ ggplot(iris, aes(x = Species, y = Sepal.Width)) +
   theme_minimal()
 ```
 
-<img src="man/figures/unnamed-chunk-3-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-3-1.png" alt="Violin plots of Sepal.Width for the three iris species with jittered points, estimated mean confidence intervals in white, and a black line connecting the estimated means." width="100%" />
 
 You can also get a “quick” plot using the `plot()` function:
 
@@ -241,7 +243,7 @@ You can also get a “quick” plot using the `plot()` function:
 plot(means)
 ```
 
-<img src="man/figures/unnamed-chunk-4-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-4-1.png" alt="Quick plot of the estimated mean Sepal.Width per iris species with confidence intervals, drawn with plot() on the estimate_means output." width="100%" />
 
 ### Contrast analysis
 
@@ -273,10 +275,11 @@ contrasts
 ## 
 ## Variable predicted: Sepal.Width
 ## Predictors contrasted: Species
+## Standard errors and confidence intervals are based on the delta method.
 ## p-values are uncorrected.
 ```
 
-<img src="man/figures/unnamed-chunk-6-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-6-1.png" alt="Plot of pairwise contrasts between iris species in Sepal.Width with confidence intervals, drawn over the estimated means per species, in the modern theme." width="100%" />
 
 ### Check the contrasts at different points of another linear predictor
 
@@ -314,6 +317,7 @@ print(difference, table_width = Inf)
 ## 
 ## Variable predicted: Sepal.Width
 ## Predictors contrasted: Species
+## Standard errors and confidence intervals are based on the delta method.
 ## p-values are uncorrected.
 ```
 
@@ -343,7 +347,7 @@ ggplot(contrasts, aes(x = Petal.Length, y = Difference, )) +
   theme_modern()
 ```
 
-<img src="man/figures/unnamed-chunk-8-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-8-1.png" alt="Line plot of the difference in Sepal.Width between species pairs across Petal.Length, one colored line and confidence band per contrast, with a dashed line at zero." width="100%" />
 
 ### Create smart grids to represent complex interactions
 
@@ -387,7 +391,7 @@ ggplot(iris, aes(x = Petal.Length, y = Sepal.Length)) +
   theme_minimal()
 ```
 
-<img src="man/figures/unnamed-chunk-9-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-9-1.png" alt="Scatter plot of Sepal.Length against Petal.Length with points filled by Petal.Width and predicted lines at Petal.Width values from -1 to +1 SD, colored on a viridis scale." width="100%" />
 
 ### Generate predictions from your model to compare it with original data
 
@@ -423,6 +427,7 @@ head(pred1, n = 5)
 ## 5.00         |      2.19 | 0.10 | [1.99, 2.39] |     -0.79 |         1.40
 ## 
 ## Variable predicted: Petal.Length
+## Standard errors and confidence intervals are based on the delta method.
 
 # Same for model 2
 model2 <- lm(Petal.Length ~ Sepal.Length * Species, data = iris)
@@ -443,7 +448,7 @@ ggplot(data = pred1, aes(x = Petal.Length, y = Predicted)) +
   theme_modern()
 ```
 
-<img src="man/figures/unnamed-chunk-10-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-10-1.png" alt="Scatter plot of predicted against true Petal.Length for model 1 in blue and model 2 in red, with a dashed diagonal identity line marking perfect predictions." width="100%" />
 
 ### Extract and format group-level random effects
 
@@ -477,7 +482,7 @@ plot(random) +
   theme_minimal()
 ```
 
-<img src="man/figures/unnamed-chunk-11-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-11-1.png" alt="Horizontal point-range plot of group-level random effects with confidence intervals for the three cyl groups, one panel per parameter, with a dashed reference line at zero." width="100%" />
 
 ### Estimate derivative of non-linear relationships (e.g., in GAMs)
 
@@ -520,7 +525,7 @@ plot(estimate_relation(model, length = 200)) /
   geom_hline(yintercept = 0, linetype = "dashed")
 ```
 
-<img src="man/figures/unnamed-chunk-12-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-12-1.png" alt="Two stacked plots. Top: predicted Sepal.Width across Petal.Length from a GAM. Bottom: the estimated slope across Petal.Length with a dashed line at zero." width="100%" />
 
 ### Describe the smooth term by its linear parts
 
@@ -546,7 +551,7 @@ ggplot(vizdata, aes(x = Petal.Length, y = Predicted)) +
   theme_modern()
 ```
 
-<img src="man/figures/unnamed-chunk-13-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-13-1.png" alt="Line plot of predicted Sepal.Width across Petal.Length from a quadratic model, with a confidence ribbon and the original data points overlaid." width="100%" />
 
 ``` r
 
@@ -583,7 +588,7 @@ slopes <- estimate_slopes(model, trend = "hp", by = "wt", length = 200)
 plot(slopes)
 ```
 
-<img src="man/figures/unnamed-chunk-14-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-14-1.png" alt="Plot of the slope of hp across values of wt for the lm with an hp by wt interaction, showing the confidence interval. The effect is negative only at low wt." width="100%" />
 
 ### Visualize predictions with random effects
 
@@ -607,7 +612,7 @@ preds <- estimate_relation(model, include_random = TRUE)
 plot(preds, ribbon = list(alpha = 0)) # Make CI ribbon transparent for clarity
 ```
 
-<img src="man/figures/unnamed-chunk-15-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-15-1.png" alt="Line plot of predicted Reaction time across Days, one line per Subject from random intercepts, all parallel, with the confidence ribbon made transparent." width="100%" />
 
 As we can see, each participant has a different “intercept” (starting
 point on the y-axis), but all their slopes are the same: this is because
@@ -623,7 +628,7 @@ preds <- estimate_relation(model, include_random = TRUE)
 plot(preds, ribbon = list(alpha = 0.1))
 ```
 
-<img src="man/figures/unnamed-chunk-16-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-16-1.png" alt="Line plot of predicted Reaction time across Days, one line per Subject with random intercepts and slopes, so slopes differ between subjects, with faint confidence ribbons." width="100%" />
 
 As we can see, the effect is now different for all participants. Let’s
 plot, on top of that, the “fixed” effect estimated across all these
@@ -637,7 +642,7 @@ plot(preds, ribbon = list(alpha = 0)) + # Previous plot
   geom_line(data = fixed_pred, aes(x = Days, y = Predicted), linewidth = 2)
 ```
 
-<img src="man/figures/unnamed-chunk-17-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-17-1.png" alt="Line plot of predicted Reaction time across Days per Subject, with the fixed-effect prediction as a thick black line and its confidence band drawn on top." width="100%" />
 
 ## Technical Details
 
