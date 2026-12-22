@@ -2,6 +2,8 @@
 
 ## modelbased 0.20.0
 
+CRAN release: 2026-12-18
+
 ### New functions
 
 - [`estimate_dispersion()`](https://easystats.github.io/modelbased/reference/estimate_dispersion.md)
