@@ -650,7 +650,7 @@ estimate_relation <- function(
   if (identical(insight::find_statistic(model), "z-statistic")) {
     return(Inf)
   }
-  dof <- .safe(insight::get_df(model, type = "wald", verbose = FALSE))
+  dof <- .safe(.wald_df(model))
   # same as insight: lme models have one df per coefficient
   if (inherits(model, "lme") && length(dof) > 1L) {
     dof <- min(dof)
