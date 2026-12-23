@@ -26,7 +26,7 @@
   dof <- .safe(params$df[1])
 
   if (is.null(dof)) {
-    dof <- insight::get_df(model, type = "wald", verbose = FALSE)
+    dof <- .wald_df(model)
   }
 
   # harmonize argument
@@ -445,7 +445,7 @@
   # t-values across range of marginal effects
   statistic <- marginal_effects / me_ses
   # degrees of freedom
-  dof <- insight::get_df(model, type = "wald")
+  dof <- .wald_df(model)
   # Get the minimum p values used in the adjustment
   pvalues <- 2 *
     pmin(stats::pt(statistic, df = dof), (1 - stats::pt(statistic, df = dof)))

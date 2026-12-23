@@ -1,3 +1,14 @@
+# modelbased (devel)
+
+## Bug fixes
+
+* `estimate_means()`, `estimate_slopes()`, `estimate_contrasts()` and the related
+  pooling functions now use the normal distribution for confidence intervals and
+  p-values of models with a chi-squared statistic, such as `geepack::geeglm()` or
+  `logistf::logistf()`. They used a t-distribution with one degree of freedom,
+  because `insight::get_df()` returns the degrees of freedom of the chi-squared
+  statistic. Intervals were 6.5 times too wide, and p-values were too large.
+
 # modelbased 0.20.0
 
 ## New functions

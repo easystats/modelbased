@@ -70,7 +70,7 @@ estimate_contrasts.estimate_predicted <- function(
   if (minfo$is_bayesian) {
     dof <- Inf
   } else {
-    dof <- insight::get_df(model, type = "wald", verbose = FALSE)
+    dof <- .wald_df(model)
   }
   crit_factor <- (1 + ci) / 2
 
