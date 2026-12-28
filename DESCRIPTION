@@ -1,7 +1,7 @@
 Type: Package
 Package: modelbased
 Title: Estimation of Model-Based Predictions, Contrasts and Means
-Version: 0.20.0
+Version: 0.20.0.1
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -70,6 +70,7 @@ Suggests:
     emmeans (>= 1.10.2),
     Formula,
     gamm4,
+    geepack,
     gganimate,
     ggdag,
     ggplot2,

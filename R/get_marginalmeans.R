@@ -109,7 +109,7 @@ get_marginalmeans <- function(
 
   # model df - can be passed via `...`
   if (is.null(dots$df) && !model_info$is_bayesian) {
-    dots$df <- insight::get_df(model, type = "wald", verbose = FALSE)
+    dots$df <- .wald_df(model)
   }
 
   # sanity check

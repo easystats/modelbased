@@ -235,3 +235,19 @@
   }
   is_likert
 }
+
+
+.is_chi2_statistic <- function(model) {
+  identical(insight::find_statistic(model), "chi-squared statistic")
+}
+
+
+# degrees of freedom for t-quantiles and t-based p-values. For models with a
+# chi-squared statistic (e.g. `geeglm`), `insight::get_df()` returns the df of
+# the chi-squared distribution (1), which is not a df of the t-distribution
+.wald_df <- function(model) {
+  if (.is_chi2_statistic(model)) {
+    return(Inf)
+  }
+  insight::get_df(model, type = "wald", verbose = FALSE)
+}
