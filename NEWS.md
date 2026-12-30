@@ -2,6 +2,10 @@
 
 ## Bug fixes
 
+* `estimate_expectation()` and related functions stopped with an error for
+  spatial models from *sdmTMB* with `include_random = TRUE`, because the
+  coordinates were removed from the data.
+
 * `estimate_means()`, `estimate_slopes()`, `estimate_contrasts()` and the related
   pooling functions now use the normal distribution for confidence intervals and
   p-values of models with a chi-squared statistic, such as `geepack::geeglm()` or

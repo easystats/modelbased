@@ -425,6 +425,12 @@ estimate_relation <- function(
       insight::find_weights(model),
       insight::find_offset(model)
     )
+    # the random fields of spatial models need the coordinates, which are no
+    # predictors of the model
+    if (inherits(model, "sdmTMB")) {
+      coordinates <- model$spde$xy_cols
+      variables <- c(variables, coordinates)
+    }
     model_response <- insight::find_response(model)
     model_offset <- insight::find_offset(model)
     is_nullmodel <- isTRUE(.safe(insight::is_nullmodel(model)))
@@ -472,6 +478,9 @@ estimate_relation <- function(
   # Get data ----------------
   if (is.null(data)) {
     data <- model_data
+    if (inherits(model, "sdmTMB")) {
+      data[coordinates] <- as.data.frame(model$data)[coordinates]
+    }
   } else if (!is.data.frame(data)) {
     if (is_grid) {
       data <- insight::get_datagrid(
