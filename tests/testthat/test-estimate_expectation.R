@@ -69,3 +69,31 @@ test_that("estimate_relation and estimate specific", {
   out2 <- estimate_relation(fit, by = "e42dep")
   expect_equal(out1$Mean, out2$Predicted, tolerance = 1e-4)
 })
+
+test_that("estimate_expectation - random fields of sdmTMB models", {
+  skip_on_cran()
+  skip_if_not_installed("sdmTMB")
+  data(pcod_2011, package = "sdmTMB")
+  m <- sdmTMB::sdmTMB(
+    present ~ depth_scaled,
+    data = pcod_2011,
+    mesh = sdmTMB::make_mesh(pcod_2011, c("X", "Y"), cutoff = 30),
+    family = binomial()
+  )
+  nd <- pcod_2011[1:5, ]
+  out <- estimate_expectation(m, data = nd, include_random = TRUE)
+  expect_equal(
+    out$Predicted,
+    predict(m, newdata = nd, type = "response")$est,
+    tolerance = 1e-6
+  )
+  out <- estimate_expectation(m, include_random = TRUE)
+  expect_equal(out$Predicted, predict(m, type = "response")$est, tolerance = 1e-6)
+  # without random fields
+  out <- estimate_expectation(m, data = nd)
+  expect_equal(
+    out$Predicted,
+    predict(m, newdata = nd, type = "response", re_form = NA)$est,
+    tolerance = 1e-6
+  )
+})

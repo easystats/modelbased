@@ -106,6 +106,7 @@ Suggests:
     RWiener,
     sandwich,
     scales,
+    sdmTMB,
     see (>= 0.11.0),
     survival,
     testthat (>= 3.2.1),
