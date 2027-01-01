@@ -41,8 +41,8 @@ Depends:
 Imports:
     bayestestR (>= 0.20.0),
     datawizard (>= 1.5.0),
-    insight (>= 1.7.0),
-    parameters (>= 0.30.0),
+    insight (>= 1.8.0),
+    parameters (>= 0.32.0),
     graphics,
     stats,
     tools,
